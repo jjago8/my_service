@@ -24,7 +24,7 @@
 | WU-02 | 백엔드: 데이터 계층 + 조회 API + 인증 + 운영 가드 | 0.9h | 완료 | [WU-02.md](handoff/WU-02.md) |
 | WU-03 | 프론트: 골격 + 인증 화면 + 데이터 화면 | 1.3h | 완료 | [WU-03.md](handoff/WU-03.md) |
 | WU-04 | 로컬 통합 테스트 + 이미지 보완 | 0.3h | 완료 | [WU-04.md](handoff/WU-04.md) |
-| WU-05 | Supabase 구성·연동 + Render 배포 | 1.9h | 대기 | |
+| WU-05 | Supabase 구성·연동 + Render 배포 | 1.9h | 완료 | [WU-05.md](handoff/WU-05.md) |
 | WU-06 | 운영 점검 + 최종 체크리스트 | 0.5h | 대기 | |
 
 - 순서: WU-01 → (WU-02 ∥ WU-03) → WU-04 → WU-05 → WU-06. WU-02와 WU-03은 서로 의존하지 않아 병렬 세션으로 진행할 수 있다.

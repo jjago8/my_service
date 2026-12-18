@@ -3,9 +3,9 @@
   // 반영: npx supabase --workdir db config push --remote=vwlyanzwvqeaxbjmgruc
   "project_id": "stretch-guide",
   "auth": {
-    // 임시값. 배포 후 실제 프론트 주소로 바꾼다(WU-05 단계 C).
-    "site_url": "http://localhost:5173",
-    "additional_redirect_urls": ["http://localhost:5173"],
+    // Render 프론트 주소(운영). 로컬 개발 주소는 허용 목록에만 둔다.
+    "site_url": "https://stretch-front.onrender.com",
+    "additional_redirect_urls": ["https://stretch-front.onrender.com", "http://localhost:5173"],
     // 비밀번호 정책: 8자 이상 + 영문 대문자·소문자 + 숫자
     "minimum_password_length": 8,
     "password_requirements": "lower_upper_letters_digits",
