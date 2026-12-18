@@ -52,7 +52,7 @@
 - **작업:**
   1. 폴더 생성: `front/ back/ db/ docs/handoff/`, `.gitignore` 보강 (`db/local.sqlite`, `.env*`, `key.txt`, `node_modules`)
   2. `db/local-schema.sql` (body_parts, stretches)
-  3. `db/seed.json`: 부위 6~8개 × 스트레칭 3개, 모든 필드(이름, 설명, 단계, 시간/횟수, 주의사항, 이미지 경로·alt·credit). 콘텐츠 초안은 Claude가 작성하고 사용자가 검수한다.
+  3. `db/seed.json`: 부위 6~9개 × 스트레칭 3개, 모든 필드(이름, 설명, 단계, 시간/횟수, 주의사항, 이미지 경로·alt·credit). 콘텐츠 초안은 Claude가 작성하고 사용자가 검수한다.
   4. `db/scripts/seed-local.mjs`: 스키마 적용 + 시드 적재 → `db/local.sqlite` 생성 (재실행 가능, 멱등)
 - **테스트 (완료 기준):** `seed-local` 실행 후 `node:sqlite`로 부위 수·스트레칭 수·모든 스트레칭의 필수 필드가 비어있지 않음을 확인하는 스크립트가 통과한다. 재실행해도 중복이 생기지 않는다.
 - **지연 시 축소:** 스트레칭을 부위당 2개로 줄이고 나머지는 이후에 추가한다.

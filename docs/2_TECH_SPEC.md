@@ -121,7 +121,7 @@ revoke all on public.body_parts, public.stretches from anon, authenticated;
 -- 서비스 롤(백엔드)은 RLS를 우회해 읽는다.
 ```
 - 사용자 정보는 Supabase Auth(`auth.users`)가 관리하며 별도 테이블을 만들지 않는다.
-- 시드: `seed.sql` (부위 6~8개, 스트레칭 약 20개). 이미지 경로는 시드에 포함한다.
+- 시드: `seed.sql` (부위 6~9개, 스트레칭 약 18~27개). 이미지 경로는 시드에 포함한다.
 
 ## 7. API 명세 (back)
 모든 `/api/*`는 `Authorization: Bearer <JWT>` 필수. 응답은 JSON.
