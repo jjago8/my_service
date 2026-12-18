@@ -1,0 +1,54 @@
+// 로컬 SQLite 시드: 스키마 적용 + db/seed.json 적재. 재실행해도 결과가 같다(멱등).
+// 사용: node db/scripts/seed-local.mjs [--db <경로>] [--seed <경로>]
+import { DatabaseSync } from 'node:sqlite';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+const dbDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+export function seedLocal({
+  dbPath = path.join(dbDir, 'local.sqlite'),
+  seedPath = path.join(dbDir, 'seed.json'),
+  schemaPath = path.join(dbDir, 'local-schema.sql'),
+} = {}) {
+  const seed = JSON.parse(readFileSync(seedPath, 'utf8'));
+  const db = new DatabaseSync(dbPath);
+  try {
+    db.exec(readFileSync(schemaPath, 'utf8'));
+    db.exec('BEGIN');
+    try {
+      // 시드가 유일한 원본이므로 비우고 다시 채운다(id도 1부터 재시작).
+      db.exec('DELETE FROM stretches; DELETE FROM body_parts;');
+      db.exec("DELETE FROM sqlite_sequence WHERE name IN ('stretches','body_parts');");
+      const insPart = db.prepare('INSERT INTO body_parts (name, sort_order) VALUES (?, ?)');
+      const insStretch = db.prepare(
+        `INSERT INTO stretches (body_part_id, name, description, steps, duration_label,
+           cautions, image_url, image_alt, image_credit, sort_order)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      );
+      for (const part of seed.body_parts) {
+        const { lastInsertRowid } = insPart.run(part.name, part.sort_order);
+        part.stretches.forEach((s, i) => {
+          insStretch.run(
+            Number(lastInsertRowid), s.name, s.description, JSON.stringify(s.steps),
+            s.duration_label, s.cautions, s.image_url, s.image_alt, s.image_credit, i + 1
+          );
+        });
+      }
+      db.exec('COMMIT');
+    } catch (e) {
+      db.exec('ROLLBACK');
+      throw e;
+    }
+  } finally {
+    db.close();
+  }
+  return dbPath;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? path.resolve(process.argv[i + 1]) : undefined; };
+  const out = seedLocal({ dbPath: arg('--db'), seedPath: arg('--seed') });
+  console.log(`시드 적재 완료: ${out}`);
+}
