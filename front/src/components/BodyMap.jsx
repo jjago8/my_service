@@ -7,7 +7,7 @@ const REGIONS = {
     { name: '목', x: 88, y: 50, w: 24, h: 16, rx: 6 },
     { name: '어깨', x: 42, y: 66, w: 32, h: 30, rx: 14 },
     { name: '가슴', x: 76, y: 68, w: 48, h: 46, rx: 8 },
-    { name: '팔', x: 28, y: 98, w: 20, h: 96, rx: 8 },
+    { name: '팔', x: 28, y: 98, w: 20, h: 96, rx: 8, d: 'M53 72 Q42 74 40 90 Q36 118 34 140 L30 176 Q28 192 36 193 Q44 194 45 182 L49 146 Q54 118 60 96 Z' },
     { name: '허리', x: 78, y: 116, w: 44, h: 34, rx: 8 },
     { name: '엉덩이', x: 74, y: 152, w: 52, h: 36, rx: 12 },
     { name: '허벅지', x: 74, y: 190, w: 25, h: 80, rx: 10 },
@@ -69,7 +69,7 @@ export default function BodyMap({ parts }) {
           return (
             <g key={`f-${i}`} className={`region${r.chip ? ' chip' : ''}`} role="link" tabIndex={0} aria-label={`${r.name} 스트레칭`}
                onClick={go} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }}>
-              <rect x={r.x} y={r.y} width={r.w} height={r.h} rx={r.rx} />
+              {r.d ? <path d={r.d} /> : <rect x={r.x} y={r.y} width={r.w} height={r.h} rx={r.rx} />}
               <text className="region-label" x={r.x + r.w / 2} y={r.y + r.h / 2} textAnchor="middle" dominantBaseline="central">{r.label || r.name}</text>
             </g>
           );

@@ -44,10 +44,10 @@ input { display:block; width:100%; margin-top:.25rem; padding:.6rem; font-size:1
 .holo-dots * { fill:url(#bm-dots); stroke:none; opacity:.8; }
 .holo-out, .holo-in, .holo-dots { pointer-events:none; }
 .region { cursor:pointer; outline:none; }
-.region rect { fill:rgba(111,240,255,0); stroke:rgba(111,240,255,.0); stroke-width:1.2; transition:fill .15s, stroke .15s; }
+.region rect, .region path { fill:rgba(111,240,255,0); stroke:rgba(111,240,255,.0); stroke-width:1.2; transition:fill .15s, stroke .15s; }
 .region-label { font-size:8px; fill:#bff8ff; pointer-events:none; font-weight:600; opacity:.85; paint-order:stroke; stroke:#071a2e; stroke-width:2.5px; stroke-linejoin:round; }
 .region.chip rect { stroke:#6ff0ff; stroke-dasharray:4 2; stroke-width:1; fill:rgba(7,26,46,.6); }
-.region:hover rect, .region:focus-visible rect { fill:rgba(255,50,50,.5); stroke:#ff4d4d; stroke-width:1.6; filter:drop-shadow(0 0 4px #ff3030); }
+.region:hover rect, .region:focus-visible rect, .region:hover path, .region:focus-visible path { fill:rgba(255,50,50,.5); stroke:#ff4d4d; stroke-width:1.6; filter:drop-shadow(0 0 4px #ff3030); }
 .region:hover .region-label, .region:focus-visible .region-label { fill:#fff; opacity:1; }
 .crumbs { font-size:.9rem; margin-bottom:.5rem; }
 .steps { padding-left:1.3rem; } .steps li { margin-bottom:.5rem; }
