@@ -1,0 +1,119 @@
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import os from 'node:os';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { seedLocal } from '../../db/scripts/seed-local.mjs';
+import { createSqliteData } from '../src/data/sqlite.js';
+import { createApp } from '../src/app.js';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+let tmp, data, server, base;
+
+before(async () => {
+  tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mq-api-'));
+  const dbPath = path.join(tmp, 'test.sqlite');
+  seedLocal({
+    dbPath,
+    seedPath: path.join(root, 'db/seed.json'),
+    schemaPath: path.join(root, 'db/local-schema.sql'),
+  });
+  data = createSqliteData(dbPath);
+  const app = createApp({ data, corsOrigins: ['http://localhost:5173'] });
+  await new Promise((r) => { server = app.listen(0, '127.0.0.1', r); });
+  base = `http://127.0.0.1:${server.address().port}`;
+});
+
+after(async () => {
+  await new Promise((r) => server.close(r));
+  await data.close();
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+const get = (p) => fetch(base + p);
+
+test('GET /health', async () => {
+  const r = await get('/health');
+  assert.equal(r.status, 200);
+  assert.deepEqual(await r.json(), { ok: true });
+});
+
+test('GET /api/body-parts: [{id,name}] 7개, 정렬', async () => {
+  const r = await get('/api/body-parts');
+  assert.equal(r.status, 200);
+  const list = await r.json();
+  assert.equal(list.length, 7);
+  assert.deepEqual(Object.keys(list[0]).sort(), ['id', 'name']);
+  assert.equal(list[0].id, 1);
+});
+
+test('GET /api/body-parts/:id/stretches: 요약 필드만', async () => {
+  const r = await get('/api/body-parts/1/stretches');
+  assert.equal(r.status, 200);
+  const list = await r.json();
+  assert.equal(list.length, 3);
+  assert.deepEqual(Object.keys(list[0]).sort(),
+    ['duration_label', 'id', 'image_alt', 'image_url', 'name']);
+});
+
+test('GET /api/stretches/:id: 전체 필드, steps는 배열', async () => {
+  const r = await get('/api/stretches/1');
+  assert.equal(r.status, 200);
+  const s = await r.json();
+  assert.deepEqual(Object.keys(s).sort(), [
+    'body_part_id', 'cautions', 'description', 'duration_label', 'id', 'image_alt',
+    'image_credit', 'image_url', 'name', 'sort_order', 'steps']);
+  assert.ok(Array.isArray(s.steps) && s.steps.length > 0);
+  assert.ok(s.steps.every((x) => typeof x === 'string'));
+});
+
+test('잘못된 id → 400', async () => {
+  for (const p of ['abc', '1.5', '-1', '0', '1e3', '%20']) {
+    assert.equal((await get(`/api/stretches/${p}`)).status, 400, p);
+    assert.equal((await get(`/api/body-parts/${p}/stretches`)).status, 400, p);
+  }
+});
+
+test('없는 id → 404, 오류 형식 {error}', async () => {
+  for (const p of ['/api/stretches/9999', '/api/body-parts/9999/stretches', '/nope']) {
+    const r = await get(p);
+    assert.equal(r.status, 404, p);
+    const b = await r.json();
+    assert.deepEqual(Object.keys(b), ['error']);
+  }
+});
+
+test('SQL 인젝션 시도 id는 400', async () => {
+  const r = await get(`/api/stretches/${encodeURIComponent("1 OR 1=1")}`);
+  assert.equal(r.status, 400);
+});
+
+test('보안 헤더(helmet) 존재, x-powered-by 없음', async () => {
+  const r = await get('/health');
+  assert.ok(r.headers.get('x-content-type-options'));
+  assert.equal(r.headers.get('x-powered-by'), null);
+});
+
+test('CORS: 허용 origin만 반영', async () => {
+  const ok = await fetch(base + '/health', { headers: { Origin: 'http://localhost:5173' } });
+  assert.equal(ok.headers.get('access-control-allow-origin'), 'http://localhost:5173');
+  const bad = await fetch(base + '/health', { headers: { Origin: 'http://evil.example' } });
+  assert.equal(bad.headers.get('access-control-allow-origin'), null);
+});
+
+test('데이터 계층 오류 → 500 일반 문구(내부 정보 없음)', async () => {
+  const broken = { ...data, listBodyParts: async () => { throw new Error('SECRET internal path C:\\x'); } };
+  const app = createApp({ data: broken, corsOrigins: [] });
+  const s = await new Promise((r) => { const x = app.listen(0, '127.0.0.1', () => r(x)); });
+  const origErr = console.error; console.error = () => {};
+  try {
+    const r = await fetch(`http://127.0.0.1:${s.address().port}/api/body-parts`);
+    assert.equal(r.status, 500);
+    const text = await r.text();
+    assert.ok(!text.includes('SECRET'));
+  } finally {
+    console.error = origErr;
+    await new Promise((r) => s.close(r));
+  }
+});
