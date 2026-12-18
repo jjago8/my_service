@@ -1,5 +1,5 @@
 // 스트레칭 선 그림(SVG) 생성기. 사용: node scripts/gen-svgs.mjs → front/public/images/*.svg
-// 단순한 막대 인물 + 소품(의자·벽·바닥)으로 자세의 윤곽만 보여 준다. 이미지 파일명은 db/seed.json의 image_url 기준.
+// 관절 좌표(막대)를 몸통·팔·다리로 자동 분류해 옷·피부색·두께가 있는 인물로 렌더링하고 소품(의자·벽·바닥)을 곁들인다. 이미지 파일명은 db/seed.json의 image_url 기준.
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,10 +15,71 @@ const chairSide = (x = 60) => // 오른쪽을 보고 앉는 의자(옆모습)
 const chairFront = `<polyline class="prop" points="68,${FLOOR} 68,102 132,102 132,${FLOOR}"/>`;
 const wall = (x) => `<line x1="${x}" y1="20" x2="${x}" y2="${FLOOR}" class="prop wall"/>`;
 const arrow = (d) => `<path d="${d}" class="arrow" marker-end="url(#ah)"/>`;
-const head = (x, y) => `<circle cx="${x}" cy="${y}" r="10" class="fig head"/>`;
-const chain = (...p) => `<polyline class="fig" points="${p.map((q) => q.join(',')).join(' ')}"/>`;
+const head = (x, y) => ({ kind: 'head', x, y });
+const chain = (...p) => ({ kind: 'chain', p });
 // 옆모습 앉은 자세 기본(오른쪽 향함): 엉덩이 (78,98)
 const seated = (extra = '') => chairSide(60) + extra;
+
+
+// ---- 인물 렌더러: 막대(관절 좌표)를 몸통·팔·다리로 분류해 두께·옷·피부색이 있는 인물로 그린다 ----
+const C = { skin: '#f0c4a0', skinLine: '#c58f68', hair: '#4a3426', shirt: '#2f8f6b', shirtLine: '#1e6149', pants: '#46557a', pantsLine: '#2f3b58', shoe: '#2d2d2d' };
+const pts = (p) => p.map((q) => q.join(',')).join(' ');
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+const len = (p) => p.slice(1).reduce((s, q, i) => s + dist(p[i], q), 0);
+const limb = (p, w, fill, line) =>
+  `<polyline points="${pts(p)}" class="limb" stroke="${line}" stroke-width="${w + 3}"/><polyline points="${pts(p)}" class="limb" stroke="${fill}" stroke-width="${w}"/>`;
+const OVERRIDE = { 'waist-prone-press': { 2: 'arm' }, 'waist-lying-twist': { 2: 'leg' } };
+
+const TORSO_IDX = { 'neck-side-tilt': 1 }; // 자동 판별이 틀리는 자세: 몸통 chain 번호
+
+function person(name, items) {
+  const heads = items.filter((i) => i.kind === 'head');
+  const chains = items.filter((i) => i.kind === 'chain').map((c) => ({ p: c.p }));
+  const props = items.filter((i) => typeof i === 'string');
+  const h = heads[0];
+  let torso = TORSO_IDX[name] != null ? chains[TORSO_IDX[name]] : null;
+  if (h && !torso) {
+    for (const lim of [14, 23]) { // 머리에 가장 가까운 끝점부터 찾는다(팔이 목 근처에서 시작하는 경우 배제)
+      for (const c of chains) {
+        const d = Math.min(dist(c.p[0], [h.x, h.y]), dist(c.p[c.p.length - 1], [h.x, h.y]));
+        if (d <= lim && len(c.p) > 30 && (!torso || d < torso.d)) { torso = c; torso.d = d; }
+      }
+      if (torso) break;
+    }
+  }
+  if (torso && dist(torso.p[0], [h.x, h.y]) > dist(torso.p[torso.p.length - 1], [h.x, h.y])) torso.p = [...torso.p].reverse();
+  const hip = torso ? torso.p[torso.p.length - 1] : null;
+  chains.forEach((c, i) => {
+    if (c === torso) { c.role = 'torso'; return; }
+    const ov = OVERRIDE[name]?.[i];
+    if (ov) { c.role = ov; return; }
+    if (len(c.p) <= 30 && h && dist(c.p[0], [h.x, h.y]) < 26 || h && dist(c.p[c.p.length - 1], [h.x, h.y]) < 14 && len(c.p) <= 30) { c.role = 'neck'; return; }
+    if (hip && dist(c.p[0], hip) <= 10) c.role = 'leg';
+    else if (hip && dist(c.p[c.p.length - 1], hip) <= 10) { c.p = [...c.p].reverse(); c.role = 'leg'; }
+    else c.role = 'arm';
+  });
+  const out = [];
+  for (const c of chains.filter((c) => c.role === 'leg')) {
+    const e = c.p[c.p.length - 1], b = c.p[c.p.length - 2];
+    const dir = e[0] >= b[0] ? 1 : -1;
+    out.push(limb(c.p, 9, C.pants, C.pantsLine));
+    out.push(`<ellipse cx="${e[0] + dir * 3}" cy="${e[1] + 1}" rx="7" ry="3.6" fill="${C.shoe}"/>`);
+  }
+  for (const c of chains.filter((c) => c.role === 'torso')) out.push(limb(c.p, 15, C.shirt, C.shirtLine));
+  for (const c of chains.filter((c) => c.role === 'neck')) out.push(limb(c.p, 6, C.skin, C.skinLine));
+  for (const c of chains.filter((c) => c.role === 'arm')) {
+    const [a, b, ...rest] = c.p;
+    out.push(limb(c.p, 6.5, C.skin, C.skinLine));
+    out.push(limb([a, b], 8, C.shirt, C.shirtLine));
+    const e = c.p[c.p.length - 1];
+    out.push(`<circle cx="${e[0]}" cy="${e[1]}" r="4.2" fill="${C.skin}" stroke="${C.skinLine}" stroke-width="1.2"/>`);
+  }
+  if (h) {
+    out.push(`<circle cx="${h.x}" cy="${h.y}" r="10.5" fill="${C.skin}" stroke="${C.skinLine}" stroke-width="1.5"/>`);
+    out.push(`<path d="M${h.x - 10.5} ${h.y} A10.5 10.5 0 0 1 ${h.x + 10.5} ${h.y} Q${h.x} ${h.y - 7} ${h.x - 10.5} ${h.y} Z" fill="${C.hair}"/>`);
+  }
+  return [...props, ...out];
+}
 
 const P = {
   'neck-side-tilt': () => [
@@ -156,7 +217,7 @@ const P = {
 
 const wrap = (alt, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" role="img" aria-label="${alt.replace(/"/g, '&quot;')}">
 <defs><marker id="ah" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#c0612b"/></marker></defs>
-<style>.fig{fill:none;stroke:#2c5a45;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.head{fill:#fff}.prop{fill:none;stroke:#9aa5a0;stroke-width:2.5;stroke-linecap:round}.wall{stroke-width:5}.arrow{fill:none;stroke:#c0612b;stroke-width:2.5;stroke-linecap:round}</style>
+<style>.limb{fill:none;stroke-linecap:round;stroke-linejoin:round}.prop{fill:none;stroke:#9aa5a0;stroke-width:2.5;stroke-linecap:round}.wall{stroke-width:5}.arrow{fill:none;stroke:#c0612b;stroke-width:2.5;stroke-linecap:round}</style>
 <rect width="200" height="160" fill="#f6f8f7"/>
 ${body.join('\n')}
 </svg>
@@ -169,7 +230,7 @@ for (const bp of seed.body_parts) {
   for (const st of bp.stretches) {
     const base = st.image_url.replace(/^\/images\//, '').replace(/\.[a-z]+$/i, '');
     if (!P[base]) { missing.push(base); continue; }
-    writeFileSync(resolve(outDir, `${base}.svg`), wrap(st.image_alt, P[base]()));
+    writeFileSync(resolve(outDir, `${base}.svg`), wrap(st.image_alt, person(base, P[base]())));
     n++;
   }
 }

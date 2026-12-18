@@ -1,14 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" role="img" aria-label="문틀에 양 팔을 대고 한 발 앞으로 내딛어 가슴을 늘리는 모습">
 <defs><marker id="ah" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#c0612b"/></marker></defs>
-<style>.fig{fill:none;stroke:#2c5a45;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.head{fill:#fff}.prop{fill:none;stroke:#9aa5a0;stroke-width:2.5;stroke-linecap:round}.wall{stroke-width:5}.arrow{fill:none;stroke:#c0612b;stroke-width:2.5;stroke-linecap:round}</style>
+<style>.limb{fill:none;stroke-linecap:round;stroke-linejoin:round}.prop{fill:none;stroke:#9aa5a0;stroke-width:2.5;stroke-linecap:round}.wall{stroke-width:5}.arrow{fill:none;stroke:#c0612b;stroke-width:2.5;stroke-linecap:round}</style>
 <rect width="200" height="160" fill="#f6f8f7"/>
 <polyline class="prop" points="30,142 30,16 170,16 170,142"/>
 <line x1="10" y1="142" x2="190" y2="142" class="prop"/>
-<circle cx="100" cy="36" r="10" class="fig head"/>
-<polyline class="fig" points="100,48 100,94"/>
-<polyline class="fig" points="100,94 84,142"/>
-<polyline class="fig" points="100,94 122,142"/>
-<polyline class="fig" points="100,58 60,58 34,40"/>
-<polyline class="fig" points="100,58 140,58 166,40"/>
 <path d="M100 22 L100 30" class="arrow" marker-end="url(#ah)"/>
+<polyline points="100,94 84,142" class="limb" stroke="#2f3b58" stroke-width="12"/><polyline points="100,94 84,142" class="limb" stroke="#46557a" stroke-width="9"/>
+<ellipse cx="81" cy="143" rx="7" ry="3.6" fill="#2d2d2d"/>
+<polyline points="100,94 122,142" class="limb" stroke="#2f3b58" stroke-width="12"/><polyline points="100,94 122,142" class="limb" stroke="#46557a" stroke-width="9"/>
+<ellipse cx="125" cy="143" rx="7" ry="3.6" fill="#2d2d2d"/>
+<polyline points="100,48 100,94" class="limb" stroke="#1e6149" stroke-width="18"/><polyline points="100,48 100,94" class="limb" stroke="#2f8f6b" stroke-width="15"/>
+<polyline points="100,58 60,58 34,40" class="limb" stroke="#c58f68" stroke-width="9.5"/><polyline points="100,58 60,58 34,40" class="limb" stroke="#f0c4a0" stroke-width="6.5"/>
+<polyline points="100,58 60,58" class="limb" stroke="#1e6149" stroke-width="11"/><polyline points="100,58 60,58" class="limb" stroke="#2f8f6b" stroke-width="8"/>
+<circle cx="34" cy="40" r="4.2" fill="#f0c4a0" stroke="#c58f68" stroke-width="1.2"/>
+<polyline points="100,58 140,58 166,40" class="limb" stroke="#c58f68" stroke-width="9.5"/><polyline points="100,58 140,58 166,40" class="limb" stroke="#f0c4a0" stroke-width="6.5"/>
+<polyline points="100,58 140,58" class="limb" stroke="#1e6149" stroke-width="11"/><polyline points="100,58 140,58" class="limb" stroke="#2f8f6b" stroke-width="8"/>
+<circle cx="166" cy="40" r="4.2" fill="#f0c4a0" stroke="#c58f68" stroke-width="1.2"/>
+<circle cx="100" cy="36" r="10.5" fill="#f0c4a0" stroke="#c58f68" stroke-width="1.5"/>
+<path d="M89.5 36 A10.5 10.5 0 0 1 110.5 36 Q100 29 89.5 36 Z" fill="#4a3426"/>
 </svg>
