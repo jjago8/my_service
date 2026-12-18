@@ -22,9 +22,10 @@ const seated = (extra = '') => chairSide(60) + extra;
 
 const P = {
   'neck-side-tilt': () => [
-    chairFront, head(92, 40), chain([100, 60], [100, 102]), chain([80, 64], [120, 64]),
-    chain([120, 64], [128, 90], [124, 102]), chain([80, 64], [70, 48], [86, 34]),
-    chain([92, 102], [90, FLOOR]), chain([108, 102], [110, FLOOR]), arrow('M70 24 Q95 12 118 26'),
+    // 정면 기준: 머리는 화면 오른쪽(본인 왼쪽)으로 기울고, 오른쪽 어깨에서 올라온 손이 머리 반대편을 잡는다. 왼팔은 의자를 잡는다.
+    chairFront, head(108, 40), chain([100, 60], [106, 50]), chain([100, 60], [100, 102]), chain([80, 64], [120, 64]),
+    chain([80, 64], [72, 90], [76, 102]), chain([120, 64], [134, 44], [116, 25], [101, 31]),
+    chain([92, 102], [90, FLOOR]), chain([108, 102], [110, FLOOR]), arrow('M80 20 Q106 4 132 16'),
   ],
   'neck-chin-tuck': () => [
     seated(), head(88, 42), chain([78, 56], [78, 98]), chain([78, 98], [115, 98], [115, FLOOR]),
@@ -136,6 +137,20 @@ const P = {
     seated(), head(78, 44), chain([78, 98], [78, 58]), chain([78, 98], [112, 98], [140, 86]),
     chain([84, 64], [108, 78], [128, 92]), `<circle cx="148" cy="88" r="12" class="arrow" fill="none" stroke-dasharray="3 3"/>`,
     chain([78, 98], [100, 100], [112, FLOOR]),
+  ],
+  'arm-wrist-inner': () => [
+    seated(), head(88, 42), chain([78, 56], [78, 98]), chain([78, 98], [115, 98], [115, FLOOR]),
+    chain([78, 62], [118, 62], [118, 44]), chain([78, 68], [104, 74], [122, 50]), arrow('M138 40 L126 40'),
+  ],
+  'arm-wrist-outer': () => [
+    seated(), head(88, 42), chain([78, 56], [78, 98]), chain([78, 98], [115, 98], [115, FLOOR]),
+    chain([78, 62], [118, 62], [120, 80]), chain([78, 68], [104, 52], [124, 70]), arrow('M138 68 L136 84'),
+  ],
+  'arm-wrist-finger-release': () => [
+    chairFront, head(100, 28), chain([100, 40], [100, 102]), chain([100, 102], [92, FLOOR]), chain([100, 102], [108, FLOOR]),
+    chain([80, 50], [120, 50]), chain([80, 50], [66, 74], [84, 84]), chain([120, 50], [134, 74], [116, 84]),
+    `<circle cx="84" cy="84" r="10" class="arrow" fill="none" stroke-dasharray="3 3"/>`,
+    `<circle cx="116" cy="84" r="10" class="arrow" fill="none" stroke-dasharray="3 3"/>`,
   ],
 };
 

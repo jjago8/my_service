@@ -61,7 +61,7 @@
 │  ├─ local.sqlite           # 로컬 DB 파일 (git 제외, seed.json으로 재생성)
 │  ├─ scripts/               # seed-local, seed-supabase 스크립트
 │  └─ supabase/
-│     ├─ config.toml
+│     ├─ config.jsonc
 │     └─ migrations/         # Postgres 스키마, RLS
 ├─ package.json              # (기존) supabase CLI devDependency
 └─ .gitignore                # key.txt, .env*, node_modules, db/local.sqlite
@@ -121,7 +121,7 @@ revoke all on public.body_parts, public.stretches from anon, authenticated;
 -- 서비스 롤(백엔드)은 RLS를 우회해 읽는다.
 ```
 - 사용자 정보는 Supabase Auth(`auth.users`)가 관리하며 별도 테이블을 만들지 않는다.
-- 시드: `seed.sql` (부위 6~9개, 스트레칭 약 18~27개). 이미지 경로는 시드에 포함한다.
+- 시드: `seed.sql` (부위 6~10개, 스트레칭 약 18~30개). 이미지 경로는 시드에 포함한다.
 
 ## 7. API 명세 (back)
 모든 `/api/*`는 `Authorization: Bearer <JWT>` 필수. 응답은 JSON.
@@ -160,7 +160,7 @@ revoke all on public.body_parts, public.stretches from anon, authenticated;
 ## 9. 비밀번호 정책
 - Supabase Auth 설정으로 서버에서 강제한다: 최소 길이와 문자 구성 요건. (확정: 8자 이상 + 영문 대문자·소문자 + 숫자)
 - 프론트 폼에서도 같은 규칙을 안내·검증한다 (UX용). 신뢰 기준은 서버 설정이다.
-- 설정은 `db/supabase/config.toml`의 `[auth]` 섹션으로 관리하고 `config push`로 반영한다. (Supabase MCP에는 Auth 설정 변경이 없으므로 CLI 사용, 12장)
+- 설정은 `db/supabase/config.jsonc`(설치된 CLI v3 형식)의 auth 항목으로 관리하고 `config push`로 반영한다. (Supabase MCP에는 Auth 설정 변경이 없으므로 CLI 사용, 12장)
 
 ## 10. 보안 구현 목록 (MVP)
 | 항목 | 구현 |
@@ -187,7 +187,7 @@ revoke all on public.body_parts, public.stretches from anon, authenticated;
 |---|---|---|
 | `/signup` | 회원가입 | 공개 |
 | `/login` | 로그인 | 공개 |
-| `/` | 부위 목록 | 로그인 필요 |
+| `/` | 부위 선택(몸 그림) | 로그인 필요 |
 | `/body-parts/:id` | 부위별 스트레칭 목록 | 로그인 필요 |
 | `/stretches/:id` | 스트레칭 상세 (이미지, 단계, 시간/횟수, 주의사항, 의학적 조언 아님 고지) | 로그인 필요 |
 - 로딩·오류·빈 상태 표시 포함. 이미지 없으면 플레이스홀더.

@@ -16,7 +16,7 @@ beforeEach(async () => {
 describe('데이터 화면 (목업)', () => {
   it('부위 → 목록 → 상세 3번 이내 클릭, 고지·단계·주의사항·시간 표시', async () => {
     renderAt('/');
-    await userEvent.click(await screen.findByRole('link', { name: '목' })); // 1
+    await userEvent.click(await screen.findByRole('link', { name: '목 스트레칭' })); // 1
     await userEvent.click(await screen.findByRole('link', { name: /목 옆으로 기울이기/ })); // 2
     expect(await screen.findByRole('heading', { name: '목 옆으로 기울이기' })).toBeInTheDocument();
     expect(screen.getByText(/의학적 조언이 아닙니다/)).toBeInTheDocument();

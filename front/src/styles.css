@@ -29,15 +29,25 @@ input { display:block; width:100%; margin-top:.25rem; padding:.6rem; font-size:1
 .list a.item:hover, .list a.item:focus-visible { border-color:var(--accent); }
 .item .name { font-weight:600; }
 .item .sub { color:var(--muted); font-size:.9rem; }
-.thumb { width:72px; height:72px; flex:none; border-radius:6px; object-fit:cover; }
 .stretch-img { display:block; width:100%; max-height:420px; object-fit:contain; background:#fff; border:1px solid var(--line); border-radius:8px; }
 .img-placeholder { display:flex; align-items:center; justify-content:center; background:#eef2f6; border:1px dashed #9aa5b1; border-radius:8px; color:var(--muted); font-size:.85rem; text-align:center; }
 .img-placeholder.thumb { font-size:.7rem; }
 .img-placeholder.hero { width:100%; aspect-ratio:4/3; max-height:320px; }
+.stretch-img.thumb, .img-placeholder.thumb { width:72px; height:72px; max-height:none; flex:none; border-radius:6px; }
+.stretch-img.hero { width:100%; max-width:440px; height:auto; aspect-ratio:5/4; margin:0 auto; }
+.img-placeholder.hero { margin:0 auto; max-width:440px; }
+.bodymap { max-width:280px; margin:0 auto 1.2rem; text-align:center; }
+.bodymap svg { width:100%; height:auto; display:block; }
+.body-deco { fill:#eef2f6; stroke:#c5ced8; stroke-width:1.5; }
+.region { cursor:pointer; outline:none; }
+.region rect { fill:#e6f2ec; stroke:#2c5a45; stroke-width:1.5; }
+.region-label { stroke:#e6f2ec; stroke-width:3px; paint-order:stroke; stroke-linejoin:round; font-size:9px; fill:var(--fg); pointer-events:none; font-weight:600; }
+.region.chip rect { stroke-dasharray:4 2; fill:#fff4d6; stroke:#8a4b00; }
+.region:hover rect, .region:focus-visible rect { fill:#b9dcc9; stroke-width:2.5; }
 .crumbs { font-size:.9rem; margin-bottom:.5rem; }
 .steps { padding-left:1.3rem; } .steps li { margin-bottom:.5rem; }
 .meta { display:inline-block; background:#e6f2ec; color:var(--accent); border-radius:6px; padding:.2rem .6rem; font-weight:600; }
 .caution { background:#fff4d6; border:1px solid #f0c36d; border-radius:8px; padding:.7rem 1rem; }
 .disclaimer { margin-top:2rem; padding:.7rem 1rem; background:#f0f4f8; border-radius:8px; color:var(--muted); font-size:.9rem; }
 .credit { color:var(--muted); font-size:.8rem; margin:.3rem 0 0; }
-@media (max-width:480px) { body { font-size:16px; } .container { padding:.75rem; } .thumb { width:60px; height:60px; } }
+@media (max-width:480px) { body { font-size:16px; } .container { padding:.75rem; } .stretch-img.thumb, .img-placeholder.thumb { width:60px; height:60px; } }
