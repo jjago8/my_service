@@ -286,9 +286,31 @@ const P = {
   }),
 };
 
+// ---------- 4컷 동작(2x2) ----------
+// 샘플: frames에 컷 4개(각 컷은 기본 spec 위에 덮어쓸 값)를 두면 2x2 그림이 된다. 컷마다 arrows/extra를 따로 줄 수 있다.
+const FRAMES = {
+  'neck-side-tilt': [
+    { spec: { head: 180, arms: [{ to: [82, 118], bend: 1 }, { to: [112, 112], bend: 1 }] }, arrows: [] },
+    { spec: { head: 166, arms: [{ to: [82, 118], bend: 1 }, { to: [114, 52], bend: 1 }] }, arrows: [arrow('M84 52 Q98 44 110 48')] },
+    { spec: { head: 154 }, arrows: [arrow('M78 56 Q106 36 134 50')] },
+    { spec: { head: 150 }, arrows: [], extra: [ring(106, 62, 14)] },
+  ],
+  'leg-hamstring-seated': [
+    { spec: { torso: 180, head: 180, arms: [{ to: [100, 104] }, { to: [102, 106] }] }, arrows: [] },
+    { spec: { torso: 164, head: 160, arms: [{ to: [112, 112] }, { to: [114, 114] }] }, arrows: [arrow('M104 62 Q112 66 114 74')] },
+    { spec: {}, arrows: [arrow('M142 112 L154 112')] },
+    { spec: { torso: 132, head: 118, arms: [{ to: [128, 128] }, { to: [130, 130] }] }, arrows: [], extra: [ring(120, 112, 16)] },
+  ],
+  'back-cat-cow': [
+    { spec: { torso: 90, head: 92 }, arrows: [] },
+    { spec: { torso: 80, head: 140 }, arrows: [arrow('M70 96 Q92 112 116 100')] },
+    { spec: { torso: 106, head: 36 }, arrows: [arrow('M72 62 Q92 50 112 62')] },
+    { spec: { torso: 90, head: 92 }, arrows: [] },
+  ],
+};
+
 // ---------- SVG 래퍼 ----------
-const wrap = (alt, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" role="img" aria-label="${alt.replace(/"/g, '&quot;')}">
-<defs>
+const DEFS = `<defs>
 <marker id="ah" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#ff5a5a"/></marker>
 <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#1d4a6e" stroke-width=".4" opacity=".5"/></pattern>
 <pattern id="dots" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".6" fill="#9ff7ff"/></pattern>
@@ -297,8 +319,19 @@ const wrap = (alt, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 
 <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <style>.hl-out path{fill:#6ff0ff;stroke:#6ff0ff;stroke-width:2.2;stroke-linejoin:round}.hl-in path{fill:url(#body);stroke:#7ff3ff;stroke-width:.5;stroke-opacity:.55;stroke-linejoin:round}.hl-dots path{fill:url(#dots);stroke:none;opacity:.75}.prop{fill:none;stroke:#3f86b0;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.wall{stroke-width:5}.arrow{fill:none;stroke:#ff5a5a;stroke-width:2.5;stroke-linecap:round}</style>
-<rect width="200" height="160" fill="url(#bg)"/><rect width="200" height="160" fill="url(#grid)"/>
-${body.join('\n')}
+`;
+const esc = (alt) => alt.replace(/"/g, '&quot;');
+const panel = (body) => `<rect width="200" height="160" fill="url(#bg)"/><rect width="200" height="160" fill="url(#grid)"/>\n${body.join('\n')}`;
+const wrap = (alt, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" role="img" aria-label="${esc(alt)}">
+${DEFS}
+${panel(body)}
+</svg>
+`;
+const badge = (n) => `<circle cx="14" cy="14" r="9" fill="#071a2e" stroke="#6ff0ff" stroke-width="1.5"/><text x="14" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#bff8ff" font-family="sans-serif">${n}</text>`;
+const wrap4 = (alt, panels) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 324" role="img" aria-label="${esc(alt)}">
+${DEFS}
+<rect width="404" height="324" fill="#04101c"/>
+${panels.map((b, i) => `<g transform="translate(${(i % 2) * 204} ${Math.floor(i / 2) * 164})"><svg width="200" height="160" viewBox="0 0 200 160" overflow="hidden">${panel(b)}${badge(i + 1)}</svg></g>`).join('\n')}
 </svg>
 `;
 
@@ -310,7 +343,11 @@ for (const bp of seed.body_parts) {
     const base = st.image_url.replace(/^\/images\//, '').replace(/\.[a-z]+$/i, '');
     if (!P[base]) { missing.push(base); continue; }
     const p = P[base]();
-    writeFileSync(resolve(outDir, `${base}.svg`), wrap(st.image_alt, [...p.props, ...render(p.spec), ...(p.extra ?? []), ...p.arrows]));
+    const fr = FRAMES[base];
+    const svg = fr
+      ? wrap4(st.image_alt, fr.map((c) => [...p.props, ...render({ ...p.spec, ...c.spec }), ...(c.extra ?? []), ...(c.arrows ?? [])]))
+      : wrap(st.image_alt, [...p.props, ...render(p.spec), ...(p.extra ?? []), ...p.arrows]);
+    writeFileSync(resolve(outDir, `${base}.svg`), svg);
     n++;
   }
 }
