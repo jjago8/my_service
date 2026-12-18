@@ -1,3 +1,38 @@
+import { Link, useParams } from 'react-router-dom';
+import { api } from '../api/client.js';
+import { useFetch } from '../api/useFetch.js';
+import { Empty, ErrorState, Loading } from '../components/States.jsx';
+import StretchImage from '../components/StretchImage.jsx';
+
 export default function BodyPart() {
-  return <p>BodyPart (단계 B에서 구현)</p>;
+  const { id } = useParams();
+  const list = useFetch(() => api.listStretches(id), [id]);
+  // 부위 이름은 부위 목록 API에서 찾는다 (스트레칭 목록 응답에는 부위 이름이 없다). 실패해도 목록 표시에는 영향 없음.
+  const parts = useFetch(() => api.listBodyParts().catch(() => []), []);
+  const name = parts.data?.find((b) => String(b.id) === id)?.name;
+  return (
+    <>
+      <p className="crumbs"><Link to="/">← 부위 목록</Link></p>
+      <h1>{name ? `${name} 스트레칭` : '스트레칭'}</h1>
+      {list.loading && <Loading />}
+      {list.error && <ErrorState error={list.error} onRetry={list.reload} />}
+      {list.data && list.data.length === 0 && <Empty text="이 부위에 등록된 스트레칭이 없습니다." />}
+      {list.data && list.data.length > 0 && (
+        <ul className="list">
+          {list.data.map((s) => (
+            <li key={s.id}>
+              <Link className="item" to={`/stretches/${s.id}`}>
+                <StretchImage src={s.image_url} alt={s.image_alt} className="thumb" />
+                <span>
+                  <span className="name">{s.name}</span>
+                  <br />
+                  <span className="sub">{s.duration_label}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
 }
