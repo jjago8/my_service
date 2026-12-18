@@ -304,6 +304,129 @@ const FRAMES = {
     { spec: { torso: 80, head: 140 }, arrows: [arrow('M70 96 Q92 112 116 100')] },
     { spec: { torso: 106, head: 36 }, arrows: [arrow('M72 62 Q92 50 112 62')] },
   ],
+  // ---- 나머지 스트레칭: 설명에 필요한 컷 수만큼 ----
+  'neck-chin-tuck': [
+    { spec: { head: 180, arms: [{ to: [102, 106] }, { to: [104, 108] }] }, arrows: [] },
+    { spec: {}, arrows: [arrow('M104 62 L88 62')] },
+  ],
+  'neck-forward-bend': [
+    { spec: { torso: 180, head: 180, arms: [{ to: [102, 106] }, { to: [104, 108] }] }, arrows: [] },
+    { spec: { torso: 178, head: 150, arms: [{ to: [90, 70] }, { to: [92, 72] }] }, arrows: [] },
+    { spec: {}, arrows: [arrow('M108 56 Q112 72 100 84')] },
+  ],
+  'shoulder-cross-arm': [
+    { spec: { arms: [[-8, -6], [8, 6]] }, arrows: [] },
+    { spec: { arms: [[-8, -6], { to: [78, 56], bend: 1 }] }, arrows: [arrow('M122 44 L110 50')] },
+    { spec: {}, arrows: [arrow('M64 44 L74 52')] },
+  ],
+  'shoulder-shrug-roll': [
+    { spec: { shr: 0, arms: [[-8, -6], [8, 6]] }, arrows: [] },
+    { spec: { shr: 6 }, arrows: [arrow('M72 46 L72 36'), arrow('M128 46 L128 36')] },
+    { spec: { shr: 0 }, arrows: [arrow('M66 54 Q58 40 70 34'), arrow('M134 54 Q142 40 130 34')] },
+  ],
+  'shoulder-overhead-triceps': [
+    { spec: { arms: [[-8, -6], [8, 6]] }, arrows: [] },
+    { spec: { arms: [[-8, -6], { a: [165, 300] }] }, arrows: [] },
+    { spec: {}, arrows: [arrow('M122 30 L126 40')] },
+  ],
+  'chest-doorway': [
+    { spec: { arms: [[-8, -6], [8, 6]] }, arrows: [] },
+    { spec: {}, arrows: [arrow('M100 100 L100 112')] },
+  ],
+  'chest-clasp-back': [
+    { spec: { arms: [[-10, -8], [10, 8]] }, arrows: [] },
+    { spec: {}, arrows: [arrow('M116 98 L124 82')] },
+  ],
+  'chest-hands-behind-head-breathing': [
+    { spec: { sw: 15 }, arrows: [] },
+    { spec: { sw: 17 }, arrows: [arrow('M62 72 L54 78'), arrow('M138 72 L146 78')] },
+    { spec: { sw: 14 }, arrows: [arrow('M54 72 L62 78'), arrow('M146 72 L138 78')] },
+  ],
+  'back-clasp-round': [
+    { spec: { torso: 180, head: 180, arms: [{ to: [112, 84] }, { to: [114, 86] }] }, arrows: [] },
+    { spec: { torso: 178, head: 176, arms: [{ to: [138, 58] }, { to: [140, 60] }] }, arrows: [arrow('M156 58 L168 58')] },
+    { spec: {}, arrows: [arrow('M156 58 L168 58'), arrow('M84 56 Q78 72 86 88')] },
+  ],
+  'back-seated-twist': [
+    { spec: { sw: 15, head: 180, arms: [{ to: [92, 112], bend: 1 }, { to: [108, 112], bend: -1 }] }, arrows: [] },
+    { spec: { sw: 12, head: 186, arms: [{ to: [112, 112], bend: 1 }, { to: [122, 90], bend: -1 }] }, arrows: [arrow('M122 40 Q132 50 130 62')] },
+    { spec: {}, arrows: [arrow('M122 40 Q138 56 132 74')] },
+  ],
+  'waist-knee-to-chest': [
+    { spec: { arms: [{ to: [96, 140] }, { to: [98, 140] }], legs: [{ to: [150, 139], bend: -1 }, { to: [152, 139], bend: -1 }] }, arrows: [] },
+    { spec: { arms: [{ to: [110, 120] }, { to: [112, 122] }], legs: [{ to: [150, 139], bend: -1 }, { to: [118, 124], bend: 1 }] }, arrows: [] },
+    { spec: {}, arrows: [arrow('M104 100 Q94 92 88 100')] },
+  ],
+  'waist-lying-twist': [
+    { spec: { legs: [{ a: [90, 90] }, { a: [90, 90] }] }, arrows: [] },
+    { spec: { legs: [{ a: [40, 92] }, { a: [48, 96] }] }, arrows: [arrow('M122 88 Q130 98 138 106')] },
+    { spec: {}, arrows: [arrow('M122 88 Q134 108 154 112')] },
+  ],
+  'waist-prone-press': [
+    { spec: { torso: 268, head: 268, arms: [{ to: [84, 140] }, { to: [86, 140] }] }, arrows: [] },
+    { spec: { torso: 250, head: 238, arms: [{ to: [98, 141] }, { to: [100, 141] }] }, arrows: [arrow('M72 96 L72 86')] },
+    { spec: {}, arrows: [arrow('M70 84 L70 74')] },
+  ],
+  'hip-figure-four': [
+    { spec: { arms: [{ to: [110, 140] }, { to: [112, 140] }], legs: [{ to: [150, 139], bend: -1 }, { to: [152, 139], bend: -1 }] }, arrows: [] },
+    { spec: { arms: [{ to: [108, 116] }, { to: [110, 118] }], legs: [{ to: [120, 138], bend: -1 }, { to: [124, 139], bend: -1 }] }, arrows: [] },
+    { spec: {}, arrows: [arrow('M122 92 L122 82')] },
+  ],
+  'hip-seated-figure-four': [
+    { spec: { torso: 180, head: 180, arms: [{ to: [100, 106] }, { to: [102, 108] }], legs: [[88, 2], [92, 0]] }, arrows: [] },
+    { spec: { torso: 178, head: 178, arms: [{ to: [100, 100] }, { to: [102, 102] }] }, arrows: [] },
+    { spec: {}, arrows: [arrow('M118 78 L112 88')] },
+  ],
+  'hip-pigeon': [
+    { spec: { hip: [62, 106], torso: 92, head: 92, arms: [{ to: [96, 141] }, { to: [100, 141] }], legs: [{ a: [-4, 264] }, { a: [4, 264] }] }, arrows: [] },
+    { spec: {}, arrows: [] },
+    { spec: { torso: 142, head: 128, arms: [{ to: [126, 141] }, { to: [128, 141] }] }, arrows: [arrow('M122 72 Q134 86 130 100')] },
+  ],
+  'leg-quad-standing': [
+    { spec: { arms: [[-6, -4], { to: [144, 54], bend: 1 }], legs: [[2, 0], [-2, 0]] }, arrows: [] },
+    { spec: {}, arrows: [arrow('M72 104 L78 96')] },
+  ],
+  'leg-calf-wall': [
+    { spec: { hip: [100, 84], torso: 178, head: 176, arms: [{ to: [142, 56] }, { to: [144, 58] }], legs: [[2, 0], [-2, 0]] }, arrows: [] },
+    { spec: { hip: [96, 85], torso: 164, head: 160, legs: [{ to: [74, 139], bend: -1 }, { to: [110, 139], bend: -1 }] }, arrows: [] },
+    { spec: {}, arrows: [arrow('M70 122 L60 132')] },
+  ],
+  'calf-seated-stretch': [
+    { spec: { torso: 180, head: 180, arms: [{ to: [84, 128] }, { to: [86, 130] }] }, arrows: [] },
+    { spec: {}, arrows: [arrow('M148 104 L158 94')] },
+  ],
+  'calf-shin-standing': [
+    { spec: { arms: [{ to: [142, 54] }, { to: [144, 56] }], legs: [[2, 0], [-2, 0]] }, arrows: [] },
+    { spec: {}, arrows: [arrow('M64 124 L56 134')] },
+  ],
+  'foot-sole-seated': [
+    { spec: { torso: 180, head: 180, arms: [{ to: [100, 106] }, { to: [102, 108] }], legs: [[88, 2], [92, 0]] }, arrows: [] },
+    { spec: { torso: 176, head: 172, arms: [{ to: [100, 102] }, { to: [102, 104] }] }, arrows: [] },
+    { spec: {}, arrows: [arrow('M92 82 L86 76')] },
+  ],
+  'foot-sole-standing': [
+    { spec: { arms: [{ to: [142, 54] }, { to: [144, 56] }], legs: [[2, 0], [-2, 0]] }, arrows: [] },
+    { spec: {}, arrows: [arrow('M66 126 L58 134')] },
+  ],
+  'ankle-rotation-seated': [
+    { spec: { arms: [{ to: [100, 106] }, { to: [102, 108] }], legs: [[88, 2], [92, 0]] }, arrows: [] },
+    { spec: {}, arrows: [] },
+    { spec: {}, arrows: [arrow('M150 84 Q154 96 144 104')], extra: [ring(136, 96, 12)] },
+  ],
+  'arm-wrist-inner': [
+    { spec: { arms: [{ to: [100, 106] }, { to: [102, 108] }] }, arrows: [] },
+    { spec: { arms: [{ to: [100, 106] }, { to: [120, 72] }] }, arrows: [] },
+    { spec: {}, arrows: [arrow('M132 56 L132 66')] },
+  ],
+  'arm-wrist-outer': [
+    { spec: { arms: [{ to: [100, 106] }, { to: [102, 108] }] }, arrows: [] },
+    { spec: { arms: [{ to: [100, 106] }, { to: [120, 78] }] }, arrows: [] },
+    { spec: {}, arrows: [arrow('M134 88 L134 98')] },
+  ],
+  'arm-wrist-finger-release': [
+    { spec: { arms: [{ to: [92, 114], bend: 1 }, { to: [108, 114], bend: -1 }] }, arrows: [] },
+    { spec: {}, arrows: [], extra: [ring(86, 104, 9), ring(114, 104, 9)] },
+  ],
 };
 
 // ---------- SVG 래퍼 ----------
