@@ -371,9 +371,10 @@ const FRAMES = {
     { spec: { shr: 0 }, arrows: [arrow('M66 54 Q58 40 70 34'), arrow('M134 54 Q142 40 130 34')] },
   ],
   'shoulder-overhead-triceps': [
-    { spec: { arms: [[-8, -6], [8, 6]] }, arrows: [] },
-    { spec: { arms: [[-8, -6], { a: [165, 300] }] }, arrows: [] },
-    { spec: {}, arrows: [arrow('M122 30 L126 40')] },
+    { spec: { view: 'front', arms: [[-8, -6], [8, 6]] }, arrows: [] },
+    { spec: { view: 'front', arms: [[-8, -6], { a: [165, 300] }] }, arrows: [] },
+    { spec: { view: 'front' }, arrows: [arrow('M122 30 L126 40')] },
+    { spec: { view: 'side', head: 178, legs: [[2, 0], [-2, 0]], arms: [{ to: [100, 34] }, { a: [178, 290] }] }, arrows: [arrow('M98 24 L98 32')] },
   ],
   'chest-doorway': [
     { spec: { arms: [[-8, -6], [8, 6]] }, arrows: [] },
@@ -385,14 +386,16 @@ const FRAMES = {
     { spec: { view: 'side', torso: 176, head: 176, legs: [[2, 0], [-2, 0]], arms: [{ to: [78, 78] }, { to: [80, 80] }] }, arrows: [arrow('M72 92 L68 78')] },
   ],
   'chest-hands-behind-head-breathing': [
-    { spec: { sw: 15 }, arrows: [] },
-    { spec: { sw: 17 }, arrows: [arrow('M62 72 L54 78'), arrow('M138 72 L146 78')] },
-    { spec: { sw: 14 }, arrows: [arrow('M54 72 L62 78'), arrow('M146 72 L138 78')] },
+    { spec: { view: 'front', sw: 15 }, arrows: [] },
+    { spec: { view: 'front', sw: 17 }, arrows: [arrow('M62 72 L54 78'), arrow('M138 72 L146 78')] },
+    { spec: { view: 'front', sw: 14 }, arrows: [arrow('M54 72 L62 78'), arrow('M146 72 L138 78')] },
+    { spec: { view: 'side', legs: [[2, 0], [-2, 0]], arms: [{ to: [96, 36] }, { to: [98, 36] }] }, arrows: [arrow('M118 66 L126 66')] },
   ],
   'back-clasp-round': [
-    { spec: { torso: 180, head: 180, arms: [{ to: [112, 84] }, { to: [114, 86] }] }, arrows: [] },
-    { spec: { torso: 178, head: 176, arms: [{ to: [138, 58] }, { to: [140, 60] }] }, arrows: [arrow('M156 58 L168 58')] },
-    { spec: {}, arrows: [arrow('M156 58 L168 58'), arrow('M84 56 Q78 72 86 88')] },
+    { spec: { view: 'front', arms: [[-8, -6], [8, 6]] }, arrows: [] },
+    { spec: { view: 'front', arms: [{ to: [97, 66] }, { to: [103, 66] }] }, arrows: [] },
+    { spec: { view: 'side', torso: 178, head: 176, arms: [{ to: [138, 58] }, { to: [140, 60] }], legs: [[2, 0], [-2, 0]] }, arrows: [arrow('M156 58 L168 58')] },
+    { spec: { view: 'side', torso: 166, head: 150, arms: [{ to: [146, 66] }, { to: [148, 68] }], legs: [[2, 0], [-2, 0]] }, arrows: [arrow('M156 66 L168 66'), arrow('M84 56 Q78 72 86 88')] },
   ],
   'back-seated-twist': [
     { spec: { sw: 15, head: 180, arms: [{ to: [92, 112], bend: 1 }, { to: [108, 112], bend: -1 }] }, arrows: [] },
