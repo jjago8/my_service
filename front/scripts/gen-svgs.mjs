@@ -34,9 +34,11 @@ const f = (p) => `${r1(p[0])} ${r1(p[1])}`;
 const ellipse = (c, rx, ry) => `M${r1(c[0] - rx)} ${r1(c[1])}a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0`;
 
 // 두 관절 IK: 기준점 B에서 목표 T로. bend=±1이 관절(팔꿈치·무릎)이 꺾이는 쪽.
-function ik(B, T, L1, L2, bend) {
+function ik(B, T, L1, L2, bend, minFlexDeg = 0) {
   const d = sub(T, B); const D = Math.hypot(d[0], d[1]);
-  const max = L1 + L2 - 0.01, min = Math.abs(L1 - L2) + 0.5;
+  // 굴곡 한계: 관절 안쪽 각이 minFlexDeg 미만으로 접히지 않게 최소 거리를 둔다.
+  const cosT = Math.cos((minFlexDeg * Math.PI) / 180);
+  const max = L1 + L2 - 0.01, min = Math.max(Math.abs(L1 - L2) + 0.5, Math.sqrt(L1 * L1 + L2 * L2 - 2 * L1 * L2 * cosT));
   const Dc = Math.min(max, Math.max(min, D));
   const u = D ? [d[0] / D, d[1] / D] : [0, 1];
   const a = (L1 * L1 - L2 * L2 + Dc * Dc) / (2 * Dc);
@@ -50,7 +52,36 @@ function fkChain(B, a, L1, L2, s = [1, 1]) {
   const j1 = add(B, dir(a[0]), L1 * s[0]);
   return [B, j1, add(j1, dir(a[1]), L2 * s[1])];
 }
-const limb = (B, spec, L1, L2) => (spec.to ? ik(B, spec.to, L1, L2, spec.bend ?? 1) : fkChain(B, spec.a ?? spec, L1, L2, spec.s));
+// ---------- 관절 규칙 ----------
+// 팔꿈치는 앞쪽으로만 접히고(전완이 앞으로 올라옴), 무릎은 뒤쪽으로만 접힌다(종아리가 뒤로 접힘). 과신전 없음.
+// 옆모습: 꺾이는 쪽을 몸이 바라보는 방향(face)에서 자동 결정. 정면·위: 몸 바깥쪽으로 꺾인다. (명세의 bend 값은 쓰지 않는다)
+// 굴곡 한계: 팔꿈치 안쪽 각 ≥ 35°, 무릎 ≥ 30°.
+const FLEX_MIN = { arm: 35, leg: 30 };
+const dotp = (a, b) => a[0] * b[0] + a[1] * b[1];
+function limb(B, spec, L1, L2, ctx) {
+  const { kind, view, face, i, right } = ctx;
+  if (spec.to) {
+    const T = spec.to;
+    if (view === 'side') return ik(B, T, L1, L2, kind === 'arm' ? face : -face, FLEX_MIN[kind]);
+    const out = add(add([0, 0], right, i), [0, kind === 'arm' ? 0.3 : 0]);
+    const score = (c) => { const j = c[1]; const m = [(B[0] + c[2][0]) / 2, (B[1] + c[2][1]) / 2]; return (j[0] - m[0]) * out[0] + (j[1] - m[1]) * out[1]; };
+    const A = ik(B, T, L1, L2, 1, FLEX_MIN[kind]), Bc = ik(B, T, L1, L2, -1, FLEX_MIN[kind]);
+    return score(A) >= score(Bc) ? A : Bc;
+  }
+  const c = fkChain(B, spec.a ?? spec, L1, L2, spec.s);
+  if (view !== 'side') return c;
+  // 각도로 준 팔다리: 접히는 방향이 틀리면 전완/종아리를 윗마디 기준으로 뒤집고, 굴곡 한계를 넘으면 줄인다.
+  const du = norm(sub(c[1], c[0]));
+  let df = norm(sub(c[2], c[1]));
+  const nA = [face * du[1], -face * du[0]]; // 윗마디 기준 앞쪽 법선
+  const want = kind === 'arm' ? 1 : -1;
+  if (dotp(df, nA) * want < -1e-6) { const k = 2 * dotp(df, du); df = [k * du[0] - df[0], k * du[1] - df[1]]; }
+  const phiMax = ((180 - FLEX_MIN[kind]) * Math.PI) / 180;
+  const phi = Math.acos(Math.max(-1, Math.min(1, dotp(du, df))));
+  if (phi > phiMax) { const sg = Math.sign(dotp(df, nA)) || want; df = add([du[0] * Math.cos(phiMax), du[1] * Math.cos(phiMax)], nA, Math.sin(phiMax) * sg); }
+  c[2] = add(c[1], df, L2 * (spec.s?.[1] ?? 1));
+  return c;
+}
 
 // 굵기가 변하는 캡슐(관절 a→b)
 function capsule(a, b, ra, rb) {
@@ -80,9 +111,24 @@ function build(spec) {
   const arms = spec.arms ?? [[-12, -8], [12, 8]];
   const legs = spec.legs ?? [[-4, -1], [4, 1]];
   const shapes = [];
+  const warns = [];
+  const deg = (r) => Math.round((r * 180) / Math.PI);
+  // 관절 가동범위 점검(옆모습): 어깨 뒤로 젖힘 ≤ 65°, 고관절 뒤로 젖힘 ≤ 60°(골반 기울기 포함), 팔꿈치·무릎 방향/굴곡
+  const check = (kind, [j0, j1, j2]) => {
+    if (view !== 'side') return;
+    const du = norm(sub(j1, j0)), df = norm(sub(j2, j1)), tb = [-up[0], -up[1]];
+    const ant = (v) => dotp(v, fw); // 앞쪽 성분
+    const ang0 = deg(Math.acos(Math.max(-1, Math.min(1, dotp(du, tb)))));
+    if (ant(du) >= 0) { if (kind === 'leg' && ang0 > 135) warns.push(`고관절 굽힘 ${ang0}°`); }
+    else if (ang0 > (kind === 'arm' ? 65 : 60)) warns.push(`${kind === "arm" ? "어깨" : "고관절"} 뒤로 ${ang0}° [${f(j0)}→${f(j1)}→${f(j2)}]`);
+    const nA = [face * du[1], -face * du[0]];
+    const s_ = dotp(df, nA) * (kind === 'arm' ? 1 : -1);
+    if (s_ < -0.02) warns.push(`${kind === 'arm' ? '팔꿈치' : '무릎'} 반대로 꺾임`);
+  };
 
   const drawLeg = (i, sp) => {
-    const [h0, k, an] = limb(hipP(i), sp, THIGH, SHIN);
+    const [h0, k, an] = limb(hipP(i), sp, THIGH, SHIN, { kind: 'leg', view, face, i, right });
+    check('leg', [h0, k, an]);
     shapes.push(capsule(h0, k, 6.4, 4.6), capsule(k, an, 4.6, 3));
     if (view === 'front') { shapes.push(ellipse([an[0] + i * 2.5, an[1] + 3], 4.4, 3)); return; }
     const sd = sub(an, k);
@@ -90,7 +136,8 @@ function build(spec) {
     shapes.push(capsule(an, add(an, fd, 8), 3, 2.4));
   };
   const drawArm = (i, sp) => {
-    const [s0, e, w] = limb(shoulder(i), sp, UP_ARM, FORE);
+    const [s0, e, w] = limb(shoulder(i), sp, UP_ARM, FORE, { kind: 'arm', view, face, i, right });
+    check('arm', [s0, e, w]);
     shapes.push(capsule(s0, e, 4.3, 3.3), capsule(e, w, 3.3, 2.4), ellipse(w, 3, 3));
   };
 
@@ -106,7 +153,7 @@ function build(spec) {
   }
   if (view !== 'side') { drawArm(-1, arms[0]); drawArm(1, arms[1]); } else { drawArm(1, arms[1]); drawLeg(1, legs[1]); }
   shapes.push(capsule(N, add(N, dir(hd), NECK + 3), 3.4, 3));
-  return { shapes, head: { d: ellipse(HC, 6.4, 7.8), cx: r1(HC[0]), cy: r1(HC[1]), rot: r1(180 - hd) } };
+  return { warns, shapes, head: { d: ellipse(HC, 6.4, 7.8), cx: r1(HC[0]), cy: r1(HC[1]), rot: r1(180 - hd) } };
 }
 
 function render(spec) {
@@ -180,10 +227,10 @@ const P = {
       arms: [{ to: [116, 112], bend: 1 }, { to: [124, 88], bend: -1 }] },
   }),
   'waist-knee-to-chest': () => ({
-    props: [floor], arrows: [arrow('M104 100 Q94 92 88 100')],
-    spec: { view: 'side', hip: [100, 134], torso: 270, face: -1, head: 270,
-      arms: [{ to: [78, 118] }, { to: [78, 118] }],
-      legs: [{ to: [148, 139], bend: -1 }, { to: [90, 118], bend: 1 }] },
+    props: [floor], arrows: [arrow('M96 100 Q86 94 82 104')],
+    spec: { view: 'side', hip: [100, 134], torso: 270, face: 1, head: 270,
+      arms: [{ to: [86, 114] }, { to: [88, 116] }],
+      legs: [{ to: [150, 139] }, { a: [220, 70] }] },
   }),
   'waist-lying-twist': () => ({
     props: [mat], arrows: [arrow('M122 88 Q134 108 154 112')],
@@ -199,19 +246,18 @@ const P = {
   }),
   'hip-figure-four': () => ({
     props: [floor], arrows: [arrow('M122 92 L122 82')],
-    spec: { view: 'side', hip: [86, 134], torso: 270, face: -1, head: 270,
+    spec: { view: 'side', hip: [86, 134], torso: 270, face: 1, head: 270,
       arms: [{ to: [106, 112] }, { to: [108, 114] }],
       legs: [{ to: [122, 138], bend: -1 }, { to: [110, 110], bend: -1 }] },
   }),
   'hip-seated-figure-four': () => ({
-    props: [chairSide(64)], arrows: [arrow('M118 78 L112 88')],
-    spec: { view: 'side', hip: SIT_SIDE, torso: 162, head: 150,
-      arms: [{ to: [106, 96], bend: 1 }, { to: [108, 98], bend: 1 }],
-      legs: [{ a: [90, 0] }, { to: [106, 104], bend: -1 }] },
+    props: [chairFront], arrows: [arrow('M60 98 L72 104')],
+    spec: { view: 'front', hip: SIT_FRONT, legs: [{ a: [-75, 0], s: [0.35, 1] }, { to: [86, 104] }],
+      arms: [{ to: [92, 104] }, { to: [104, 102] }] },
   }),
   'hip-pigeon': () => ({
     props: [floor], arrows: [arrow('M122 72 Q134 86 130 100')],
-    spec: { view: 'side', hip: [96, 132], torso: 172, head: 168,
+    spec: { view: 'side', hip: [96, 132], torso: 152, head: 146,
       arms: [{ to: [122, 141] }, { to: [124, 141] }],
       legs: [{ a: [272, 271] }, { a: [66, 276] }] },
   }),
@@ -223,7 +269,7 @@ const P = {
   }),
   'leg-hamstring-seated': () => ({
     props: [chairSide(64)], arrows: [arrow('M142 112 L154 112')],
-    spec: { view: 'side', hip: SIT_SIDE, torso: 142, head: 130,
+    spec: { view: 'side', hip: SIT_SIDE, torso: 148, head: 136,
       arms: [{ to: [122, 124] }, { to: [126, 126] }],
       legs: [{ a: [90, 0] }, { to: [128, 137], bend: -1 }] },
   }),
@@ -252,10 +298,10 @@ const P = {
       legs: [{ to: [76, 139], bend: 1 }, { a: [2, 0] }] },
   }),
   'foot-sole-seated': () => ({
-    props: [chairSide(64)], arrows: [arrow('M92 82 L86 76')],
-    spec: { view: 'side', hip: SIT_SIDE, torso: 166, head: 156,
-      arms: [{ to: [112, 98], bend: 1 }, { to: [112, 96], bend: 1 }],
-      legs: [{ a: [90, 0] }, { to: [112, 100], bend: -1 }] },
+    props: [chairSide(64)], arrows: [arrow('M130 92 L124 88')],
+    spec: { view: 'side', hip: SIT_SIDE, torso: 168, head: 158,
+      arms: [{ to: [126, 100] }, { to: [128, 102] }],
+      legs: [{ a: [90, 0] }, { to: [130, 104] }] },
   }),
   'foot-sole-standing': () => ({
     props: [floor, wall(148)], arrows: [arrow('M66 126 L58 134')],
@@ -267,7 +313,7 @@ const P = {
     props: [chairSide(64)], arrows: [], extra: [ring(136, 96, 12)],
     spec: { view: 'side', hip: SIT_SIDE, torso: 176, head: 176,
       arms: [{ to: [100, 102], bend: 1 }, { to: [102, 104], bend: 1 }],
-      legs: [{ a: [90, 0] }, { to: [128, 94], bend: -1 }] },
+      legs: [{ a: [90, 0] }, { to: [132, 108] }] },
   }),
   'arm-wrist-inner': () => ({
     props: [chairSide(64)], arrows: [arrow('M132 56 L132 66')],
@@ -297,7 +343,7 @@ const FRAMES = {
   'leg-hamstring-seated': [
     { spec: { torso: 180, head: 180, arms: [{ to: [100, 104] }, { to: [102, 106] }] }, arrows: [] },
     { spec: { torso: 164, head: 160, arms: [{ to: [112, 112] }, { to: [114, 114] }] }, arrows: [arrow('M104 62 Q112 66 114 74')] },
-    { spec: { torso: 138, head: 126, arms: [{ to: [126, 126] }, { to: [128, 128] }] }, arrows: [arrow('M142 112 L154 112')], extra: [ring(120, 112, 16)] },
+    { spec: { torso: 148, head: 136, arms: [{ to: [126, 126] }, { to: [128, 128] }] }, arrows: [arrow('M142 112 L154 112')], extra: [ring(120, 112, 16)] },
   ],
   'back-cat-cow': [
     { spec: { torso: 90, head: 92 }, arrows: [] },
@@ -353,9 +399,9 @@ const FRAMES = {
     { spec: {}, arrows: [arrow('M122 40 Q138 56 132 74')] },
   ],
   'waist-knee-to-chest': [
-    { spec: { arms: [{ to: [96, 140] }, { to: [98, 140] }], legs: [{ to: [150, 139], bend: -1 }, { to: [152, 139], bend: -1 }] }, arrows: [] },
-    { spec: { arms: [{ to: [110, 120] }, { to: [112, 122] }], legs: [{ to: [150, 139], bend: -1 }, { to: [118, 124], bend: 1 }] }, arrows: [] },
-    { spec: {}, arrows: [arrow('M104 100 Q94 92 88 100')] },
+    { spec: { arms: [{ to: [96, 140] }, { to: [98, 140] }], legs: [{ to: [150, 139] }, { to: [152, 139] }] }, arrows: [] },
+    { spec: { arms: [{ to: [108, 112] }, { to: [110, 114] }], legs: [{ to: [150, 139] }, { a: [160, 100] }] }, arrows: [] },
+    { spec: {}, arrows: [arrow('M96 100 Q86 94 82 104')] },
   ],
   'waist-lying-twist': [
     { spec: { legs: [{ a: [90, 90] }, { a: [90, 90] }] }, arrows: [] },
@@ -373,14 +419,14 @@ const FRAMES = {
     { spec: {}, arrows: [arrow('M122 92 L122 82')] },
   ],
   'hip-seated-figure-four': [
-    { spec: { torso: 180, head: 180, arms: [{ to: [100, 106] }, { to: [102, 108] }], legs: [[88, 2], [92, 0]] }, arrows: [] },
-    { spec: { torso: 178, head: 178, arms: [{ to: [100, 100] }, { to: [102, 102] }] }, arrows: [] },
-    { spec: {}, arrows: [arrow('M118 78 L112 88')] },
+    { spec: { legs: sitFrontLegs, arms: [{ to: [90, 112] }, { to: [110, 112] }] }, arrows: [] },
+    { spec: { legs: [{ a: [-75, 0], s: [0.35, 1] }, { to: [92, 108] }], arms: [{ to: [94, 106] }, { to: [108, 106] }] }, arrows: [] },
+    { spec: {}, arrows: [arrow('M60 98 L72 104')] },
   ],
   'hip-pigeon': [
     { spec: { hip: [62, 106], torso: 92, head: 92, arms: [{ to: [96, 141] }, { to: [100, 141] }], legs: [{ a: [-4, 264] }, { a: [4, 264] }] }, arrows: [] },
     { spec: {}, arrows: [] },
-    { spec: { torso: 142, head: 128, arms: [{ to: [126, 141] }, { to: [128, 141] }] }, arrows: [arrow('M122 72 Q134 86 130 100')] },
+    { spec: { torso: 128, head: 114, arms: [{ to: [122, 141] }, { to: [124, 141] }] }, arrows: [arrow('M122 72 Q134 86 130 100')] },
   ],
   'leg-quad-standing': [
     { spec: { arms: [[-6, -4], { to: [144, 54], bend: 1 }], legs: [[2, 0], [-2, 0]] }, arrows: [] },
@@ -401,8 +447,8 @@ const FRAMES = {
   ],
   'foot-sole-seated': [
     { spec: { torso: 180, head: 180, arms: [{ to: [100, 106] }, { to: [102, 108] }], legs: [[88, 2], [92, 0]] }, arrows: [] },
-    { spec: { torso: 176, head: 172, arms: [{ to: [100, 102] }, { to: [102, 104] }] }, arrows: [] },
-    { spec: {}, arrows: [arrow('M92 82 L86 76')] },
+    { spec: { torso: 174, head: 168, arms: [{ to: [112, 100] }, { to: [114, 102] }], legs: [{ a: [90, 0] }, { to: [128, 116] }] }, arrows: [] },
+    { spec: {}, arrows: [arrow('M130 92 L124 88')] },
   ],
   'foot-sole-standing': [
     { spec: { arms: [{ to: [142, 54] }, { to: [144, 56] }], legs: [[2, 0], [-2, 0]] }, arrows: [] },
@@ -411,7 +457,7 @@ const FRAMES = {
   'ankle-rotation-seated': [
     { spec: { arms: [{ to: [100, 106] }, { to: [102, 108] }], legs: [[88, 2], [92, 0]] }, arrows: [] },
     { spec: {}, arrows: [] },
-    { spec: {}, arrows: [arrow('M150 84 Q154 96 144 104')], extra: [ring(136, 96, 12)] },
+    { spec: {}, arrows: [arrow('M156 94 Q160 108 150 118')], extra: [ring(140, 108, 12)] },
   ],
   'arm-wrist-inner': [
     { spec: { arms: [{ to: [100, 106] }, { to: [102, 108] }] }, arrows: [] },
@@ -457,23 +503,32 @@ ${panel(body)}
 
 function wrapAnim(alt, base, frames, cycle = 6) {
   const n = frames.length;
-  const built = frames.map((c) => build({ ...base.spec, ...c.spec }));
+  const specs = frames.map((c) => ({ ...base.spec, ...c.spec }));
+  const built = specs.map((sp) => build(sp));
   const hold = 0.14, tr = 1 / n - hold;
   const times = [], idx = [];
-  for (let i = 0; i < n; i++) {
-    const a = i * (hold + tr);
-    times.push(a, a + hold); idx.push(i, i);
-  }
+  for (let i = 0; i < n; i++) { const a = i * (hold + tr); times.push(a, a + hold); idx.push(i, i); }
   times.push(1); idx.push(0);
   const kt = times.map((t) => r1(t * 1000) / 1000).join(';');
   const spline = times.slice(1).map((_, k) => (idx[k] === idx[k + 1] ? '0 0 1 1' : '0.4 0 0.2 1')).join(';');
   const anim = (attr, vals) => `<animate attributeName="${attr}" dur="${cycle}s" repeatCount="indefinite" calcMode="spline" keyTimes="${kt}" keySplines="${spline}" values="${vals}"/>`;
-  const shapesN = built[0].shapes.length;
-  const paths = [];
-  for (let k = 0; k < shapesN; k++) paths.push(`<path d="${built[0].shapes[k]}">${anim('d', idx.map((i) => built[i].shapes[k]).join(';'))}</path>`);
-  const hd = built.map((b) => b.head);
-  paths.push(`<path d="${hd[0].d}" transform="rotate(${hd[0].rot} ${hd[0].cx} ${hd[0].cy})"><animateTransform attributeName="transform" type="rotate" dur="${cycle}s" repeatCount="indefinite" calcMode="spline" keyTimes="${kt}" keySplines="${spline}" values="${idx.map((i) => `${hd[i].rot} ${hd[i].cx} ${hd[i].cy}`).join(';')}"/><animate attributeName="d" dur="${cycle}s" repeatCount="indefinite" calcMode="spline" keyTimes="${kt}" keySplines="${spline}" values="${idx.map((i) => hd[i].d).join(';')}"/></path>`);
-  const all = paths.join('');
+  // 앵글(view)이 같은 연속 컷은 한 덩어리(run)로 묶어 도형을 부드럽게 변형하고, 앵글이 바뀌는 곳은 덩어리끼리 크로스페이드한다.
+  const runs = [];
+  specs.forEach((sp, i) => { const v = sp.view ?? 'front'; const last = runs[runs.length - 1]; if (last && last.view === v) last.end = i; else runs.push({ view: v, start: i, end: i }); });
+  const groups = runs.map((r) => {
+    const at = (k) => Math.min(r.end, Math.max(r.start, idx[k]));
+    const cnt = built[r.start].shapes.length;
+    const paths = [];
+    for (let q = 0; q < cnt; q++) paths.push(`<path d="${built[r.start].shapes[q]}">${runs.length === 1 && r.start === r.end ? '' : anim('d', idx.map((_, k) => built[at(k)].shapes[q]).join(';'))}</path>`);
+    const hd = built.map((b) => b.head);
+    const h0 = hd[r.start];
+    paths.push(`<path d="${h0.d}" transform="rotate(${h0.rot} ${h0.cx} ${h0.cy})"><animateTransform attributeName="transform" type="rotate" dur="${cycle}s" repeatCount="indefinite" calcMode="spline" keyTimes="${kt}" keySplines="${spline}" values="${idx.map((_, k) => { const h = hd[at(k)]; return `${h.rot} ${h.cx} ${h.cy}`; }).join(';')}"/><animate attributeName="d" dur="${cycle}s" repeatCount="indefinite" calcMode="spline" keyTimes="${kt}" keySplines="${spline}" values="${idx.map((_, k) => hd[at(k)].d).join(';')}"/></path>`);
+    const op = runs.length > 1
+      ? `<animate attributeName="opacity" dur="${cycle}s" repeatCount="indefinite" keyTimes="${kt}" values="${idx.map((i) => (i >= r.start && i <= r.end ? 1 : 0)).join(';')}"/>` : '';
+    const pr = (frames[r.start].props ?? base.props).join('') + (frames[r.start].label ? `<text x="8" y="152" font-size="8" fill="#8fdcff" font-family="sans-serif">${frames[r.start].label}</text>` : '');
+    return { all: paths.join(''), op, pr };
+  });
+  const layer = (cls, extra = '') => `<g class="${cls}" ${extra}>${groups.map((g) => `<g>${g.op}${g.all}</g>`).join('')}</g>`;
   const marks = frames.map((c, i) => {
     const a = i * (hold + tr), vis = [0, 0, 1, 1, 0, 0], ts = [0, Math.max(0, a - 0.02), a + 0.01, a + hold, Math.min(1, a + hold + 0.03), 1];
     const items = [...(c.extra ?? []), ...(c.arrows ?? [])].join('');
@@ -481,7 +536,7 @@ function wrapAnim(alt, base, frames, cycle = 6) {
   });
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" role="img" aria-label="${esc(alt)}">
 ${DEFS}
-${panel([...base.props, `<g class="hl-out" filter="url(#glow)">${all}</g>`, `<g class="hl-in">${all}</g>`, `<g class="hl-dots">${all}</g>`, ...marks])}
+${panel([groups.map((g) => `<g>${g.op}${g.pr}</g>`).join(''), layer('hl-out', 'filter="url(#glow)"'), layer('hl-in'), layer('hl-dots'), ...marks])}
 </svg>
 `;
 }
@@ -497,8 +552,14 @@ for (const bp of seed.body_parts) {
     const fr = FRAMES[base];
     const svg = fr ? wrapAnim(st.image_alt, p, fr, Math.round(fr.length * 2.2 * 10) / 10) : wrap(st.image_alt, [...p.props, ...render(p.spec), ...(p.extra ?? []), ...p.arrows]);
     writeFileSync(resolve(outDir, `${base}.svg`), svg);
+    if (process.env.DUMP_FRAMES && fr) { // 점검용: 컷별 정지 그림을 지정 폴더에 저장
+      mkdirSync(process.env.DUMP_FRAMES, { recursive: true });
+      fr.forEach((c, i) => writeFileSync(resolve(process.env.DUMP_FRAMES, `${base}_${i + 1}.svg`), wrap(st.image_alt, [...(c.props ?? p.props), ...render({ ...p.spec, ...c.spec }), ...(c.extra ?? []), ...(c.arrows ?? [])])));
+    }
     n++;
   }
 }
+const allSpecs = Object.keys(P).flatMap((k) => { const p = P[k](); return (FRAMES[k] ?? [{ spec: {} }]).map((c, i) => [`${k}#${i + 1}`, build({ ...p.spec, ...c.spec }).warns]); });
+for (const [k, w] of allSpecs) if (w.length) console.warn(`관절 점검 ${k}: ${[...new Set(w)].join(', ')}`);
 console.log(`SVG ${n}개 생성${missing.length ? `, 정의 없음: ${missing.join(', ')}` : ''}`);
 
