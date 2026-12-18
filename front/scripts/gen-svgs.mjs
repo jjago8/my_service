@@ -1,0 +1,161 @@
+// 스트레칭 선 그림(SVG) 생성기. 사용: node scripts/gen-svgs.mjs → front/public/images/*.svg
+// 단순한 막대 인물 + 소품(의자·벽·바닥)으로 자세의 윤곽만 보여 준다. 이미지 파일명은 db/seed.json의 image_url 기준.
+import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const outDir = resolve(here, '../public/images');
+const seed = JSON.parse(readFileSync(resolve(here, '../../db/seed.json'), 'utf8'));
+
+const FLOOR = 142;
+const floor = `<line x1="10" y1="${FLOOR}" x2="190" y2="${FLOOR}" class="prop"/>`;
+const chairSide = (x = 60) => // 오른쪽을 보고 앉는 의자(옆모습)
+  `<polyline class="prop" points="${x},${FLOOR} ${x},100 ${x + 50},100 ${x + 50},${FLOOR}"/><polyline class="prop" points="${x},100 ${x},52"/>`;
+const chairFront = `<polyline class="prop" points="68,${FLOOR} 68,102 132,102 132,${FLOOR}"/>`;
+const wall = (x) => `<line x1="${x}" y1="20" x2="${x}" y2="${FLOOR}" class="prop wall"/>`;
+const arrow = (d) => `<path d="${d}" class="arrow" marker-end="url(#ah)"/>`;
+const head = (x, y) => `<circle cx="${x}" cy="${y}" r="10" class="fig head"/>`;
+const chain = (...p) => `<polyline class="fig" points="${p.map((q) => q.join(',')).join(' ')}"/>`;
+// 옆모습 앉은 자세 기본(오른쪽 향함): 엉덩이 (78,98)
+const seated = (extra = '') => chairSide(60) + extra;
+
+const P = {
+  'neck-side-tilt': () => [
+    chairFront, head(92, 40), chain([100, 60], [100, 102]), chain([80, 64], [120, 64]),
+    chain([120, 64], [128, 90], [124, 102]), chain([80, 64], [70, 48], [86, 34]),
+    chain([92, 102], [90, FLOOR]), chain([108, 102], [110, FLOOR]), arrow('M70 24 Q95 12 118 26'),
+  ],
+  'neck-chin-tuck': () => [
+    seated(), head(88, 42), chain([78, 56], [78, 98]), chain([78, 98], [115, 98], [115, FLOOR]),
+    chain([78, 62], [96, 76], [112, 76]), arrow('M118 40 L100 40'),
+  ],
+  'neck-forward-bend': () => [
+    seated(), head(100, 56), chain([78, 98], [78, 60], [92, 50]), chain([78, 98], [115, 98], [115, FLOOR]),
+    chain([78, 62], [86, 44], [102, 40]), arrow('M118 44 Q122 60 112 72'),
+  ],
+  'shoulder-cross-arm': () => [
+    floor, head(100, 28), chain([100, 40], [100, 88]), chain([100, 88], [92, FLOOR]), chain([100, 88], [108, FLOOR]),
+    chain([100, 50], [128, 56], [80, 56]), chain([100, 50], [72, 66], [112, 54]), arrow('M138 48 L128 56'),
+  ],
+  'shoulder-shrug-roll': () => [
+    floor, head(100, 26), chain([100, 38], [100, 88]), chain([100, 88], [92, FLOOR]), chain([100, 88], [108, FLOOR]),
+    chain([78, 48], [122, 48]), chain([78, 48], [70, 74], [72, 94]), chain([122, 48], [130, 74], [128, 94]),
+    arrow('M60 52 Q52 36 66 30'), arrow('M140 52 Q148 36 134 30'),
+  ],
+  'shoulder-overhead-triceps': () => [
+    floor, head(100, 28), chain([100, 40], [100, 88]), chain([100, 88], [92, FLOOR]), chain([100, 88], [108, FLOOR]),
+    chain([100, 50], [116, 36], [96, 40]), chain([100, 50], [76, 54], [112, 34]),
+  ],
+  'chest-doorway': () => [
+    `<polyline class="prop" points="30,${FLOOR} 30,16 170,16 170,${FLOOR}"/>`, floor,
+    head(100, 36), chain([100, 48], [100, 94]), chain([100, 94], [84, FLOOR]), chain([100, 94], [122, FLOOR]),
+    chain([100, 58], [60, 58], [34, 40]), chain([100, 58], [140, 58], [166, 40]), arrow('M100 22 L100 30'),
+  ],
+  'chest-clasp-back': () => [
+    floor, head(96, 28), chain([100, 40], [100, 88]), chain([100, 88], [92, FLOOR]), chain([100, 88], [108, FLOOR]),
+    chain([100, 50], [108, 74], [122, 96]), chain([100, 50], [104, 76], [122, 96]), arrow('M130 56 L134 40'),
+  ],
+  'chest-hands-behind-head-breathing': () => [
+    floor, head(100, 30), chain([100, 42], [100, 90]), chain([100, 90], [92, FLOOR]), chain([100, 90], [108, FLOOR]),
+    chain([100, 52], [66, 56], [88, 34]), chain([100, 52], [134, 56], [112, 34]), arrow('M56 70 L48 76'), arrow('M144 70 L152 76'),
+  ],
+  'back-cat-cow': () => [
+    floor, head(142, 84), chain([134, 92], [112, 70], [70, 74]), chain([70, 74], [64, FLOOR]),
+    chain([70, 74], [84, 96], [84, FLOOR]), chain([128, 94], [132, FLOOR]), arrow('M90 56 Q106 46 120 58'),
+  ],
+  'back-clasp-round': () => [
+    floor, head(104, 44), chain([92, 90], [92, 58], [100, 52]), chain([92, 90], [84, FLOOR]), chain([92, 90], [102, FLOOR]),
+    chain([96, 62], [122, 60], [140, 58]), arrow('M150 58 L162 58'), arrow('M80 56 Q76 70 82 82'),
+  ],
+  'back-seated-twist': () => [
+    seated(), head(78, 42), chain([78, 98], [78, 56]), chain([78, 98], [115, 98], [115, FLOOR]),
+    chain([66, 62], [90, 62]), chain([66, 62], [56, 74], [58, 56]), chain([90, 62], [100, 76], [62, 80]),
+    arrow('M96 38 Q112 44 112 58'),
+  ],
+  'waist-knee-to-chest': () => [
+    floor, head(36, 128), chain([48, 134], [98, 134]), chain([98, 134], [150, FLOOR - 2]),
+    chain([98, 134], [112, 104], [92, 106]), chain([62, 132], [84, 112], [106, 108]), arrow('M122 90 Q112 84 108 94'),
+  ],
+  'waist-lying-twist': () => [
+    floor, head(36, 128), chain([48, 134], [98, 134]), chain([60, 134], [36, 112], [14, 112]),
+    chain([60, 134], [84, 134], [150, 142]), chain([98, 134], [120, 108], [150, 138]),
+    chain([98, 134], [116, 104], [140, 132]), arrow('M120 90 Q150 96 160 124'),
+  ],
+  'waist-prone-press': () => [
+    floor, head(54, 96), chain([66, 112], [160, 136]), chain([160, 136], [186, 140]),
+    chain([70, 118], [66, 138], [88, 140]), arrow('M40 70 L40 82'),
+  ],
+  'hip-figure-four': () => [
+    floor, head(36, 128), chain([48, 134], [98, 134]), chain([98, 134], [116, 104], [124, 128]),
+    chain([98, 134], [122, 112], [150, 112], [150, 130]), chain([60, 134], [76, 134]), arrow('M150 98 L150 88'),
+  ],
+  'hip-seated-figure-four': () => [
+    seated(), head(100, 56), chain([78, 98], [78, 66], [92, 58]), chain([78, 98], [112, 98], [112, FLOOR]),
+    chain([78, 98], [118, 86], [90, 86]), chain([84, 62], [110, 76], [118, 84]), arrow('M130 70 L124 80'),
+  ],
+  'hip-pigeon': () => [
+    floor, head(100, 30), chain([100, 42], [100, 100]), chain([100, 100], [138, 122], [112, 134]),
+    chain([100, 100], [60, 134], [30, 136]), chain([100, 52], [94, 82], [100, 134]), arrow('M118 40 Q130 54 124 70'),
+  ],
+  'leg-quad-standing': () => [
+    floor, wall(150), head(100, 28), chain([100, 40], [100, 88]), chain([100, 88], [100, FLOOR]),
+    chain([100, 88], [104, 114], [72, 118]), chain([100, 50], [92, 76], [74, 116]), chain([100, 50], [126, 54], [150, 52]),
+    arrow('M60 108 L66 100'),
+  ],
+  'leg-hamstring-seated': () => [
+    seated(), head(100, 52), chain([78, 98], [78, 64], [96, 56]), chain([78, 98], [118, 98], [120, 98]),
+    chain([78, 98], [150, 98]), chain([84, 66], [122, 76], [146, 92]), arrow('M150 120 L162 120'),
+  ],
+  'thigh-inner-seated': () => [
+    chairFront, head(100, 30), chain([100, 42], [100, 102]), chain([80, 56], [120, 56]),
+    chain([100, 102], [66, 112], [58, FLOOR]), chain([100, 102], [134, 112], [142, FLOOR]),
+    chain([80, 56], [66, 84], [70, 108]), chain([120, 56], [134, 84], [130, 108]), arrow('M56 98 L46 104'), arrow('M144 98 L154 104'),
+  ],
+  'leg-calf-wall': () => [
+    floor, wall(160), head(120, 36), chain([112, 48], [96, 96]), chain([96, 96], [110, 118], [106, FLOOR]),
+    chain([96, 96], [60, FLOOR - 2]), chain([114, 58], [140, 62], [158, 60]), arrow('M70 120 L58 130'),
+  ],
+  'calf-seated-stretch': () => [
+    floor, head(60, 64), chain([52, 130], [56, 76]), chain([52, 130], [120, 130]), chain([52, 130], [80, 108], [86, FLOOR - 2]),
+    chain([58, 88], [104, 104], [128, 120]), chain([128, 130], [140, 112]), arrow('M150 100 L160 90'),
+  ],
+  'calf-shin-standing': () => [
+    floor, wall(160), head(110, 28), chain([110, 40], [108, 88]), chain([108, 88], [112, FLOOR]),
+    chain([108, 88], [100, 116], [84, 130], [70, 138]), chain([110, 50], [136, 54], [158, 50]), arrow('M60 124 L52 134'),
+  ],
+  'foot-sole-seated': () => [
+    seated(), head(100, 54), chain([78, 98], [78, 64], [90, 58]), chain([78, 98], [114, 98], [114, FLOOR]),
+    chain([78, 98], [118, 88], [96, 84]), chain([84, 66], [102, 76], [100, 84]), arrow('M80 76 L72 70'),
+  ],
+  'foot-sole-standing': () => [
+    floor, wall(160), head(110, 28), chain([110, 40], [108, 88]), chain([108, 88], [112, FLOOR]),
+    chain([108, 88], [92, 116], [78, 136], [86, 140]), chain([110, 50], [136, 54], [158, 50]), arrow('M70 122 L62 130'),
+  ],
+  'ankle-rotation-seated': () => [
+    seated(), head(78, 44), chain([78, 98], [78, 58]), chain([78, 98], [112, 98], [140, 86]),
+    chain([84, 64], [108, 78], [128, 92]), `<circle cx="148" cy="88" r="12" class="arrow" fill="none" stroke-dasharray="3 3"/>`,
+    chain([78, 98], [100, 100], [112, FLOOR]),
+  ],
+};
+
+const wrap = (alt, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" role="img" aria-label="${alt.replace(/"/g, '&quot;')}">
+<defs><marker id="ah" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#c0612b"/></marker></defs>
+<style>.fig{fill:none;stroke:#2c5a45;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.head{fill:#fff}.prop{fill:none;stroke:#9aa5a0;stroke-width:2.5;stroke-linecap:round}.wall{stroke-width:5}.arrow{fill:none;stroke:#c0612b;stroke-width:2.5;stroke-linecap:round}</style>
+<rect width="200" height="160" fill="#f6f8f7"/>
+${body.join('\n')}
+</svg>
+`;
+
+mkdirSync(outDir, { recursive: true });
+const missing = [];
+let n = 0;
+for (const bp of seed.body_parts) {
+  for (const st of bp.stretches) {
+    const base = st.image_url.replace(/^\/images\//, '').replace(/\.[a-z]+$/i, '');
+    if (!P[base]) { missing.push(base); continue; }
+    writeFileSync(resolve(outDir, `${base}.svg`), wrap(st.image_alt, P[base]()));
+    n++;
+  }
+}
+console.log(`SVG ${n}개 생성${missing.length ? `, 정의 없음: ${missing.join(', ')}` : ''}`);

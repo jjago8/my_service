@@ -22,6 +22,8 @@ export default defineConfig(({ command, mode }) => {
       globals: true,
       setupFiles: ['./src/test-setup.js'],
       css: false,
+      // .env.local(실제 백엔드 연결용)과 무관하게 단위 테스트는 항상 목업·dev 인증으로 실행한다.
+      env: { VITE_API_MOCK: 'true', VITE_AUTH_MODE: 'dev' },
     },
   };
 });

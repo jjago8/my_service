@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" role="img" aria-label="누워서 양 무릎을 한쪽 바닥으로 넘긴 모습">
+<defs><marker id="ah" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#c0612b"/></marker></defs>
+<style>.fig{fill:none;stroke:#2c5a45;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.head{fill:#fff}.prop{fill:none;stroke:#9aa5a0;stroke-width:2.5;stroke-linecap:round}.wall{stroke-width:5}.arrow{fill:none;stroke:#c0612b;stroke-width:2.5;stroke-linecap:round}</style>
+<rect width="200" height="160" fill="#f6f8f7"/>
+<line x1="10" y1="142" x2="190" y2="142" class="prop"/>
+<circle cx="36" cy="128" r="10" class="fig head"/>
+<polyline class="fig" points="48,134 98,134"/>
+<polyline class="fig" points="60,134 36,112 14,112"/>
+<polyline class="fig" points="60,134 84,134 150,142"/>
+<polyline class="fig" points="98,134 120,108 150,138"/>
+<polyline class="fig" points="98,134 116,104 140,132"/>
+<path d="M120 90 Q150 96 160 124" class="arrow" marker-end="url(#ah)"/>
+</svg>

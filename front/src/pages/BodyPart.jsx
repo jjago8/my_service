@@ -15,7 +15,7 @@ export default function BodyPart() {
       <p className="crumbs"><Link to="/">← 부위 목록</Link></p>
       <h1>{name ? `${name} 스트레칭` : '스트레칭'}</h1>
       {list.loading && <Loading />}
-      {list.error && <ErrorState error={list.error} onRetry={list.reload} />}
+      {list.error && <ErrorState error={list.error} onRetry={list.error.status === 404 || list.error.status === 400 ? undefined : list.reload} />}
       {list.data && list.data.length === 0 && <Empty text="이 부위에 등록된 스트레칭이 없습니다." />}
       {list.data && list.data.length > 0 && (
         <ul className="list">

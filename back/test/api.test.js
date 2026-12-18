@@ -9,6 +9,9 @@ import { createSqliteData } from '../src/data/sqlite.js';
 import { createApp } from '../src/app.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const seed = JSON.parse(fs.readFileSync(path.join(root, 'db/seed.json'), 'utf8'));
+const PART_COUNT = seed.body_parts.length;
+const FIRST_PART_STRETCHES = seed.body_parts[0].stretches.length;
 let tmp, data, server, base;
 
 before(async () => {
@@ -39,11 +42,11 @@ test('GET /health', async () => {
   assert.deepEqual(await r.json(), { ok: true });
 });
 
-test('GET /api/body-parts: [{id,name}] 7개, 정렬', async () => {
+test('GET /api/body-parts: [{id,name}] 시드 부위 수, 정렬', async () => {
   const r = await get('/api/body-parts');
   assert.equal(r.status, 200);
   const list = await r.json();
-  assert.equal(list.length, 9);
+  assert.equal(list.length, PART_COUNT);
   assert.deepEqual(Object.keys(list[0]).sort(), ['id', 'name']);
   assert.equal(list[0].id, 1);
 });
@@ -52,7 +55,7 @@ test('GET /api/body-parts/:id/stretches: 요약 필드만', async () => {
   const r = await get('/api/body-parts/1/stretches');
   assert.equal(r.status, 200);
   const list = await r.json();
-  assert.equal(list.length, 3);
+  assert.equal(list.length, FIRST_PART_STRETCHES);
   assert.deepEqual(Object.keys(list[0]).sort(),
     ['duration_label', 'id', 'image_alt', 'image_url', 'name']);
 });

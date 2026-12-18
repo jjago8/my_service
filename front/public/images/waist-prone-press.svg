@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" role="img" aria-label="엎드려 팔꿈치로 상체를 살짝 들어 올린 모습">
+<defs><marker id="ah" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#c0612b"/></marker></defs>
+<style>.fig{fill:none;stroke:#2c5a45;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.head{fill:#fff}.prop{fill:none;stroke:#9aa5a0;stroke-width:2.5;stroke-linecap:round}.wall{stroke-width:5}.arrow{fill:none;stroke:#c0612b;stroke-width:2.5;stroke-linecap:round}</style>
+<rect width="200" height="160" fill="#f6f8f7"/>
+<line x1="10" y1="142" x2="190" y2="142" class="prop"/>
+<circle cx="54" cy="96" r="10" class="fig head"/>
+<polyline class="fig" points="66,112 160,136"/>
+<polyline class="fig" points="160,136 186,140"/>
+<polyline class="fig" points="70,118 66,138 88,140"/>
+<path d="M40 70 L40 82" class="arrow" marker-end="url(#ah)"/>
+</svg>

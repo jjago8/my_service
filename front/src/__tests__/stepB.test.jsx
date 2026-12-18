@@ -1,10 +1,13 @@
 import { describe, it, expect, beforeEach } from 'vitest';
+import { readFileSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import App from '../App.jsx';
 import { devAdapter } from '../auth/devAdapter.js';
 
+const seed = JSON.parse(readFileSync(resolve(process.cwd(), '../db/seed.json'), 'utf8'));
 const renderAt = (path) => render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
 beforeEach(async () => {
   await devAdapter.signIn('t@t.co');
@@ -24,9 +27,17 @@ describe('데이터 화면 (목업)', () => {
   it('이미지 누락(로드 실패) 시 플레이스홀더, 정상이면 image_alt', async () => {
     renderAt('/stretches/1');
     const img = await screen.findByAltText(/머리를 한쪽으로 기울여/);
-    expect(img).toHaveAttribute('src', '/images/neck-side-tilt.jpg');
+    expect(img).toHaveAttribute('src', seed.body_parts[0].stretches[0].image_url);
+    expect(screen.getByText(/이미지 출처: /)).toBeInTheDocument();
     img.dispatchEvent(new Event('error'));
     expect(await screen.findByText('이미지 준비 중')).toBeInTheDocument();
+    // 이미지가 없으면 출처 문구도 숨긴다.
+    expect(screen.queryByText(/이미지 출처/)).toBeNull();
+  });
+  it('시드의 모든 image_url이 front/public 의 실제 파일과 일치', () => {
+    const urls = seed.body_parts.flatMap((b) => b.stretches.map((s) => s.image_url));
+    expect(urls.length).toBeGreaterThan(0);
+    for (const u of urls) expect(existsSync(resolve(process.cwd(), 'public' + u)), u).toBe(true);
   });
   it('빈 목록 시나리오', async () => {
     sessionStorage.setItem('mockScenario', 'empty');

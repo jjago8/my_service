@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
@@ -6,6 +8,8 @@ import App from '../App.jsx';
 import { validatePassword } from '../auth/password.js';
 import { devAdapter } from '../auth/devAdapter.js';
 import { mockRequest } from '../mocks/index.js';
+
+const seed = JSON.parse(readFileSync(resolve(process.cwd(), '../db/seed.json'), 'utf8'));
 
 const renderAt = (path) => render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
 
@@ -64,7 +68,7 @@ describe('목업 API', () => {
   });
   it('응답 형태', async () => {
     const parts = await mockRequest('/api/body-parts', 'dev-token', '');
-    expect(parts.length).toBe(9);
+    expect(parts.length).toBe(seed.body_parts.length);
     expect(Object.keys(parts[0]).sort()).toEqual(['id', 'name']);
     const list = await mockRequest('/api/body-parts/1/stretches', 'dev-token', '');
     expect(Object.keys(list[0]).sort()).toEqual(['duration_label', 'id', 'image_alt', 'image_url', 'name']);

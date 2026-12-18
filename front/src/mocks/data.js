@@ -61,9 +61,9 @@ export const stretches = [
     ],
     "duration_label": "한쪽 20초 x 2회",
     "cautions": "손으로 머리를 세게 당기지 마세요. 팔이 저리거나 어지러우면 즉시 중단하세요.",
-    "image_url": "/images/neck-side-tilt.jpg",
+    "image_url": "/images/neck-side-tilt.svg",
     "image_alt": "의자에 앉아 머리를 한쪽으로 기울여 목 옆쪽을 늘리는 모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 1
   },
   {
@@ -80,9 +80,9 @@ export const stretches = [
     ],
     "duration_label": "5초 유지 x 10회",
     "cautions": "고개를 숙이거나 들지 않도록 주의하세요. 어깨를 귀 쪽으로 으쓱 올리거나 허리를 젖히지 마세요. 통증이 생기면 범위를 줄이거나 중단하세요.",
-    "image_url": "/images/neck-chin-tuck.jpg",
+    "image_url": "/images/neck-chin-tuck.svg",
     "image_alt": "턱을 수평으로 뒤로 당기고 양 날개뼈를 뒤로 모으는 옆모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 2
   },
   {
@@ -99,9 +99,9 @@ export const stretches = [
     ],
     "duration_label": "20초 x 2회",
     "cautions": "손으로 힘주어 누르지 마세요. 어지럽거나 팔이 저리면 중단하세요.",
-    "image_url": "/images/neck-forward-bend.jpg",
+    "image_url": "/images/neck-forward-bend.svg",
     "image_alt": "깍지 낀 손을 뒤통수에 얹고 고개를 숙이는 모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 3
   },
   {
@@ -119,9 +119,9 @@ export const stretches = [
     ],
     "duration_label": "한쪽 20초 x 2회",
     "cautions": "팔꿈치 관절을 직접 세게 누르지 마세요. 고개를 돌릴 때 목이 불편하면 정면을 보고 하세요. 어깨 앞쪽에 찌르는 통증이 있으면 중단하세요.",
-    "image_url": "/images/shoulder-cross-arm.jpg",
+    "image_url": "/images/shoulder-cross-arm.svg",
     "image_alt": "한쪽 팔을 가슴 앞으로 가로질러 반대 팔로 당기는 모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 1
   },
   {
@@ -137,9 +137,9 @@ export const stretches = [
     ],
     "duration_label": "각 방향 10회",
     "cautions": "빠르게 반동을 주지 말고 천천히 하세요. 어깨에서 걸리는 소리와 함께 통증이 있으면 중단하세요.",
-    "image_url": "/images/shoulder-shrug-roll.jpg",
+    "image_url": "/images/shoulder-shrug-roll.svg",
     "image_alt": "양 어깨를 위로 올렸다가 뒤로 돌리는 모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 2
   },
   {
@@ -156,9 +156,9 @@ export const stretches = [
     ],
     "duration_label": "한쪽 20초 x 2회",
     "cautions": "팔꿈치를 억지로 당기지 마세요. 어깨에 날카로운 통증이 있으면 중단하세요.",
-    "image_url": "/images/shoulder-overhead-triceps.jpg",
+    "image_url": "/images/shoulder-overhead-triceps.svg",
     "image_alt": "한 팔을 머리 뒤로 굽히고 반대 손으로 팔꿈치를 당기는 모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 3
   },
   {
@@ -174,9 +174,9 @@ export const stretches = [
     ],
     "duration_label": "20초 x 3회",
     "cautions": "어깨 앞쪽이 아프거나 팔이 저리면 팔 높이를 낮추고, 그래도 불편하면 중단하세요.",
-    "image_url": "/images/chest-doorway.jpg",
+    "image_url": "/images/chest-doorway.svg",
     "image_alt": "문틀에 양 팔을 대고 한 발 앞으로 내딛어 가슴을 늘리는 모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 1
   },
   {
@@ -192,9 +192,9 @@ export const stretches = [
     ],
     "duration_label": "20초 x 3회",
     "cautions": "허리를 젖히지 말고 배에 힘을 주세요. 깍지가 어려우면 수건을 잡고 하세요.",
-    "image_url": "/images/chest-clasp-back.jpg",
+    "image_url": "/images/chest-clasp-back.svg",
     "image_alt": "등 뒤에서 깍지를 끼고 가슴을 펴는 모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 2
   },
   {
@@ -211,9 +211,9 @@ export const stretches = [
     ],
     "duration_label": "깊은 호흡 5회 x 2세트",
     "cautions": "손으로 머리나 목을 당기지 마세요. 허리를 과하게 젖히지 말고 배에 힘을 주세요. 어지러우면 호흡을 평소대로 돌리고 중단하세요. 어깨나 목에 통증이 있으면 중단하세요.",
-    "image_url": "/images/chest-hands-behind-head-breathing.jpg",
+    "image_url": "/images/chest-hands-behind-head-breathing.svg",
     "image_alt": "양손을 머리 뒤에서 깍지 끼고 팔꿈치를 벌려 가슴을 여는 모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 3
   },
   {
@@ -229,9 +229,9 @@ export const stretches = [
     ],
     "duration_label": "10회 반복",
     "cautions": "무릎이 불편하면 매트나 수건을 깔고 하세요. 허리에 통증이 생기면 움직임 범위를 줄이세요.",
-    "image_url": "/images/back-cat-cow.jpg",
+    "image_url": "/images/back-cat-cow.svg",
     "image_alt": "네 발로 엎드려 등을 둥글게 말아 올린 모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 1
   },
   {
@@ -248,9 +248,9 @@ export const stretches = [
     ],
     "duration_label": "20초 x 3회",
     "cautions": "허리를 말지 말고 등 윗부분이 말리도록 하세요. 어깨가 귀 쪽으로 올라가지 않게 하세요. 어깨나 손목에 통증이 있으면 중단하세요.",
-    "image_url": "/images/back-clasp-round.jpg",
+    "image_url": "/images/back-clasp-round.svg",
     "image_alt": "양손을 깍지 끼고 앞으로 밀며 등 윗부분을 둥글게 만 모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 2
   },
   {
@@ -267,9 +267,9 @@ export const stretches = [
     ],
     "duration_label": "한쪽 20초 x 2회",
     "cautions": "허리를 꺾듯 비틀지 말고 가슴 높이에서 돌리세요. 허리에 찌르는 통증이 있으면 중단하세요.",
-    "image_url": "/images/back-seated-twist.jpg",
+    "image_url": "/images/back-seated-twist.svg",
     "image_alt": "의자에 앉아 상체를 한쪽으로 비트는 모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 3
   },
   {
@@ -286,9 +286,9 @@ export const stretches = [
     ],
     "duration_label": "한쪽 20초 x 2회",
     "cautions": "무릎 관절에 통증이 있으면 무릎 뒤쪽 허벅지를 잡으세요. 허리 통증이 심해지면 중단하세요.",
-    "image_url": "/images/waist-knee-to-chest.jpg",
+    "image_url": "/images/waist-knee-to-chest.svg",
     "image_alt": "누워서 한쪽 무릎을 가슴으로 끌어안은 모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 1
   },
   {
@@ -304,9 +304,9 @@ export const stretches = [
     ],
     "duration_label": "한쪽 20초 x 2회",
     "cautions": "무릎이 바닥에 닿지 않아도 괜찮습니다. 통증 없는 범위까지만 넘기세요.",
-    "image_url": "/images/waist-lying-twist.jpg",
+    "image_url": "/images/waist-lying-twist.svg",
     "image_alt": "누워서 양 무릎을 한쪽 바닥으로 넘긴 모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 2
   },
   {
@@ -322,9 +322,9 @@ export const stretches = [
     ],
     "duration_label": "10초 x 5회",
     "cautions": "허리가 아프거나 저린 느낌이 있으면 즉시 중단하세요. 팔꿈치로 높이를 낮추어 시작하세요.",
-    "image_url": "/images/waist-prone-press.jpg",
+    "image_url": "/images/waist-prone-press.svg",
     "image_alt": "엎드려 팔꿈치로 상체를 살짝 들어 올린 모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 3
   },
   {
@@ -341,9 +341,9 @@ export const stretches = [
     ],
     "duration_label": "한쪽 30초 x 2회",
     "cautions": "무릎을 직접 누르지 마세요. 무릎이나 고관절에 통증이 있으면 중단하세요.",
-    "image_url": "/images/hip-figure-four.jpg",
+    "image_url": "/images/hip-figure-four.svg",
     "image_alt": "누워서 한쪽 발목을 반대 무릎에 올려 4자 모양을 만든 모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 1
   },
   {
@@ -360,9 +360,9 @@ export const stretches = [
     ],
     "duration_label": "한쪽 30초 x 2회",
     "cautions": "등을 둥글게 말지 마세요. 무릎에 통증이 있으면 중단하세요.",
-    "image_url": "/images/hip-seated-figure-four.jpg",
+    "image_url": "/images/hip-seated-figure-four.svg",
     "image_alt": "의자에 앉아 한쪽 다리를 반대 무릎에 올리고 상체를 숙인 모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 2
   },
   {
@@ -379,9 +379,9 @@ export const stretches = [
     ],
     "duration_label": "한쪽 30초 x 2회",
     "cautions": "무릎에 비틀리는 통증이 있으면 즉시 중단하세요. 골반 아래에 수건을 받쳐 높이를 조절할 수 있습니다.",
-    "image_url": "/images/hip-pigeon.jpg",
+    "image_url": "/images/hip-pigeon.svg",
     "image_alt": "한쪽 다리를 앞으로 굽히고 반대 다리를 뒤로 뻗은 비둘기 자세",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 3
   },
   {
@@ -398,9 +398,9 @@ export const stretches = [
     ],
     "duration_label": "한쪽 20초 x 2회",
     "cautions": "무릎 통증이 있으면 당기는 정도를 줄이세요. 균형이 불안하면 벽을 잡고 하세요.",
-    "image_url": "/images/leg-quad-standing.jpg",
+    "image_url": "/images/leg-quad-standing.svg",
     "image_alt": "서서 한쪽 발목을 잡아 엉덩이 쪽으로 당기는 모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 1
   },
   {
@@ -417,9 +417,9 @@ export const stretches = [
     ],
     "duration_label": "한쪽 20초 x 2회",
     "cautions": "등을 둥글게 말지 마세요. 무릎 뒤가 아프면 무릎을 조금 굽히세요.",
-    "image_url": "/images/leg-hamstring-seated.jpg",
+    "image_url": "/images/leg-hamstring-seated.svg",
     "image_alt": "의자에 앉아 한쪽 다리를 뻗고 상체를 앞으로 기울인 모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 2
   },
   {
@@ -436,9 +436,9 @@ export const stretches = [
     ],
     "duration_label": "20초 x 3회",
     "cautions": "무릎을 억지로 밀지 마세요. 무릎이나 사타구니에 찌르는 통증이 있으면 다리 벌림을 줄이거나 중단하세요.",
-    "image_url": "/images/thigh-inner-seated.jpg",
+    "image_url": "/images/thigh-inner-seated.svg",
     "image_alt": "의자에 앉아 다리를 넓게 벌리고 양손으로 무릎 안쪽을 밀어 허벅지 안쪽을 늘리는 모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 3
   },
   {
@@ -455,9 +455,9 @@ export const stretches = [
     ],
     "duration_label": "한쪽 30초 x 2회",
     "cautions": "뒤꿈치가 뜨지 않게 하세요. 아킬레스건 부위에 통증이 있으면 중단하세요.",
-    "image_url": "/images/leg-calf-wall.jpg",
+    "image_url": "/images/leg-calf-wall.svg",
     "image_alt": "벽에 손을 짚고 한 다리를 뒤로 뻗어 종아리를 늘리는 모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 1
   },
   {
@@ -474,9 +474,9 @@ export const stretches = [
     ],
     "duration_label": "한쪽 30초 x 2회",
     "cautions": "무릎 뒤가 아프면 무릎을 살짝 굽히세요. 급하게 당기지 말고, 발목이나 아킬레스건에 통증이 있으면 중단하세요.",
-    "image_url": "/images/calf-seated-stretch.jpg",
+    "image_url": "/images/calf-seated-stretch.svg",
     "image_alt": "앉아서 한쪽 다리를 뻗고 양손으로 발끝을 몸 쪽으로 당기는 모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 2
   },
   {
@@ -493,9 +493,9 @@ export const stretches = [
     ],
     "duration_label": "한쪽 20초 x 2회",
     "cautions": "체중을 과하게 싣지 마세요. 발등이나 발목, 정강이에 통증이 있으면 중단하세요. 균형이 불안하면 벽을 잡고 하세요.",
-    "image_url": "/images/calf-shin-standing.jpg",
+    "image_url": "/images/calf-shin-standing.svg",
     "image_alt": "벽을 잡고 서서 한쪽 발등을 바닥에 대고 정강이 앞쪽을 늘리는 모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 3
   },
   {
@@ -512,9 +512,9 @@ export const stretches = [
     ],
     "duration_label": "한쪽 20초 x 3회",
     "cautions": "발가락을 급하게 꺾지 마세요. 발뒤꿈치나 아치에 찌르는 통증이 있으면 중단하세요. 아침 첫걸음에 뒤꿈치가 심하게 아프면 전문가와 상담하세요.",
-    "image_url": "/images/foot-sole-seated.jpg",
+    "image_url": "/images/foot-sole-seated.svg",
     "image_alt": "의자에 앉아 한 발을 반대 무릎에 올리고 손으로 발가락을 젖히는 모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 1
   },
   {
@@ -531,9 +531,9 @@ export const stretches = [
     ],
     "duration_label": "한쪽 20초 x 2회",
     "cautions": "체중을 과하게 싣지 마세요. 발가락이나 발바닥에 찌르는 통증이 있으면 중단하세요. 균형이 불안하면 벽을 잡고 하세요.",
-    "image_url": "/images/foot-sole-standing.jpg",
+    "image_url": "/images/foot-sole-standing.svg",
     "image_alt": "벽을 잡고 서서 한쪽 발의 발가락 끝을 바닥에 대고 뒤꿈치를 든 모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 2
   },
   {
@@ -550,9 +550,9 @@ export const stretches = [
     ],
     "duration_label": "각 방향 10회 x 한쪽 1세트",
     "cautions": "반동을 주지 말고 천천히 하세요. 발목에 통증이 있거나 삐었던 부위가 불안하면 범위를 줄이거나 중단하세요.",
-    "image_url": "/images/ankle-rotation-seated.jpg",
+    "image_url": "/images/ankle-rotation-seated.svg",
     "image_alt": "의자에 앉아 한쪽 발을 들고 발끝으로 원을 그리며 발목을 돌리는 모습",
-    "image_credit": "출처 미정 (이미지 수집 후 기입)",
+    "image_credit": "자체 제작 선 그림(SVG)",
     "sort_order": 3
   }
 ];

@@ -152,6 +152,6 @@
 | WU-01 | 완료 | 약 0.3h | handoff/WU-01.md |
 | WU-02 | 완료 | 약 0.4h | handoff/WU-02.md |
 | WU-03 | 완료 | 약 0.5h | handoff/WU-03.md |
-| WU-04 | 대기 | | |
+| WU-04 | 완료 | 약 0.4h | handoff/WU-04.md |
 | WU-05 | 대기 | | |
 | WU-06 | 대기 | | |

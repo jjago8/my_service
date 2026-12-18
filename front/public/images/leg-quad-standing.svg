@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" role="img" aria-label="서서 한쪽 발목을 잡아 엉덩이 쪽으로 당기는 모습">
+<defs><marker id="ah" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#c0612b"/></marker></defs>
+<style>.fig{fill:none;stroke:#2c5a45;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.head{fill:#fff}.prop{fill:none;stroke:#9aa5a0;stroke-width:2.5;stroke-linecap:round}.wall{stroke-width:5}.arrow{fill:none;stroke:#c0612b;stroke-width:2.5;stroke-linecap:round}</style>
+<rect width="200" height="160" fill="#f6f8f7"/>
+<line x1="10" y1="142" x2="190" y2="142" class="prop"/>
+<line x1="150" y1="20" x2="150" y2="142" class="prop wall"/>
+<circle cx="100" cy="28" r="10" class="fig head"/>
+<polyline class="fig" points="100,40 100,88"/>
+<polyline class="fig" points="100,88 100,142"/>
+<polyline class="fig" points="100,88 104,114 72,118"/>
+<polyline class="fig" points="100,50 92,76 74,116"/>
+<polyline class="fig" points="100,50 126,54 150,52"/>
+<path d="M60 108 L66 100" class="arrow" marker-end="url(#ah)"/>
+</svg>

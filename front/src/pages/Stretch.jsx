@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../api/client.js';
 import { useFetch } from '../api/useFetch.js';
@@ -8,6 +9,9 @@ import Disclaimer from '../components/Disclaimer.jsx';
 export default function Stretch() {
   const { id } = useParams();
   const { data: s, error, loading, reload } = useFetch(() => api.getStretch(id), [id]);
+  const [failedSrc, setFailedSrc] = useState(null);
+  // 이미지가 없거나 로드 실패했거나, 출처가 아직 "출처 미정" 자리표시자면 출처 문구를 숨긴다.
+  const showCredit = s && s.image_url && s.image_credit && failedSrc !== s.image_url && !s.image_credit.startsWith('출처 미정');
   return (
     <>
       <p className="crumbs">
@@ -18,8 +22,8 @@ export default function Stretch() {
       {s && (
         <article>
           <h1>{s.name}</h1>
-          <StretchImage src={s.image_url} alt={s.image_alt} className="hero" />
-          {s.image_credit && s.image_url && <p className="credit">이미지 출처: {s.image_credit}</p>}
+          <StretchImage src={s.image_url} alt={s.image_alt} className="hero" onStatus={() => setFailedSrc(s.image_url)} />
+          {showCredit && <p className="credit">이미지 출처: {s.image_credit}</p>}
           <p>{s.description}</p>
           <p><span className="meta">{s.duration_label}</span></p>
           <h2>따라 하기</h2>
