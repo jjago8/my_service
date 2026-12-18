@@ -110,7 +110,8 @@ create table public.stretches (
   image_url      text,                   -- 예: /images/neck-side-tilt.jpg
   image_alt      text,
   image_credit   text,                   -- 출처·라이선스
-  sort_order     smallint not null default 0
+  sort_order     smallint not null default 0,
+  unique (body_part_id, name)            -- 같은 부위 안에서 이름 중복 금지(시드 재적재를 멱등하게)
 );
 create index on public.stretches (body_part_id, sort_order);
 
@@ -121,7 +122,7 @@ revoke all on public.body_parts, public.stretches from anon, authenticated;
 -- 서비스 롤(백엔드)은 RLS를 우회해 읽는다.
 ```
 - 사용자 정보는 Supabase Auth(`auth.users`)가 관리하며 별도 테이블을 만들지 않는다.
-- 시드: `seed.sql` (부위 6~10개, 스트레칭 약 18~30개). 이미지 경로는 시드에 포함한다.
+- 시드: `db/seed.json` 하나가 원본이며 `seed-local.mjs`·`seed-supabase.mjs`가 읽어 적재한다 (부위 6~10개, 스트레칭 약 18~30개). 이미지 경로는 시드에 포함한다.
 
 ## 7. API 명세 (back)
 모든 `/api/*`는 `Authorization: Bearer <JWT>` 필수. 응답은 JSON.
