@@ -36,14 +36,19 @@ input { display:block; width:100%; margin-top:.25rem; padding:.6rem; font-size:1
 .stretch-img.thumb, .img-placeholder.thumb { width:72px; height:72px; max-height:none; flex:none; border-radius:6px; }
 .stretch-img.hero { width:100%; max-width:440px; height:auto; aspect-ratio:5/4; margin:0 auto; }
 .img-placeholder.hero { margin:0 auto; max-width:440px; }
-.bodymap { max-width:280px; margin:0 auto 1.2rem; text-align:center; }
+.bodymap { max-width:300px; margin:0 auto 1.2rem; text-align:center; background:radial-gradient(ellipse at 50% 40%, #0e3a5c 0%, #071a2e 70%); border-radius:12px; padding:.5rem; box-shadow:0 0 0 1px #14507a inset; }
 .bodymap svg { width:100%; height:auto; display:block; }
-.body-deco { fill:#eef2f6; stroke:#c5ced8; stroke-width:1.5; }
+.holo-out * { fill:#6ff0ff; stroke:#6ff0ff; stroke-width:2.4; }
+.holo-in * { fill:url(#bm-body); stroke:none; }
+.holo-in { opacity:1; }
+.holo-dots * { fill:url(#bm-dots); stroke:none; opacity:.8; }
+.holo-out, .holo-in, .holo-dots { pointer-events:none; }
 .region { cursor:pointer; outline:none; }
-.region rect { fill:#e6f2ec; stroke:#2c5a45; stroke-width:1.5; }
-.region-label { stroke:#e6f2ec; stroke-width:3px; paint-order:stroke; stroke-linejoin:round; font-size:9px; fill:var(--fg); pointer-events:none; font-weight:600; }
-.region.chip rect { stroke-dasharray:4 2; fill:#fff4d6; stroke:#8a4b00; }
-.region:hover rect, .region:focus-visible rect { fill:#b9dcc9; stroke-width:2.5; }
+.region rect { fill:rgba(111,240,255,0); stroke:rgba(111,240,255,.0); stroke-width:1.2; transition:fill .15s, stroke .15s; }
+.region-label { font-size:8px; fill:#bff8ff; pointer-events:none; font-weight:600; opacity:.85; paint-order:stroke; stroke:#071a2e; stroke-width:2.5px; stroke-linejoin:round; }
+.region.chip rect { stroke:#6ff0ff; stroke-dasharray:4 2; stroke-width:1; fill:rgba(7,26,46,.6); }
+.region:hover rect, .region:focus-visible rect { fill:rgba(255,50,50,.5); stroke:#ff4d4d; stroke-width:1.6; filter:drop-shadow(0 0 4px #ff3030); }
+.region:hover .region-label, .region:focus-visible .region-label { fill:#fff; opacity:1; }
 .crumbs { font-size:.9rem; margin-bottom:.5rem; }
 .steps { padding-left:1.3rem; } .steps li { margin-bottom:.5rem; }
 .meta { display:inline-block; background:#e6f2ec; color:var(--accent); border-radius:6px; padding:.2rem .6rem; font-weight:600; }

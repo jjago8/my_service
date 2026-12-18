@@ -17,14 +17,6 @@ const REGIONS = {
   ],
 };
 
-// 좌우 대칭 부위는 한쪽(그림 왼쪽)만 누르게 하고, 반대쪽은 눌리지 않는 모양만 둔다.
-const DECO = [
-  { x: 126, y: 68, w: 30, h: 26, rx: 12 },
-  { x: 101, y: 190, w: 25, h: 80, rx: 10 },
-  { x: 103, y: 272, w: 21, h: 70, rx: 9 },
-  { x: 102, y: 344, w: 28, h: 20, rx: 8 },
-];
-
 export default function BodyMap({ parts }) {
   const nav = useNavigate();
   const idOf = (name) => parts.find((p) => p.name === name)?.id;
@@ -32,20 +24,58 @@ export default function BodyMap({ parts }) {
   return (
     <div className="bodymap">
       <svg viewBox="0 0 200 370" role="group" aria-label="몸 그림: 아픈 부위를 눌러 선택">
-        <circle className="body-deco" cx="100" cy="30" r="20" />
-        <rect className="body-deco" x="154" y="74" width="14" height="110" rx="7" />
-        {DECO.map((r, i) => <rect key={`d${i}`} className="body-deco" x={r.x} y={r.y} width={r.w} height={r.h} rx={r.rx} />)}
+        <defs>
+          <pattern id="bm-grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#1d4a6e" strokeWidth="0.4" opacity="0.5" /></pattern>
+          <pattern id="bm-dots" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="0.6" fill="#9ff7ff" /></pattern>
+          <linearGradient id="bm-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#12708f" /><stop offset="1" stopColor="#0a3d5c" /></linearGradient>
+          <filter id="bm-glow" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation="2.2" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+        </defs>
+        <rect width="200" height="370" fill="url(#bm-grid)" />
+        <g className="holo-out" filter="url(#bm-glow)">
+          <circle cx="100" cy="30" r="19" />
+          <rect x="91" y="44" width="18" height="20" rx="5" />
+          <path d="M72 62 Q100 56 128 62 L134 92 L128 150 L132 188 L68 188 L72 150 L66 92 Z" />
+          <circle cx="58" cy="80" r="14" /><circle cx="142" cy="80" r="14" />
+          <rect x="32" y="76" width="14" height="108" rx="7" transform="rotate(4 39 76)" />
+          <rect x="154" y="76" width="14" height="108" rx="7" transform="rotate(-4 161 76)" />
+          <rect x="72" y="150" width="56" height="50" rx="16" />
+          <rect x="74" y="190" width="25" height="82" rx="11" /><rect x="101" y="190" width="25" height="82" rx="11" />
+          <rect x="76" y="272" width="21" height="72" rx="9" /><rect x="103" y="272" width="21" height="72" rx="9" />
+          <rect x="70" y="344" width="28" height="20" rx="8" /><rect x="102" y="344" width="28" height="20" rx="8" />
+        </g>
+        <g className="holo-in">
+          <circle cx="100" cy="30" r="19" />
+          <rect x="91" y="44" width="18" height="20" rx="5" />
+          <path d="M72 62 Q100 56 128 62 L134 92 L128 150 L132 188 L68 188 L72 150 L66 92 Z" />
+          <circle cx="58" cy="80" r="14" /><circle cx="142" cy="80" r="14" />
+          <rect x="32" y="76" width="14" height="108" rx="7" transform="rotate(4 39 76)" />
+          <rect x="154" y="76" width="14" height="108" rx="7" transform="rotate(-4 161 76)" />
+          <rect x="72" y="150" width="56" height="50" rx="16" />
+          <rect x="74" y="190" width="25" height="82" rx="11" /><rect x="101" y="190" width="25" height="82" rx="11" />
+          <rect x="76" y="272" width="21" height="72" rx="9" /><rect x="103" y="272" width="21" height="72" rx="9" />
+          <rect x="70" y="344" width="28" height="20" rx="8" /><rect x="102" y="344" width="28" height="20" rx="8" />
+        </g>
+        <g className="holo-dots">
+          <circle cx="100" cy="30" r="19" />
+          <rect x="91" y="44" width="18" height="20" rx="5" />
+          <path d="M72 62 Q100 56 128 62 L134 92 L128 150 L132 188 L68 188 L72 150 L66 92 Z" />
+          <circle cx="58" cy="80" r="14" /><circle cx="142" cy="80" r="14" />
+          <rect x="32" y="76" width="14" height="108" rx="7" transform="rotate(4 39 76)" />
+          <rect x="154" y="76" width="14" height="108" rx="7" transform="rotate(-4 161 76)" />
+          <rect x="72" y="150" width="56" height="50" rx="16" />
+          <rect x="74" y="190" width="25" height="82" rx="11" /><rect x="101" y="190" width="25" height="82" rx="11" />
+          <rect x="76" y="272" width="21" height="72" rx="9" /><rect x="103" y="272" width="21" height="72" rx="9" />
+          <rect x="70" y="344" width="28" height="20" rx="8" /><rect x="102" y="344" width="28" height="20" rx="8" />
+        </g>
         {regions.map((r, i) => {
           const go = () => nav(`/body-parts/${idOf(r.name)}`);
           return (
             <g key={`f-${i}`} className={`region${r.chip ? ' chip' : ''}`} role="link" tabIndex={0} aria-label={`${r.name} 스트레칭`}
                onClick={go} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }}>
               <rect x={r.x} y={r.y} width={r.w} height={r.h} rx={r.rx} />
+              <text className="region-label" x={r.x + r.w / 2} y={r.y + r.h / 2} textAnchor="middle" dominantBaseline="central">{r.label || r.name}</text>
             </g>
           );
-        })}
-        {regions.map((r, i) => {
-                    return <text key={`tf-${i}`} className="region-label" x={r.x + r.w / 2} y={r.y + r.h / 2} textAnchor="middle" dominantBaseline="central">{r.label || r.name}</text>;
         })}
       </svg>
     </div>
