@@ -153,13 +153,26 @@ function build(spec) {
   }
   if (view !== 'side') { drawArm(-1, arms[0]); drawArm(1, arms[1]); } else { drawArm(1, arms[1]); drawLeg(1, legs[1]); }
   shapes.push(capsule(N, add(N, dir(hd), NECK + 3), 3.4, 3));
-  return { warns, shapes, head: { d: ellipse(HC, 6.4, 7.8), cx: r1(HC[0]), cy: r1(HC[1]), rot: r1(180 - hd) } };
+  // 앞/뒤 구분 표시(선): 앞모습·옆모습은 얼굴(눈), 옆모습은 코, 뒷모습은 척추와 어깨뼈. 같은 앵글끼리는 경로 구조가 같다.
+  const marks = [];
+  const hRot = (180 - hd) * Math.PI / 180;
+  const hp = (dx, dy) => [HC[0] + dx * Math.cos(hRot) - dy * Math.sin(hRot), HC[1] + dx * Math.sin(hRot) + dy * Math.cos(hRot)];
+  const seg2 = (a, b) => `M${f(a)}L${f(b)}`;
+  const loc = (r, u) => add(add(S0, right, r), up, u); // 어깨선 기준 좌표(r 오른쪽, u 위쪽)
+  if (view === 'front') marks.push(seg2(hp(-3.6, -1.2), hp(-1.2, -1.2)) + seg2(hp(1.2, -1.2), hp(3.6, -1.2)) + seg2(hp(-1.6, 3.4), hp(1.6, 3.4)));
+  else if (view === 'side') { shapes.push(ellipse(hp(face * 6.6, 0.8), 1.7, 2.3)); marks.push(seg2(hp(face * 2.6, -1.6), hp(face * 4.4, -1.6))); }
+  else if (view === 'back') {
+    marks.push(seg2(add(N, up, -1), add(H, up, 4)));
+    for (const sg of [-1, 1]) marks.push(`M${f(loc(sg * 2.5, -3))}Q${f(loc(sg * 9.5, -3.5))} ${f(loc(sg * 7, -12))}Q${f(loc(sg * 4, -9))} ${f(loc(sg * 2.5, -3))}`);
+  }
+  return { warns, marks, shapes, head: { d: ellipse(HC, 6.4, 7.8), cx: r1(HC[0]), cy: r1(HC[1]), rot: r1(180 - hd) } };
 }
 
 function render(spec) {
   const { shapes, head } = build(spec);
   const all = shapes.map((d) => `<path d="${d}"/>`).join('') + `<path d="${head.d}" transform="rotate(${head.rot} ${head.cx} ${head.cy})"/>`;
-  return [`<g class="hl-out" filter="url(#glow)">${all}</g>`, `<g class="hl-in">${all}</g>`, `<g class="hl-dots">${all}</g>`];
+  const { marks } = build(spec);
+  return [`<g class="hl-out" filter="url(#glow)">${all}</g>`, `<g class="hl-in">${all}</g>`, `<g class="hl-dots">${all}</g>`, `<g class="hl-mark">${marks.map((d) => `<path d="${d}"/>`).join('')}</g>`];
 }
 
 // ---------- 자세 정의 ----------
@@ -380,8 +393,9 @@ const FRAMES = {
     { spec: {}, arrows: [arrow('M100 100 L100 112')] },
   ],
   'chest-clasp-back': [
-    { spec: { arms: [[-10, -8], [10, 8]] }, arrows: [] },
-    { spec: {}, arrows: [arrow('M116 98 L124 82')] },
+    { spec: { view: 'front', arms: [[-10, -8], [10, 8]] }, arrows: [] },
+    { spec: { view: 'back', arms: [{ to: [100, 94] }, { to: [100, 94] }] }, arrows: [] },
+    { spec: { view: 'side', torso: 176, head: 176, legs: [[2, 0], [-2, 0]], arms: [{ to: [78, 78] }, { to: [80, 80] }] }, arrows: [arrow('M72 92 L68 78')] },
   ],
   'chest-hands-behind-head-breathing': [
     { spec: { sw: 15 }, arrows: [] },
@@ -489,7 +503,7 @@ const DEFS = `<defs>
 <radialGradient id="bg" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#0e3a5c"/><stop offset="1" stop-color="#071a2e"/></radialGradient>
 <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<style>.hl-out path{fill:#6ff0ff;stroke:#6ff0ff;stroke-width:2.2;stroke-linejoin:round}.hl-in path{fill:url(#body);stroke:#7ff3ff;stroke-width:.5;stroke-opacity:.55;stroke-linejoin:round}.hl-dots path{fill:url(#dots);stroke:none;opacity:.75}.prop{fill:none;stroke:#3f86b0;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.wall{stroke-width:5}.arrow{fill:none;stroke:#ff5a5a;stroke-width:2.5;stroke-linecap:round}</style>
+<style>.hl-out path{fill:#6ff0ff;stroke:#6ff0ff;stroke-width:2.2;stroke-linejoin:round}.hl-in path{fill:url(#body);stroke:#7ff3ff;stroke-width:.5;stroke-opacity:.55;stroke-linejoin:round}.hl-dots path{fill:url(#dots);stroke:none;opacity:.75}.hl-mark path{fill:none;stroke:#e8fdff;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;opacity:.9}.prop{fill:none;stroke:#3f86b0;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.wall{stroke-width:5}.arrow{fill:none;stroke:#ff5a5a;stroke-width:2.5;stroke-linecap:round}</style>
 `;
 const esc = (alt) => alt.replace(/"/g, '&quot;');
 const panel = (body) => `<rect width="200" height="160" fill="url(#bg)"/><rect width="200" height="160" fill="url(#grid)"/>\n${body.join('\n')}`;
@@ -520,15 +534,20 @@ function wrapAnim(alt, base, frames, cycle = 6) {
     const cnt = built[r.start].shapes.length;
     const paths = [];
     for (let q = 0; q < cnt; q++) paths.push(`<path d="${built[r.start].shapes[q]}">${runs.length === 1 && r.start === r.end ? '' : anim('d', idx.map((_, k) => built[at(k)].shapes[q]).join(';'))}</path>`);
+    const mk = [];
+    for (let q = 0; q < built[r.start].marks.length; q++) mk.push(`<path d="${built[r.start].marks[q]}">${runs.length === 1 && r.start === r.end ? '' : anim('d', idx.map((_, k) => built[at(k)].marks[q]).join(';'))}</path>`);
     const hd = built.map((b) => b.head);
     const h0 = hd[r.start];
     paths.push(`<path d="${h0.d}" transform="rotate(${h0.rot} ${h0.cx} ${h0.cy})"><animateTransform attributeName="transform" type="rotate" dur="${cycle}s" repeatCount="indefinite" calcMode="spline" keyTimes="${kt}" keySplines="${spline}" values="${idx.map((_, k) => { const h = hd[at(k)]; return `${h.rot} ${h.cx} ${h.cy}`; }).join(';')}"/><animate attributeName="d" dur="${cycle}s" repeatCount="indefinite" calcMode="spline" keyTimes="${kt}" keySplines="${spline}" values="${idx.map((_, k) => hd[at(k)].d).join(';')}"/></path>`);
     const op = runs.length > 1
       ? `<animate attributeName="opacity" dur="${cycle}s" repeatCount="indefinite" keyTimes="${kt}" values="${idx.map((i) => (i >= r.start && i <= r.end ? 1 : 0)).join(';')}"/>` : '';
-    const pr = (frames[r.start].props ?? base.props).join('') + (frames[r.start].label ? `<text x="8" y="152" font-size="8" fill="#8fdcff" font-family="sans-serif">${frames[r.start].label}</text>` : '');
-    return { all: paths.join(''), op, pr };
+    const VIEW_LABEL = { front: '앞모습', side: '옆모습', back: '뒷모습', top: '위에서 본 모습' };
+    const lab = frames[r.start].label ?? (runs.length > 1 ? VIEW_LABEL[r.view] : '');
+    const pr = (frames[r.start].props ?? base.props).join('') + (lab ? `<text x="8" y="152" font-size="8" fill="#8fdcff" font-family="sans-serif">${lab}</text>` : '');
+    return { all: paths.join(''), mk: mk.join(''), op, pr };
   });
   const layer = (cls, extra = '') => `<g class="${cls}" ${extra}>${groups.map((g) => `<g>${g.op}${g.all}</g>`).join('')}</g>`;
+  const markLayer = `<g class="hl-mark">${groups.map((g) => `<g>${g.op}${g.mk}</g>`).join('')}</g>`;
   const marks = frames.map((c, i) => {
     const a = i * (hold + tr), vis = [0, 0, 1, 1, 0, 0], ts = [0, Math.max(0, a - 0.02), a + 0.01, a + hold, Math.min(1, a + hold + 0.03), 1];
     const items = [...(c.extra ?? []), ...(c.arrows ?? [])].join('');
@@ -536,7 +555,7 @@ function wrapAnim(alt, base, frames, cycle = 6) {
   });
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" role="img" aria-label="${esc(alt)}">
 ${DEFS}
-${panel([groups.map((g) => `<g>${g.op}${g.pr}</g>`).join(''), layer('hl-out', 'filter="url(#glow)"'), layer('hl-in'), layer('hl-dots'), ...marks])}
+${panel([groups.map((g) => `<g>${g.op}${g.pr}</g>`).join(''), layer('hl-out', 'filter="url(#glow)"'), layer('hl-in'), layer('hl-dots'), markLayer, ...marks])}
 </svg>
 `;
 }
