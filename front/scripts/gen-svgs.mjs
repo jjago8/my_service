@@ -62,21 +62,24 @@ function person(name, items) {
   for (const c of chains.filter((c) => c.role === 'leg')) {
     const e = c.p[c.p.length - 1], b = c.p[c.p.length - 2];
     const dir = e[0] >= b[0] ? 1 : -1;
-    out.push(limb(c.p, 9, C.pants, C.pantsLine));
-    out.push(`<ellipse cx="${e[0] + dir * 3}" cy="${e[1] + 1}" rx="7" ry="3.6" fill="${C.shoe}"/>`);
+    out.push(limb(c.p, 8, C.pants, C.pantsLine));
+    out.push(limb(c.p.slice(0, 2), 11, C.pants, C.pantsLine)); // 허벅지
+    out.push(`<ellipse cx="${e[0] + dir * 3}" cy="${e[1] + 1}" rx="6.5" ry="3.4" fill="${C.shoe}"/>`);
   }
-  for (const c of chains.filter((c) => c.role === 'torso')) out.push(limb(c.p, 15, C.shirt, C.shirtLine));
+  for (const c of chains.filter((c) => c.role === 'torso')) out.push(limb(c.p, 17, C.shirt, C.shirtLine));
   for (const c of chains.filter((c) => c.role === 'neck')) out.push(limb(c.p, 6, C.skin, C.skinLine));
   for (const c of chains.filter((c) => c.role === 'arm')) {
     const [a, b, ...rest] = c.p;
-    out.push(limb(c.p, 6.5, C.skin, C.skinLine));
-    out.push(limb([a, b], 8, C.shirt, C.shirtLine));
+    out.push(limb(c.p, 5.5, C.skin, C.skinLine));
+    out.push(limb([a, b], 7.5, C.shirt, C.shirtLine)); // 윗팔(소매)
     const e = c.p[c.p.length - 1];
-    out.push(`<circle cx="${e[0]}" cy="${e[1]}" r="4.2" fill="${C.skin}" stroke="${C.skinLine}" stroke-width="1.2"/>`);
+    out.push(`<circle cx="${e[0]}" cy="${e[1]}" r="3.6" fill="${C.skin}" stroke="${C.skinLine}" stroke-width="1.2"/>`);
   }
   if (h) {
-    out.push(`<circle cx="${h.x}" cy="${h.y}" r="10.5" fill="${C.skin}" stroke="${C.skinLine}" stroke-width="1.5"/>`);
-    out.push(`<path d="M${h.x - 10.5} ${h.y} A10.5 10.5 0 0 1 ${h.x + 10.5} ${h.y} Q${h.x} ${h.y - 7} ${h.x - 10.5} ${h.y} Z" fill="${C.hair}"/>`);
+    const R = 9; // 머리 지름 ≈ 신장의 1/7
+    if (torso && !chains.some((c) => c.role === 'neck')) out.push(limb([torso.p[0], [h.x, h.y]], 6, C.skin, C.skinLine));
+    out.push(`<circle cx="${h.x}" cy="${h.y}" r="${R}" fill="${C.skin}" stroke="${C.skinLine}" stroke-width="1.4"/>`);
+    out.push(`<path d="M${h.x - R} ${h.y} A${R} ${R} 0 0 1 ${h.x + R} ${h.y} Q${h.x} ${h.y - 6} ${h.x - R} ${h.y} Z" fill="${C.hair}"/>`);
   }
   return [...props, ...out];
 }

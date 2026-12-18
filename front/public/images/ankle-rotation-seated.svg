@@ -4,14 +4,17 @@
 <rect width="200" height="160" fill="#f6f8f7"/>
 <polyline class="prop" points="60,142 60,100 110,100 110,142"/><polyline class="prop" points="60,100 60,52"/>
 <circle cx="148" cy="88" r="12" class="arrow" fill="none" stroke-dasharray="3 3"/>
-<polyline points="78,98 112,98 140,86" class="limb" stroke="#2f3b58" stroke-width="12"/><polyline points="78,98 112,98 140,86" class="limb" stroke="#46557a" stroke-width="9"/>
-<ellipse cx="143" cy="87" rx="7" ry="3.6" fill="#2d2d2d"/>
-<polyline points="78,98 100,100 112,142" class="limb" stroke="#2f3b58" stroke-width="12"/><polyline points="78,98 100,100 112,142" class="limb" stroke="#46557a" stroke-width="9"/>
-<ellipse cx="115" cy="143" rx="7" ry="3.6" fill="#2d2d2d"/>
-<polyline points="78,58 78,98" class="limb" stroke="#1e6149" stroke-width="18"/><polyline points="78,58 78,98" class="limb" stroke="#2f8f6b" stroke-width="15"/>
-<polyline points="84,64 108,78 128,92" class="limb" stroke="#c58f68" stroke-width="9.5"/><polyline points="84,64 108,78 128,92" class="limb" stroke="#f0c4a0" stroke-width="6.5"/>
-<polyline points="84,64 108,78" class="limb" stroke="#1e6149" stroke-width="11"/><polyline points="84,64 108,78" class="limb" stroke="#2f8f6b" stroke-width="8"/>
-<circle cx="128" cy="92" r="4.2" fill="#f0c4a0" stroke="#c58f68" stroke-width="1.2"/>
-<circle cx="78" cy="44" r="10.5" fill="#f0c4a0" stroke="#c58f68" stroke-width="1.5"/>
-<path d="M67.5 44 A10.5 10.5 0 0 1 88.5 44 Q78 37 67.5 44 Z" fill="#4a3426"/>
+<polyline points="78,98 112,98 140,86" class="limb" stroke="#2f3b58" stroke-width="11"/><polyline points="78,98 112,98 140,86" class="limb" stroke="#46557a" stroke-width="8"/>
+<polyline points="78,98 112,98" class="limb" stroke="#2f3b58" stroke-width="14"/><polyline points="78,98 112,98" class="limb" stroke="#46557a" stroke-width="11"/>
+<ellipse cx="143" cy="87" rx="6.5" ry="3.4" fill="#2d2d2d"/>
+<polyline points="78,98 100,100 112,142" class="limb" stroke="#2f3b58" stroke-width="11"/><polyline points="78,98 100,100 112,142" class="limb" stroke="#46557a" stroke-width="8"/>
+<polyline points="78,98 100,100" class="limb" stroke="#2f3b58" stroke-width="14"/><polyline points="78,98 100,100" class="limb" stroke="#46557a" stroke-width="11"/>
+<ellipse cx="115" cy="143" rx="6.5" ry="3.4" fill="#2d2d2d"/>
+<polyline points="78,58 78,98" class="limb" stroke="#1e6149" stroke-width="20"/><polyline points="78,58 78,98" class="limb" stroke="#2f8f6b" stroke-width="17"/>
+<polyline points="84,64 108,78 128,92" class="limb" stroke="#c58f68" stroke-width="8.5"/><polyline points="84,64 108,78 128,92" class="limb" stroke="#f0c4a0" stroke-width="5.5"/>
+<polyline points="84,64 108,78" class="limb" stroke="#1e6149" stroke-width="10.5"/><polyline points="84,64 108,78" class="limb" stroke="#2f8f6b" stroke-width="7.5"/>
+<circle cx="128" cy="92" r="3.6" fill="#f0c4a0" stroke="#c58f68" stroke-width="1.2"/>
+<polyline points="78,58 78,44" class="limb" stroke="#c58f68" stroke-width="9"/><polyline points="78,58 78,44" class="limb" stroke="#f0c4a0" stroke-width="6"/>
+<circle cx="78" cy="44" r="9" fill="#f0c4a0" stroke="#c58f68" stroke-width="1.4"/>
+<path d="M69 44 A9 9 0 0 1 87 44 Q78 38 69 44 Z" fill="#4a3426"/>
 </svg>
