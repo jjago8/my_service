@@ -45,6 +45,7 @@ export function loadConfig(env = process.env) {
     authMode,
     dbMode,
     supabaseUrl: env.SUPABASE_URL,
+    supabaseServiceRoleKey: env.SUPABASE_SERVICE_ROLE_KEY,
     sqlitePath: path.resolve(backDir, env.SQLITE_PATH ?? '../db/local.sqlite'),
   };
 }
