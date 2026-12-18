@@ -423,6 +423,11 @@ const FRAMES = {
     { spec: { arms: [{ to: [100, 106] }, { to: [120, 78] }] }, arrows: [] },
     { spec: {}, arrows: [arrow('M134 88 L134 98')] },
   ],
+  'thigh-inner-seated': [
+    { spec: { legs: [{ a: [-75, 0], s: [0.35, 1] }, { a: [75, 0], s: [0.35, 1] }], arms: [{ to: [88, 112], bend: 1 }, { to: [112, 112], bend: -1 }] }, arrows: [] },
+    { spec: { legs: [{ a: [-50, 3], s: [0.6, 1] }, { a: [50, -3], s: [0.6, 1] }], arms: [{ to: [86, 112], bend: 1 }, { to: [114, 112], bend: -1 }] }, arrows: [] },
+    { spec: {}, arrows: [arrow('M62 112 L52 118'), arrow('M138 112 L148 118')] },
+  ],
   'arm-wrist-finger-release': [
     { spec: { arms: [{ to: [92, 114], bend: 1 }, { to: [108, 114], bend: -1 }] }, arrows: [] },
     { spec: {}, arrows: [], extra: [ring(86, 104, 9), ring(114, 104, 9)] },
@@ -447,23 +452,36 @@ ${DEFS}
 ${panel(body)}
 </svg>
 `;
-const badge = (n) => `<circle cx="14" cy="14" r="9" fill="#071a2e" stroke="#6ff0ff" stroke-width="1.5"/><text x="14" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#bff8ff" font-family="sans-serif">${n}</text>`;
-// 컷 수에 맞춰 격자(2열, 5컷 이상은 3열)로 배치하고, 전체는 항상 5:4 캔버스에 맞춰 가운데 정렬한다. 마지막 줄이 모자라면 가운데로 모은다.
-function wrapN(alt, panels) {
-  const n = panels.length, cols = n <= 4 ? Math.min(n, 2) : 3, rows = Math.ceil(n / cols), gap = 4;
-  const W = 404, Hh = 324;
-  const gw = cols * 200 + (cols - 1) * gap, gh = rows * 160 + (rows - 1) * gap;
-  const sc = Math.min(W / gw, Hh / gh);
-  const ox = (W - gw * sc) / 2, oy = (Hh - gh * sc) / 2;
-  const cells = panels.map((b, i) => {
-    const r = Math.floor(i / cols), inRow = r === rows - 1 ? n - r * cols : cols;
-    const x = (i % cols) * (200 + gap) + ((cols - inRow) * (200 + gap)) / 2, y = r * (160 + gap);
-    return `<g transform="translate(${r1(ox + x * sc)} ${r1(oy + y * sc)}) scale(${r1(sc * 1000) / 1000})"><svg width="200" height="160" viewBox="0 0 200 160" overflow="hidden">${panel(b)}${badge(i + 1)}</svg></g>`;
+// ---------- 움직이는 SVG: 컷(FRAMES) 사이를 부드럽게 이어 반복 재생 ----------
+// 같은 구조의 경로끼리 <animate attributeName="d">로 보간한다. 컷이 하나뿐이면 정지 그림.
+
+function wrapAnim(alt, base, frames, cycle = 6) {
+  const n = frames.length;
+  const built = frames.map((c) => build({ ...base.spec, ...c.spec }));
+  const hold = 0.14, tr = 1 / n - hold;
+  const times = [], idx = [];
+  for (let i = 0; i < n; i++) {
+    const a = i * (hold + tr);
+    times.push(a, a + hold); idx.push(i, i);
+  }
+  times.push(1); idx.push(0);
+  const kt = times.map((t) => r1(t * 1000) / 1000).join(';');
+  const spline = times.slice(1).map((_, k) => (idx[k] === idx[k + 1] ? '0 0 1 1' : '0.4 0 0.2 1')).join(';');
+  const anim = (attr, vals) => `<animate attributeName="${attr}" dur="${cycle}s" repeatCount="indefinite" calcMode="spline" keyTimes="${kt}" keySplines="${spline}" values="${vals}"/>`;
+  const shapesN = built[0].shapes.length;
+  const paths = [];
+  for (let k = 0; k < shapesN; k++) paths.push(`<path d="${built[0].shapes[k]}">${anim('d', idx.map((i) => built[i].shapes[k]).join(';'))}</path>`);
+  const hd = built.map((b) => b.head);
+  paths.push(`<path d="${hd[0].d}" transform="rotate(${hd[0].rot} ${hd[0].cx} ${hd[0].cy})"><animateTransform attributeName="transform" type="rotate" dur="${cycle}s" repeatCount="indefinite" calcMode="spline" keyTimes="${kt}" keySplines="${spline}" values="${idx.map((i) => `${hd[i].rot} ${hd[i].cx} ${hd[i].cy}`).join(';')}"/><animate attributeName="d" dur="${cycle}s" repeatCount="indefinite" calcMode="spline" keyTimes="${kt}" keySplines="${spline}" values="${idx.map((i) => hd[i].d).join(';')}"/></path>`);
+  const all = paths.join('');
+  const marks = frames.map((c, i) => {
+    const a = i * (hold + tr), vis = [0, 0, 1, 1, 0, 0], ts = [0, Math.max(0, a - 0.02), a + 0.01, a + hold, Math.min(1, a + hold + 0.03), 1];
+    const items = [...(c.extra ?? []), ...(c.arrows ?? [])].join('');
+    return items ? `<g opacity="0"><animate attributeName="opacity" dur="${cycle}s" repeatCount="indefinite" keyTimes="${ts.map((t) => r1(t * 1000) / 1000).join(';')}" values="${vis.join(';')}"/>${items}</g>` : '';
   });
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(alt)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" role="img" aria-label="${esc(alt)}">
 ${DEFS}
-<rect width="${W}" height="${Hh}" fill="#04101c"/>
-${cells.join('\n')}
+${panel([...base.props, `<g class="hl-out" filter="url(#glow)">${all}</g>`, `<g class="hl-in">${all}</g>`, `<g class="hl-dots">${all}</g>`, ...marks])}
 </svg>
 `;
 }
@@ -477,11 +495,10 @@ for (const bp of seed.body_parts) {
     if (!P[base]) { missing.push(base); continue; }
     const p = P[base]();
     const fr = FRAMES[base];
-    const svg = fr
-      ? wrapN(st.image_alt, fr.map((c) => [...p.props, ...render({ ...p.spec, ...c.spec }), ...(c.extra ?? []), ...(c.arrows ?? [])]))
-      : wrap(st.image_alt, [...p.props, ...render(p.spec), ...(p.extra ?? []), ...p.arrows]);
+    const svg = fr ? wrapAnim(st.image_alt, p, fr, Math.round(fr.length * 2.2 * 10) / 10) : wrap(st.image_alt, [...p.props, ...render(p.spec), ...(p.extra ?? []), ...p.arrows]);
     writeFileSync(resolve(outDir, `${base}.svg`), svg);
     n++;
   }
 }
 console.log(`SVG ${n}개 생성${missing.length ? `, 정의 없음: ${missing.join(', ')}` : ''}`);
+
