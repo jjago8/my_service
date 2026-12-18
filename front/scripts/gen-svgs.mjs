@@ -286,26 +286,23 @@ const P = {
   }),
 };
 
-// ---------- 4컷 동작(2x2) ----------
-// 샘플: frames에 컷 4개(각 컷은 기본 spec 위에 덮어쓸 값)를 두면 2x2 그림이 된다. 컷마다 arrows/extra를 따로 줄 수 있다.
+// ---------- 다컷 동작 그림 ----------
+// 샘플: frames에 설명에 필요한 만큼의 컷(보통 2~6개, 각 컷은 기본 spec 위에 덮어쓸 값)를 두면 2x2 그림이 된다. 컷마다 arrows/extra를 따로 줄 수 있다.
 const FRAMES = {
   'neck-side-tilt': [
     { spec: { head: 180, arms: [{ to: [82, 118], bend: 1 }, { to: [112, 112], bend: 1 }] }, arrows: [] },
     { spec: { head: 166, arms: [{ to: [82, 118], bend: 1 }, { to: [114, 52], bend: 1 }] }, arrows: [arrow('M84 52 Q98 44 110 48')] },
     { spec: { head: 154 }, arrows: [arrow('M78 56 Q106 36 134 50')] },
-    { spec: { head: 150 }, arrows: [], extra: [ring(106, 62, 14)] },
   ],
   'leg-hamstring-seated': [
     { spec: { torso: 180, head: 180, arms: [{ to: [100, 104] }, { to: [102, 106] }] }, arrows: [] },
     { spec: { torso: 164, head: 160, arms: [{ to: [112, 112] }, { to: [114, 114] }] }, arrows: [arrow('M104 62 Q112 66 114 74')] },
-    { spec: {}, arrows: [arrow('M142 112 L154 112')] },
-    { spec: { torso: 132, head: 118, arms: [{ to: [128, 128] }, { to: [130, 130] }] }, arrows: [], extra: [ring(120, 112, 16)] },
+    { spec: { torso: 138, head: 126, arms: [{ to: [126, 126] }, { to: [128, 128] }] }, arrows: [arrow('M142 112 L154 112')], extra: [ring(120, 112, 16)] },
   ],
   'back-cat-cow': [
     { spec: { torso: 90, head: 92 }, arrows: [] },
     { spec: { torso: 80, head: 140 }, arrows: [arrow('M70 96 Q92 112 116 100')] },
     { spec: { torso: 106, head: 36 }, arrows: [arrow('M72 62 Q92 50 112 62')] },
-    { spec: { torso: 90, head: 92 }, arrows: [] },
   ],
 };
 
@@ -328,12 +325,25 @@ ${panel(body)}
 </svg>
 `;
 const badge = (n) => `<circle cx="14" cy="14" r="9" fill="#071a2e" stroke="#6ff0ff" stroke-width="1.5"/><text x="14" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#bff8ff" font-family="sans-serif">${n}</text>`;
-const wrap4 = (alt, panels) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 324" role="img" aria-label="${esc(alt)}">
+// 컷 수에 맞춰 격자(2열, 5컷 이상은 3열)로 배치하고, 전체는 항상 5:4 캔버스에 맞춰 가운데 정렬한다. 마지막 줄이 모자라면 가운데로 모은다.
+function wrapN(alt, panels) {
+  const n = panels.length, cols = n <= 4 ? Math.min(n, 2) : 3, rows = Math.ceil(n / cols), gap = 4;
+  const W = 404, Hh = 324;
+  const gw = cols * 200 + (cols - 1) * gap, gh = rows * 160 + (rows - 1) * gap;
+  const sc = Math.min(W / gw, Hh / gh);
+  const ox = (W - gw * sc) / 2, oy = (Hh - gh * sc) / 2;
+  const cells = panels.map((b, i) => {
+    const r = Math.floor(i / cols), inRow = r === rows - 1 ? n - r * cols : cols;
+    const x = (i % cols) * (200 + gap) + ((cols - inRow) * (200 + gap)) / 2, y = r * (160 + gap);
+    return `<g transform="translate(${r1(ox + x * sc)} ${r1(oy + y * sc)}) scale(${r1(sc * 1000) / 1000})"><svg width="200" height="160" viewBox="0 0 200 160" overflow="hidden">${panel(b)}${badge(i + 1)}</svg></g>`;
+  });
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(alt)}">
 ${DEFS}
-<rect width="404" height="324" fill="#04101c"/>
-${panels.map((b, i) => `<g transform="translate(${(i % 2) * 204} ${Math.floor(i / 2) * 164})"><svg width="200" height="160" viewBox="0 0 200 160" overflow="hidden">${panel(b)}${badge(i + 1)}</svg></g>`).join('\n')}
+<rect width="${W}" height="${Hh}" fill="#04101c"/>
+${cells.join('\n')}
 </svg>
 `;
+}
 
 mkdirSync(outDir, { recursive: true });
 const missing = [];
@@ -345,7 +355,7 @@ for (const bp of seed.body_parts) {
     const p = P[base]();
     const fr = FRAMES[base];
     const svg = fr
-      ? wrap4(st.image_alt, fr.map((c) => [...p.props, ...render({ ...p.spec, ...c.spec }), ...(c.extra ?? []), ...(c.arrows ?? [])]))
+      ? wrapN(st.image_alt, fr.map((c) => [...p.props, ...render({ ...p.spec, ...c.spec }), ...(c.extra ?? []), ...(c.arrows ?? [])]))
       : wrap(st.image_alt, [...p.props, ...render(p.spec), ...(p.extra ?? []), ...p.arrows]);
     writeFileSync(resolve(outDir, `${base}.svg`), svg);
     n++;
