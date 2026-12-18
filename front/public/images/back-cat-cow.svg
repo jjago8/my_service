@@ -1,20 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" role="img" aria-label="네 발로 엎드려 등을 둥글게 말아 올린 모습">
-<defs><marker id="ah" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#c0612b"/></marker></defs>
-<style>.limb{fill:none;stroke-linecap:round;stroke-linejoin:round}.prop{fill:none;stroke:#9aa5a0;stroke-width:2.5;stroke-linecap:round}.wall{stroke-width:5}.arrow{fill:none;stroke:#c0612b;stroke-width:2.5;stroke-linecap:round}</style>
-<rect width="200" height="160" fill="#f6f8f7"/>
+<defs>
+<marker id="ah" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#ff5a5a"/></marker>
+<pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#1d4a6e" stroke-width=".4" opacity=".5"/></pattern>
+<pattern id="dots" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".6" fill="#9ff7ff"/></pattern>
+<linearGradient id="body" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="150"><stop offset="0" stop-color="#12708f"/><stop offset="1" stop-color="#0a3d5c"/></linearGradient>
+<radialGradient id="bg" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#0e3a5c"/><stop offset="1" stop-color="#071a2e"/></radialGradient>
+<filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<style>polyline{fill:none;stroke-linecap:round;stroke-linejoin:round}.hl-out{stroke:#6ff0ff;fill:#6ff0ff}.hl-in{stroke:url(#body);fill:url(#body)}.hl-dots{stroke:url(#dots);fill:url(#dots)}.prop{fill:none;stroke:#3f86b0;stroke-width:2.5;stroke-linecap:round}.wall{stroke-width:5}.arrow{fill:none;stroke:#ff5a5a;stroke-width:2.5;stroke-linecap:round}</style>
+<rect width="200" height="160" fill="url(#bg)"/><rect width="200" height="160" fill="url(#grid)"/>
 <line x1="10" y1="142" x2="190" y2="142" class="prop"/>
 <path d="M90 56 Q106 46 120 58" class="arrow" marker-end="url(#ah)"/>
-<polyline points="70,74 64,142" class="limb" stroke="#2f3b58" stroke-width="11"/><polyline points="70,74 64,142" class="limb" stroke="#46557a" stroke-width="8"/>
-<polyline points="70,74 64,142" class="limb" stroke="#2f3b58" stroke-width="14"/><polyline points="70,74 64,142" class="limb" stroke="#46557a" stroke-width="11"/>
-<ellipse cx="61" cy="143" rx="6.5" ry="3.4" fill="#2d2d2d"/>
-<polyline points="70,74 84,96 84,142" class="limb" stroke="#2f3b58" stroke-width="11"/><polyline points="70,74 84,96 84,142" class="limb" stroke="#46557a" stroke-width="8"/>
-<polyline points="70,74 84,96" class="limb" stroke="#2f3b58" stroke-width="14"/><polyline points="70,74 84,96" class="limb" stroke="#46557a" stroke-width="11"/>
-<ellipse cx="87" cy="143" rx="6.5" ry="3.4" fill="#2d2d2d"/>
-<polyline points="134,92 112,70 70,74" class="limb" stroke="#1e6149" stroke-width="20"/><polyline points="134,92 112,70 70,74" class="limb" stroke="#2f8f6b" stroke-width="17"/>
-<polyline points="128,94 132,142" class="limb" stroke="#c58f68" stroke-width="8.5"/><polyline points="128,94 132,142" class="limb" stroke="#f0c4a0" stroke-width="5.5"/>
-<polyline points="128,94 132,142" class="limb" stroke="#1e6149" stroke-width="10.5"/><polyline points="128,94 132,142" class="limb" stroke="#2f8f6b" stroke-width="7.5"/>
-<circle cx="132" cy="142" r="3.6" fill="#f0c4a0" stroke="#c58f68" stroke-width="1.2"/>
-<polyline points="134,92 142,84" class="limb" stroke="#c58f68" stroke-width="9"/><polyline points="134,92 142,84" class="limb" stroke="#f0c4a0" stroke-width="6"/>
-<circle cx="142" cy="84" r="9" fill="#f0c4a0" stroke="#c58f68" stroke-width="1.4"/>
-<path d="M133 84 A9 9 0 0 1 151 84 Q142 78 133 84 Z" fill="#4a3426"/>
+<g filter="url(#glow)"><polyline class="hl-out" points="70,74 64,142" stroke-width="11"/><polyline class="hl-out" points="70,74 64,142" stroke-width="14"/><ellipse class="hl-out" cx="61" cy="143" rx="8" ry="4.9"/><polyline class="hl-out" points="70,74 84,96 84,142" stroke-width="11"/><polyline class="hl-out" points="70,74 84,96" stroke-width="14"/><ellipse class="hl-out" cx="87" cy="143" rx="8" ry="4.9"/><polyline class="hl-out" points="134,92 112,70 70,74" stroke-width="20"/><polyline class="hl-out" points="128,94 132,142" stroke-width="8.5"/><polyline class="hl-out" points="128,94 132,142" stroke-width="10.5"/><circle class="hl-out" cx="132" cy="142" r="5.1"/><polyline class="hl-out" points="134,92 142,84" stroke-width="9"/><circle class="hl-out" cx="142" cy="84" r="10.5"/></g>
+<polyline class="hl-in" points="70,74 64,142" stroke-width="8"/><polyline class="hl-in" points="70,74 64,142" stroke-width="11"/><ellipse class="hl-in" cx="61" cy="143" rx="6.5" ry="3.4"/><polyline class="hl-in" points="70,74 84,96 84,142" stroke-width="8"/><polyline class="hl-in" points="70,74 84,96" stroke-width="11"/><ellipse class="hl-in" cx="87" cy="143" rx="6.5" ry="3.4"/><polyline class="hl-in" points="134,92 112,70 70,74" stroke-width="17"/><polyline class="hl-in" points="128,94 132,142" stroke-width="5.5"/><polyline class="hl-in" points="128,94 132,142" stroke-width="7.5"/><circle class="hl-in" cx="132" cy="142" r="3.6"/><polyline class="hl-in" points="134,92 142,84" stroke-width="6"/><circle class="hl-in" cx="142" cy="84" r="9"/>
+<polyline class="hl-dots" points="70,74 64,142" stroke-width="8"/><polyline class="hl-dots" points="70,74 64,142" stroke-width="11"/><ellipse class="hl-dots" cx="61" cy="143" rx="6.5" ry="3.4"/><polyline class="hl-dots" points="70,74 84,96 84,142" stroke-width="8"/><polyline class="hl-dots" points="70,74 84,96" stroke-width="11"/><ellipse class="hl-dots" cx="87" cy="143" rx="6.5" ry="3.4"/><polyline class="hl-dots" points="134,92 112,70 70,74" stroke-width="17"/><polyline class="hl-dots" points="128,94 132,142" stroke-width="5.5"/><polyline class="hl-dots" points="128,94 132,142" stroke-width="7.5"/><circle class="hl-dots" cx="132" cy="142" r="3.6"/><polyline class="hl-dots" points="134,92 142,84" stroke-width="6"/><circle class="hl-dots" cx="142" cy="84" r="9"/>
 </svg>

@@ -22,12 +22,9 @@ const seated = (extra = '') => chairSide(60) + extra;
 
 
 // ---- 인물 렌더러: 막대(관절 좌표)를 몸통·팔·다리로 분류해 두께·옷·피부색이 있는 인물로 그린다 ----
-const C = { skin: '#f0c4a0', skinLine: '#c58f68', hair: '#4a3426', shirt: '#2f8f6b', shirtLine: '#1e6149', pants: '#46557a', pantsLine: '#2f3b58', shoe: '#2d2d2d' };
 const pts = (p) => p.map((q) => q.join(',')).join(' ');
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const len = (p) => p.slice(1).reduce((s, q, i) => s + dist(p[i], q), 0);
-const limb = (p, w, fill, line) =>
-  `<polyline points="${pts(p)}" class="limb" stroke="${line}" stroke-width="${w + 3}"/><polyline points="${pts(p)}" class="limb" stroke="${fill}" stroke-width="${w}"/>`;
 const OVERRIDE = { 'waist-prone-press': { 2: 'arm' }, 'waist-lying-twist': { 2: 'leg' } };
 
 const TORSO_IDX = { 'neck-side-tilt': 1 }; // 자동 판별이 틀리는 자세: 몸통 chain 번호
@@ -58,30 +55,32 @@ function person(name, items) {
     else if (hip && dist(c.p[c.p.length - 1], hip) <= 10) { c.p = [...c.p].reverse(); c.role = 'leg'; }
     else c.role = 'arm';
   });
-  const out = [];
+  // 홀로그램 몸 그림(BodyMap)과 같은 스타일: 외곽 발광 → 어두운 청록 채움 → 점 무늬 3겹으로 그린다.
+  const shapes = []; // { p, w } 꺾은선 / { c, r } 원 / { foot } 발
+  const seg = (p, w) => shapes.push({ p, w });
+  const dot = (x, y, r) => shapes.push({ c: [x, y], r });
   for (const c of chains.filter((c) => c.role === 'leg')) {
     const e = c.p[c.p.length - 1], b = c.p[c.p.length - 2];
     const dir = e[0] >= b[0] ? 1 : -1;
-    out.push(limb(c.p, 8, C.pants, C.pantsLine));
-    out.push(limb(c.p.slice(0, 2), 11, C.pants, C.pantsLine)); // 허벅지
-    out.push(`<ellipse cx="${e[0] + dir * 3}" cy="${e[1] + 1}" rx="6.5" ry="3.4" fill="${C.shoe}"/>`);
+    seg(c.p, 8); seg(c.p.slice(0, 2), 11); // 허벅지는 더 굵게
+    shapes.push({ foot: [e[0] + dir * 3, e[1] + 1] });
   }
-  for (const c of chains.filter((c) => c.role === 'torso')) out.push(limb(c.p, 17, C.shirt, C.shirtLine));
-  for (const c of chains.filter((c) => c.role === 'neck')) out.push(limb(c.p, 6, C.skin, C.skinLine));
+  for (const c of chains.filter((c) => c.role === 'torso')) seg(c.p, 17);
+  for (const c of chains.filter((c) => c.role === 'neck')) seg(c.p, 6);
   for (const c of chains.filter((c) => c.role === 'arm')) {
-    const [a, b, ...rest] = c.p;
-    out.push(limb(c.p, 5.5, C.skin, C.skinLine));
-    out.push(limb([a, b], 7.5, C.shirt, C.shirtLine)); // 윗팔(소매)
+    seg(c.p, 5.5); seg(c.p.slice(0, 2), 7.5); // 윗팔은 더 굵게
     const e = c.p[c.p.length - 1];
-    out.push(`<circle cx="${e[0]}" cy="${e[1]}" r="3.6" fill="${C.skin}" stroke="${C.skinLine}" stroke-width="1.2"/>`);
+    dot(e[0], e[1], 3.6);
   }
   if (h) {
-    const R = 9; // 머리 지름 ≈ 신장의 1/7
-    if (torso && !chains.some((c) => c.role === 'neck')) out.push(limb([torso.p[0], [h.x, h.y]], 6, C.skin, C.skinLine));
-    out.push(`<circle cx="${h.x}" cy="${h.y}" r="${R}" fill="${C.skin}" stroke="${C.skinLine}" stroke-width="1.4"/>`);
-    out.push(`<path d="M${h.x - R} ${h.y} A${R} ${R} 0 0 1 ${h.x + R} ${h.y} Q${h.x} ${h.y - 6} ${h.x - R} ${h.y} Z" fill="${C.hair}"/>`);
+    if (torso && !chains.some((c) => c.role === 'neck')) seg([torso.p[0], [h.x, h.y]], 6);
+    dot(h.x, h.y, 9);
   }
-  return [...props, ...out];
+  const draw = (cls, grow) => shapes.map((q) => q.p
+    ? `<polyline class="${cls}" points="${pts(q.p)}" stroke-width="${q.w + grow}"/>`
+    : q.foot ? `<ellipse class="${cls}" cx="${q.foot[0]}" cy="${q.foot[1]}" rx="${6.5 + grow / 2}" ry="${3.4 + grow / 2}"/>`
+    : `<circle class="${cls}" cx="${q.c[0]}" cy="${q.c[1]}" r="${q.r + grow / 2}"/>`).join('');
+  return [...props, `<g filter="url(#glow)">${draw('hl-out', 3)}</g>`, draw('hl-in', 0), draw('hl-dots', 0)];
 }
 
 const P = {
@@ -219,9 +218,16 @@ const P = {
 };
 
 const wrap = (alt, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" role="img" aria-label="${alt.replace(/"/g, '&quot;')}">
-<defs><marker id="ah" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#c0612b"/></marker></defs>
-<style>.limb{fill:none;stroke-linecap:round;stroke-linejoin:round}.prop{fill:none;stroke:#9aa5a0;stroke-width:2.5;stroke-linecap:round}.wall{stroke-width:5}.arrow{fill:none;stroke:#c0612b;stroke-width:2.5;stroke-linecap:round}</style>
-<rect width="200" height="160" fill="#f6f8f7"/>
+<defs>
+<marker id="ah" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#ff5a5a"/></marker>
+<pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#1d4a6e" stroke-width=".4" opacity=".5"/></pattern>
+<pattern id="dots" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".6" fill="#9ff7ff"/></pattern>
+<linearGradient id="body" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="150"><stop offset="0" stop-color="#12708f"/><stop offset="1" stop-color="#0a3d5c"/></linearGradient>
+<radialGradient id="bg" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#0e3a5c"/><stop offset="1" stop-color="#071a2e"/></radialGradient>
+<filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<style>polyline{fill:none;stroke-linecap:round;stroke-linejoin:round}.hl-out{stroke:#6ff0ff;fill:#6ff0ff}.hl-in{stroke:url(#body);fill:url(#body)}.hl-dots{stroke:url(#dots);fill:url(#dots)}.prop{fill:none;stroke:#3f86b0;stroke-width:2.5;stroke-linecap:round}.wall{stroke-width:5}.arrow{fill:none;stroke:#ff5a5a;stroke-width:2.5;stroke-linecap:round}</style>
+<rect width="200" height="160" fill="url(#bg)"/><rect width="200" height="160" fill="url(#grid)"/>
 ${body.join('\n')}
 </svg>
 `;
