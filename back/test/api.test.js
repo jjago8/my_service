@@ -43,7 +43,7 @@ test('GET /api/body-parts: [{id,name}] 7개, 정렬', async () => {
   const r = await get('/api/body-parts');
   assert.equal(r.status, 200);
   const list = await r.json();
-  assert.equal(list.length, 7);
+  assert.equal(list.length, 9);
   assert.deepEqual(Object.keys(list[0]).sort(), ['id', 'name']);
   assert.equal(list[0].id, 1);
 });

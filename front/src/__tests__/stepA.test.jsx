@@ -64,7 +64,7 @@ describe('목업 API', () => {
   });
   it('응답 형태', async () => {
     const parts = await mockRequest('/api/body-parts', 'dev-token', '');
-    expect(parts.length).toBe(7);
+    expect(parts.length).toBe(9);
     expect(Object.keys(parts[0]).sort()).toEqual(['id', 'name']);
     const list = await mockRequest('/api/body-parts/1/stretches', 'dev-token', '');
     expect(Object.keys(list[0]).sort()).toEqual(['duration_label', 'id', 'image_alt', 'image_url', 'name']);

@@ -1,5 +1,5 @@
 // 시드 검증: node db/scripts/verify-local.mjs [--db <경로>]
-// 부위 6~8개, 부위당 스트레칭 3개, 필수 필드 비어있지 않음, steps는 JSON 배열, 이미지 경로 형식 확인.
+// 부위 6~9개, 부위당 스트레칭 3개, 필수 필드 비어있지 않음, steps는 JSON 배열, 이미지 경로 형식 확인.
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -15,7 +15,7 @@ const nonEmpty = (v) => typeof v === 'string' && v.trim().length > 0;
 const parts = db.prepare('SELECT * FROM body_parts ORDER BY sort_order').all();
 const stretches = db.prepare('SELECT * FROM stretches ORDER BY body_part_id, sort_order').all();
 
-if (parts.length < 6 || parts.length > 8) errors.push(`부위 수 ${parts.length} (6~8 기대)`);
+if (parts.length < 6 || parts.length > 9) errors.push(`부위 수 ${parts.length} (6~9 기대)`);
 for (const p of parts) {
   if (!nonEmpty(p.name)) errors.push(`부위 ${p.id}: name 비어있음`);
   const n = stretches.filter((s) => s.body_part_id === p.id).length;
