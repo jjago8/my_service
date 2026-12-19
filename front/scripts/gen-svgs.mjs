@@ -33,6 +33,12 @@ const r1 = (n) => Math.round(n * 10) / 10;
 const f = (p) => `${r1(p[0])} ${r1(p[1])}`;
 const ellipse = (c, rx, ry) => `M${r1(c[0] - rx)} ${r1(c[1])}a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0`;
 
+const ellipseRot = (c, rx, ry, rotDeg) => { // 기울어진 타원(머리). 같은 앵글끼리는 경로 구조가 같아 보간 가능
+  const t = (rotDeg * Math.PI) / 180, dx = rx * Math.cos(t), dy = rx * Math.sin(t);
+  const a = [c[0] - dx, c[1] - dy], b = [c[0] + dx, c[1] + dy];
+  return `M${f(a)}A${rx} ${ry} ${r1(rotDeg)} 0 1 ${f(b)}A${rx} ${ry} ${r1(rotDeg)} 0 1 ${f(a)}Z`;
+};
+
 // 두 관절 IK: 기준점 B에서 목표 T로. bend=±1이 관절(팔꿈치·무릎)이 꺾이는 쪽.
 function ik(B, T, L1, L2, bend, minFlexDeg = 0) {
   const d = sub(T, B); const D = Math.hypot(d[0], d[1]);
@@ -141,10 +147,11 @@ function build(spec) {
     shapes.push(capsule(s0, e, 4.3, 3.3), capsule(e, w, 3.3, 2.4), ellipse(w, 3, 3));
   };
 
-  // 그리는 순서: 먼 쪽 팔다리 → 몸통 → 가까운 쪽 팔다리 → 목·머리
+  // 그리는 순서(뒤 → 앞): 먼 쪽 팔다리(옆모습) → 몸통 → 목·머리 → 가까운 쪽 팔다리.
+  // 머리보다 팔을 나중에 그려서 머리 뒤에 손을 댄 자세에서도 손이 머리에 가려지지 않는다. 먼 쪽 팔은 몸통 뒤라 가려지는 게 맞다.
   // 앉은 정면 자세는 허벅지가 카메라 쪽으로 나오므로 몸통보다 앞에 그린다(안 그러면 올린 다리가 몸통 뒤로 숨는다).
   const legsOverTorso = view === 'front' && H[1] > 100;
-  if (view === 'side') { drawLeg(0, legs[0]); } else if (!legsOverTorso) { drawLeg(-1, legs[0]); drawLeg(1, legs[1]); }
+  if (view === 'side') { drawLeg(0, legs[0]); drawArm(0, arms[0]); } else if (!legsOverTorso) { drawLeg(-1, legs[0]); drawLeg(1, legs[1]); }
   if (view === 'side') {
     const P = (s, w) => add(add(H, up, TORSO * s), fw, w);
     shapes.push(poly([P(0, -7), P(0.2, -6), P(0.55, -5.6), P(0.85, -7.5), P(1, -4), P(1, 4), P(0.85, 8.5), P(0.6, 6.5), P(0.3, 6.5), P(0, 7)]));
@@ -154,14 +161,15 @@ function build(spec) {
     shapes.push(poly([add(sl, right, -2), add(S0, up, 2.5), add(sr, right, 2), wz(0.62, 8.5), wz(0, 10.5), wz(0, -10.5), wz(0.62, -8.5)]));
   }
   if (legsOverTorso) { drawLeg(-1, legs[0]); drawLeg(1, legs[1]); }
-  if (view !== 'side') { drawArm(-1, arms[0]); drawArm(1, arms[1]); } else { drawArm(0, arms[0]); drawArm(1, arms[1]); drawLeg(1, legs[1]); } // 옆모습: 두 팔 모두 몸통 앞에 그려 손이 가려지지 않게 한다
   shapes.push(capsule(N, add(N, dir(hd), NECK + 3), 3.4, 3));
-  return { warns, shapes, head: { d: ellipse(HC, 6.4, 7.8), cx: r1(HC[0]), cy: r1(HC[1]), rot: r1(180 - hd) } };
+  shapes.push(ellipseRot(HC, 6.4, 7.8, 180 - hd));
+  if (view === 'side') { drawLeg(1, legs[1]); drawArm(1, arms[1]); } else { drawArm(-1, arms[0]); drawArm(1, arms[1]); }
+  return { warns, shapes };
 }
 
 function render(spec) {
-  const { shapes, head } = build(spec);
-  const all = shapes.map((d) => `<path d="${d}"/>`).join('') + `<path d="${head.d}" transform="rotate(${head.rot} ${head.cx} ${head.cy})"/>`;
+  const { shapes } = build(spec);
+  const all = shapes.map((d) => `<path d="${d}"/>`).join('');
   return [`<g class="hl-out" filter="url(#glow)">${all}</g>`, `<g class="hl-in">${all}</g>`];
 }
 
@@ -526,9 +534,6 @@ function wrapAnim(alt, base, frames, cycle = 6) {
     const cnt = built[r.start].shapes.length;
     const paths = [];
     for (let q = 0; q < cnt; q++) paths.push(`<path d="${built[r.start].shapes[q]}">${runs.length === 1 && r.start === r.end ? '' : anim('d', idx.map((_, k) => built[at(k)].shapes[q]).join(';'))}</path>`);
-    const hd = built.map((b) => b.head);
-    const h0 = hd[r.start];
-    paths.push(`<path d="${h0.d}" transform="rotate(${h0.rot} ${h0.cx} ${h0.cy})"><animateTransform attributeName="transform" type="rotate" dur="${cycle}s" repeatCount="indefinite" calcMode="spline" keyTimes="${kt}" keySplines="${spline}" values="${idx.map((_, k) => { const h = hd[at(k)]; return `${h.rot} ${h.cx} ${h.cy}`; }).join(';')}"/><animate attributeName="d" dur="${cycle}s" repeatCount="indefinite" calcMode="spline" keyTimes="${kt}" keySplines="${spline}" values="${idx.map((_, k) => hd[at(k)].d).join(';')}"/></path>`);
     const op = runs.length > 1
       ? `<animate attributeName="opacity" dur="${cycle}s" repeatCount="indefinite" keyTimes="${kt}" values="${idx.map((i) => (i >= r.start && i <= r.end ? 1 : 0)).join(';')}"/>` : '';
     const VIEW_LABEL = { front: '앞모습', side: '옆모습', top: '위에서 본 모습' };
