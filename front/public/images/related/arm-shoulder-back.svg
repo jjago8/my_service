@@ -6,7 +6,7 @@
 <clipPath id="dc0"><path d="M66 154 C60 162 58 170 60 182 L84 182 C86 168 88 154 90 142 C82 148 74 152 66 154 Z"/></clipPath>
 <clipPath id="dc1"><path d="M95 100 C78 97 62 109 60 130 C60 140 62 148 66 154 C78 150 90 140 94 124 C96 114 96 106 95 100 Z"/></clipPath>
 </defs>
-<rect width="320" height="300" fill="#fff"/>
+<rect y="0" width="320" height="300" fill="#fff"/>
 <g stroke-linejoin="round" stroke-linecap="round">
 <path d="M147 54 L145 80 C130 86 108 92 94 100 C84 106 86 128 90 144 C94 168 104 200 112 232 C108 248 100 262 104 284 C108 304 124 318 160 322 C196 318 212 304 216 284 C220 262 212 248 208 232 C216 200 226 168 230 144 C234 128 236 106 226 100 C212 92 190 86 175 80 L173 54 Z" fill="url(#dskin)" stroke="#7a6d60" stroke-width="1.2"/>
 <path d="M92 100 C76 98 62 110 60 132 C58 148 58 164 60 180 L84 180 C86 166 88 152 90 140 C91 125 93 112 92 100 Z" fill="url(#darm)" stroke="#7a6d60" stroke-width="1.1"/><path d="M64 122 Q80 106 91 122" fill="none" stroke="#8b7d6e" stroke-width=".9" stroke-opacity=".7"/><g transform="translate(320 0) scale(-1 1)"><path d="M92 100 C76 98 62 110 60 132 C58 148 58 164 60 180 L84 180 C86 166 88 152 90 140 C91 125 93 112 92 100 Z" fill="url(#darm)" stroke="#7a6d60" stroke-width="1.1"/><path d="M64 122 Q80 106 91 122" fill="none" stroke="#8b7d6e" stroke-width=".9" stroke-opacity=".7"/></g>

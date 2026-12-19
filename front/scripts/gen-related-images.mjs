@@ -40,19 +40,19 @@ const fan = (x0, y0, x1, y1, n, dx0, dy0, dx1, dy1) => { // 시작선(x0,y0→x1
 const label = ({ t, x, y, anchor = 'start', from, to }) =>
   `<path d="M${from[0]} ${from[1]} L${to[0]} ${to[1]}" stroke="#1f2933" stroke-width="1" fill="none"/>` +
   `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="12" font-weight="700" fill="#1f2933" ${FONT}>${t}</text>`;
-const wrap = ({ p, w = 320, h, aria, defs, body, labels = [], caption = '뒷모습 · 단순화한 도식', fadeFrom }) => {
-  const fade = fadeFrom ? `<rect y="${fadeFrom}" width="${w}" height="${h - fadeFrom}" fill="url(#${p}fade)"/>` : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">
+const wrap = ({ p, w = 320, h, y0 = 0, aria, defs, body, labels = [], caption = '뒷모습 · 단순화한 도식', fadeFrom }) => {
+  const fade = fadeFrom ? `<rect y="${fadeFrom}" width="${w}" height="${y0 + h - fadeFrom}" fill="url(#${p}fade)"/>` : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${y0} ${w} ${h}" role="img" aria-label="${aria}">
 <defs>
 <linearGradient id="${p}skin" gradientUnits="userSpaceOnUse" x1="84" y1="0" x2="236" y2="0"><stop offset="0" stop-color="#c9bba9"/><stop offset=".5" stop-color="#e9dfd3"/><stop offset="1" stop-color="#c9bba9"/></linearGradient>
 <linearGradient id="${p}arm" gradientUnits="userSpaceOnUse" x1="58" y1="0" x2="92" y2="0"><stop offset="0" stop-color="#c2b3a0"/><stop offset=".6" stop-color="#e2d7ca"/><stop offset="1" stop-color="#d3c6b6"/></linearGradient>
 <linearGradient id="${p}fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
 ${defs.join('\n')}
 </defs>
-<rect width="${w}" height="${h}" fill="#fff"/>
+<rect y="${y0}" width="${w}" height="${h}" fill="#fff"/>
 <g stroke-linejoin="round" stroke-linecap="round">${body}</g>
 ${fade}
-<g>${labels.map(label).join('')}<text x="4" y="${h - 6}" font-size="8.5" fill="#616e7c" ${FONT}>${caption}</text></g>
+<g>${labels.map(label).join('')}<text x="4" y="${y0 + h - 6}" font-size="8.5" fill="#616e7c" ${FONT}>${caption}</text></g>
 </svg>
 `;
 };
@@ -147,49 +147,56 @@ ${mirror((dashed ? `<path d="${FU[dashed]}" fill="none" stroke="#b5624f" stroke-
   save(name, wrap({ p, h: 272, aria, defs: b.defs, body, labels, caption, fadeFrom: 214 }));
 }
 
-/* ================= 허리·골반·허벅지 (뒤/앞) 공통 윤곽 ================= */
-// 왼쪽 반 윤곽(열린 선)과 안쪽 허벅지 선. 오른쪽은 거울.
-const LO_OUT = 'M118 0 C113 20 106 42 99 64 C92 86 87 108 87 130 C87 152 92 172 100 188 C102 218 104 276 111 330';
-const LO_IN = 'M156 330 C157 290 157 230 158 196 C158.5 184 160 176 160 176';
-const LO_FILL = `${LO_OUT} L156 330 C157 290 157 230 158 196 C158.5 184 160 176 160 176 L160 0 Z`;
-const lowerSkin = (p) => `<path d="${LO_FILL}" fill="url(#${p}skin)"/>${mirror(`<path d="${LO_FILL}" fill="url(#${p}skin)"/>`)}` +
-  `<g fill="none" stroke="${LINE}" stroke-width="1.2"><path d="${LO_OUT}"/><path d="${LO_IN}"/>${mirror(`<path d="${LO_OUT}"/><path d="${LO_IN}"/>`)}</g>`;
+/* ================= 하체 몸 틀 (허리 ~ 뒤꿈치, 뒷모습 / 앞모습 공통 윤곽) ================= */
+// 왼쪽 다리 윤곽(열린 선). 오른쪽은 거울. 허리 → 둔부 → 허벅지 → 무릎 → 종아리 → 발목 → 뒤꿈치 → 안쪽 허벅지.
+const LO_PATH = 'M118 0 C113 20 106 42 99 64 C92 86 87 108 87 130 C87 152 92 172 100 188 C96 220 97 260 103 298 C96 316 92 338 94 356 C100 380 108 404 110 426 C108 436 104 446 108 452 C112 458 128 458 134 450 C135 440 134 428 134 418 C140 400 150 380 150 356 C150 336 148 316 144 300 C148 270 154 230 157 200 C158 188 160 176 160 176';
+const LO_FILL = `${LO_PATH} L160 0 Z`;
+function lowerSkin(p, b) {
+  b.defs.push(`<clipPath id="${p}leg"><path d="${LO_FILL}"/><path d="${LO_FILL}" transform="translate(320 0) scale(-1 1)"/></clipPath>`);
+  return `<path d="${LO_FILL}" fill="url(#${p}skin)"/>${mirror(`<path d="${LO_FILL}" fill="url(#${p}skin)"/>`)}` +
+    `<g fill="none" stroke="${LINE}" stroke-width="1.2"><path d="${LO_PATH}"/>${mirror(`<path d="${LO_PATH}"/>`)}</g>`;
+}
+const ITB = 'M90 140 C90 190 93 250 101 298 L108 298 C104 250 99 190 98 140 Z'; // 장경인대(허벅지 바깥 힘줄띠)
 
 /* ===== 뒷모습 ===== */
 const BL = {
   glMed: 'M154 58 C132 50 108 58 97 80 C92 92 90 102 90 110 C104 96 130 88 154 88 Z',
   glMax: 'M158 94 C150 78 130 70 112 76 C98 82 90 104 88 128 C88 154 98 176 116 186 C132 192 148 190 158 186 Z',
   pir: 'M154 98 L158 109 L106 164 L94 152 Z',
-  hamL: 'M148 180 C136 196 114 226 104 254 C102 280 108 306 116 328 L128 328 C130 290 136 240 148 180 Z',
-  hamM: 'M148 180 C150 220 154 260 154 292 C154 310 152 322 150 328 L130 328 C130 290 136 240 148 180 Z',
+  hamL: 'M148 190 C130 204 110 230 103 256 C102 276 106 290 112 299 L126 299 C126 272 134 232 148 190 Z',
+  hamM: 'M148 190 C134 232 126 272 126 299 L146 300 C152 292 154 280 154 252 C154 226 152 206 148 190 Z',
+  gasL: 'M108 304 C97 318 93 340 94 358 C97 372 108 386 120 396 L122 312 Z',
+  gasM: 'M144 304 C152 320 152 342 150 360 C148 374 138 388 124 398 L122 312 Z',
+  ach: 'M117 392 L127 392 L126 420 C126 432 126 442 125 452 L119 452 C118 442 118 432 118 420 Z',
+  sol: 'M106 330 C98 350 100 372 112 396 L132 396 C146 372 148 350 140 330 Z',
 };
 function backLowerBody(p, left, right, dashed) {
   const b = new B(p);
   const mk = (k) => {
-    if (k === 'ham') {
-      return b.m(BL.hamL, C.hamL, fan(148, 182, 148, 182, 6, 104, 322, 128, 322)) + b.m(BL.hamM, C.hamM, fan(148, 182, 148, 182, 6, 132, 322, 154, 322));
-    }
-    const col = { glMed: C.glMed, glMax: C.glMax, pir: C.pir }[k];
+    if (k === 'ham') return b.m(BL.hamL, C.hamL, fan(148, 192, 148, 192, 6, 108, 296, 124, 296)) + b.m(BL.hamM, C.hamM, fan(148, 192, 148, 192, 6, 128, 298, 152, 292));
+    if (k === 'gas') return b.m(BL.gasL, C.gas, fan(110, 306, 122, 314, 5, 100, 356, 120, 394)) + b.m(BL.gasM, C.gas, fan(122, 314, 144, 306, 5, 124, 396, 150, 358));
+    const col = { glMed: C.glMed, glMax: C.glMax, pir: C.pir, ach: C.ach, sol: C.sol }[k];
     if (k === 'glMax' && !b.shade) { b.shade = true; b.defs.push(`<radialGradient id="${p}sh" cx=".42" cy=".32" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#5a2a20" stop-opacity=".22"/></radialGradient>`); }
-    const fib = { glMed: fan(150, 74, 150, 88, 5, 98, 90, 108, 92), glMax: fan(158, 102, 158, 178, 9, 98, 112, 106, 160), pir: fan(152, 98, 156, 108, 3, 104, 150, 102, 154) }[k];
+    const fib = { glMed: fan(150, 66, 150, 88, 5, 98, 90, 108, 92), glMax: fan(158, 98, 158, 184, 9, 98, 112, 106, 164), pir: fan(154, 98, 158, 109, 3, 104, 156, 100, 160), sol: fan(106, 332, 140, 332, 7, 112, 394, 130, 394) }[k];
     return b.m(BL[k], col, fib) + (k === 'glMax' ? `<path d="${BL.glMax}" fill="url(#${p}sh)"/>` : '');
   };
-  const order = ['glMed', 'glMax', 'pir', 'ham'];
-  const layer = (keys) => order.filter((k) => keys.includes(k)).map(mk).join('');
+  const order = ['glMed', 'glMax', 'pir', 'sol', 'ham', 'gas', 'ach'];
+  const layer = (keys) => `<g clip-path="url(#${p}leg)">${order.filter((k) => keys.includes(k)).map(mk).join('')}</g>`;
   let vert = '';
   for (let y = 4; y <= 104; y += 11) vert += `<ellipse cx="160" cy="${y}" rx="3.4" ry="2.6"/>`;
-  const sk = `${lowerSkin(p)}
-<path d="M100 186 C118 197 142 198 158 190 M220 186 C202 197 178 198 162 190 M160 106 L160 190" fill="none" stroke="#8b7d6e" stroke-width=".9" stroke-opacity=".7"/>
+  const sk = `${lowerSkin(p, b)}
+<path d="${ITB}" fill="#f3eee6" fill-opacity=".9" stroke="#a89f90" stroke-width=".8"/>${mirror(`<path d="${ITB}" fill="#f3eee6" fill-opacity=".9" stroke="#a89f90" stroke-width=".8"/>`)}
+<path d="M100 186 C118 197 142 198 158 190 M220 186 C202 197 178 198 162 190 M160 106 L160 190 M108 300 C118 309 134 309 144 300 M212 300 C202 309 186 309 176 300" fill="none" stroke="#8b7d6e" stroke-width=".9" stroke-opacity=".7"/>
 <path d="M110 32 C124 27 142 34 156 52 M210 32 C196 27 178 34 164 52" fill="none" stroke="${LINE}" stroke-width="1.1"/>
 <ellipse cx="95" cy="148" rx="7" ry="9" fill="#f4efe8" fill-opacity=".8" stroke="${LINE}" stroke-width=".8"/><ellipse cx="225" cy="148" rx="7" ry="9" fill="#f4efe8" fill-opacity=".8" stroke="${LINE}" stroke-width=".8"/>
 <path d="M146 62 L174 62 L160 118 Z" fill="#f4efe8" stroke="${LINE}"/><path d="M155 118 L165 118 L160 132 Z" fill="#ece6dd" stroke="${LINE}" stroke-width=".8"/><circle cx="146" cy="62" r="2" fill="#bba"/><circle cx="174" cy="62" r="2" fill="#bba"/>
 <g fill="#f4efe8" stroke="${LINE}" stroke-width=".8">${vert}</g>`;
-  const body = sk + layer(left) + mirror((dashed ? `<path d="${BL[dashed]}" fill="none" stroke="#b5624f" stroke-width=".9" stroke-dasharray="3 2.5" stroke-opacity=".7"/>` : '') + layer(right));
-  return { body, defs: b.defs };
+  const dash = dashed ? `<path d="${BL[dashed]}" fill="none" stroke="#b5624f" stroke-width=".9" stroke-dasharray="3 2.5" stroke-opacity=".7"/>` : '';
+  return { body: sk + layer(left) + mirror(dash + layer(right)), defs: b.defs };
 }
-function backLower({ name, p, aria, left = [], right = [], dashed = null, labels, caption, h = 330, fadeFrom = 290 }) {
+function backLower({ name, p, aria, left = [], right = [], dashed = null, labels, caption, h = 330, y0 = 0, fadeFrom = 290 }) {
   const { body, defs } = backLowerBody(p, left, right, dashed);
-  save(name, wrap({ p, h, aria, defs, body, labels, caption, fadeFrom }));
+  save(name, wrap({ p, h, y0, aria, defs, body, labels, caption, fadeFrom }));
 }
 
 /* ===== 앞모습 ===== */
@@ -201,39 +208,20 @@ const FL = {
 };
 function frontLowerBody(p, left, right) {
   const b = new B(p);
-  const col = { psoas: C.psoas, rect: C.rect, quads: C.hamL };
   const mk = (k) => {
     if (k === 'quads') return b.m(FL.vastusL, C.hamL, fan(121, 106, 121, 106, 5, 104, 326, 118, 326)) + b.m(FL.vastusM, C.hamL, fan(138, 178, 138, 178, 5, 142, 326, 154, 326));
     if (k === 'rect') return b.m(FL.rect, C.rect, fan(130, 86, 136, 86, 5, 123, 326, 141, 326));
     return b.m(FL.psoas, C.psoas, fan(138, 8, 152, 8, 6, 119, 170, 129, 174));
   };
   const order = ['quads', 'rect', 'psoas'];
-  const layer = (keys) => order.filter((k) => keys.includes(k)).map(mk).join('');
-  const sk = `${lowerSkin(p)}
+  const layer = (keys) => `<g clip-path="url(#${p}leg)">${order.filter((k) => keys.includes(k)).map(mk).join('')}</g>`;
+  const sk = `${lowerSkin(p, b)}
 <path d="M112 38 C124 36 134 50 142 72 M208 38 C196 36 186 50 178 72" fill="none" stroke="${LINE}" stroke-width="1.1"/>
 <path d="M114 62 C128 80 146 98 160 106 M206 62 C192 80 174 98 160 106 M160 106 L160 176" fill="none" stroke="#8b7d6e" stroke-width=".9" stroke-opacity=".7"/>
 <circle cx="112" cy="58" r="2.2" fill="#bba"/><circle cx="208" cy="58" r="2.2" fill="#bba"/>`;
   return { body: sk + layer(left) + mirror(layer(right)), defs: b.defs };
 }
-function frontLower({ name, p, aria, left = [], right = [], labels, caption }) {
-  const { body, defs } = frontLowerBody(p, left, right);
-  save(name, wrap({ p, h: 330, aria, defs, body, labels, caption: caption ?? '앞모습 · 단순화한 도식', fadeFrom: 290 }));
-}
 
-/* ================= 다리 뒷모습 ================= */
-function legBack({ name, p, aria, labels, caption }) {
-  const b = new B(p);
-  const leg = 'M95 18 C92 50 94 100 102 140 C98 160 90 182 90 205 C92 235 102 262 105 292 C104 310 102 328 106 338 C112 346 128 346 134 338 C136 326 136 312 134 294 C138 262 148 236 148 206 C148 184 142 164 138 148 C142 110 150 60 149 18 C136 12 108 12 95 18 Z';
-  const hamL = 'M138 24 C124 40 108 62 101 90 C99 112 102 130 107 144 L120 146 C126 112 132 66 138 24 Z';
-  const hamM = 'M138 24 C146 50 150 86 146 112 C144 126 140 138 136 146 L120 146 C126 112 132 66 138 24 Z';
-  const gasL = 'M107 152 C97 170 91 194 93 218 C96 238 108 254 119 264 L120 164 Z';
-  const gasM = 'M134 152 C146 168 149 192 146 218 C143 238 130 254 120 264 L120 164 Z';
-  const ach = 'M116 262 L124 262 L125 300 C125 314 124 324 123 332 L117 332 C116 324 115 314 115 300 Z';
-  const lg = `<path d="${leg}" fill="url(#${p}skin)" stroke="${LINE}" stroke-width="1.2"/><path d="M103 148 C114 157 128 157 138 148" fill="none" stroke="#8b7d6e" stroke-width=".9" stroke-opacity=".7"/>` +
-    b.m(hamL, C.hamL, fan(138, 26, 138, 26, 6, 102, 142, 120, 144)) + b.m(hamM, C.hamM, fan(138, 26, 138, 26, 6, 148, 100, 122, 144)) +
-    b.m(gasL, C.gas, fan(107, 154, 120, 164, 5, 96, 218, 118, 260)) + b.m(gasM, C.gas, fan(120, 164, 134, 154, 5, 120, 260, 146, 218)) + b.m(ach, C.ach);
-  save(name, wrap({ p, h: 360, aria, defs: b.defs, body: `${lg}${mirror(lg)}`, labels, caption: caption ?? '뒷모습 · 단순화한 도식', fadeFrom: 0 && 0 }));
-}
 
 /* ================= 종아리·발 옆모습 ================= */
 function calfFoot({ name, p, aria, labels, caption }) {
@@ -298,24 +286,24 @@ backLower({ name: 'glute-hamstring-back.svg', p: 'l', aria: '뒷모습에서 엉
   const defs = [...a.defs, ...hamB.defs];
   const lbl = (t, x, y, from, to, dx) => `<path d="M${from[0] + dx} ${from[1]} L${to[0] + dx} ${to[1]}" stroke="#1f2933" stroke-width="1" fill="none"/><text x="${x + dx}" y="${y}" font-size="17" font-weight="700" fill="#1f2933" ${FONT}>${t}</text>`;
   const grad = (id) => `<linearGradient id="${id}skin" gradientUnits="userSpaceOnUse" x1="84" y1="0" x2="236" y2="0"><stop offset="0" stop-color="#c9bba9"/><stop offset=".5" stop-color="#e9dfd3"/><stop offset="1" stop-color="#c9bba9"/></linearGradient>`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 350" role="img" aria-label="허벅지 앞쪽(앞모습: 장요근, 대퇴직근, 대퇴사두근)과 허벅지 뒤쪽(뒷모습: 햄스트링) 근육 위치">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" role="img" aria-label="허벅지 앞쪽(앞모습: 장요근, 대퇴직근, 대퇴사두근)과 허벅지 뒤쪽(뒷모습: 햄스트링) 근육 위치">
 <defs>${grad('m1')}${grad('m2')}
 <linearGradient id="m1fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
 ${defs.join('\n')}
 </defs>
-<rect width="560" height="350" fill="#fff"/>
+<rect width="560" height="320" fill="#fff"/>
 <g stroke-linejoin="round" stroke-linecap="round">${a.body}<g transform="translate(280 0)">${hamB.body}</g></g>
-<rect y="296" width="560" height="54" fill="url(#m1fade)"/>
+<rect y="268" width="560" height="52" fill="url(#m1fade)"/>
 <g>${lbl('장요근', 4, 56, [50, 52], [132, 52], 0)}${lbl('대퇴직근', 4, 190, [66, 186], [118, 190], 0)}${lbl('대퇴사두근', 4, 280, [76, 276], [104, 250], 0)}${lbl('햄스트링', 4, 250, [66, 246], [112, 250], 280)}
-<text x="4" y="344" font-size="10" fill="#616e7c" ${FONT}>앞모습</text><text x="284" y="344" font-size="10" fill="#616e7c" ${FONT}>뒷모습 · 단순화한 도식</text></g>
+<text x="4" y="314" font-size="10" fill="#616e7c" ${FONT}>앞모습</text><text x="284" y="314" font-size="10" fill="#616e7c" ${FONT}>뒷모습 · 단순화한 도식</text></g>
 </svg>
 `;
   fs.writeFileSync(new URL('hip-thigh.svg', OUT), svg);
 }
 
 // 13 허벅지>종아리, 종아리>허벅지
-legBack({ name: 'leg-back.svg', p: 'n', aria: '뒷모습에서 허벅지 뒤쪽과 종아리 근육: 햄스트링과 비복근, 아킬레스건 위치',
-  labels: [LEFT('햄스트링', 90, 98, 90), LEFT('비복근', 200, 96, 200), RIGHT('아킬레스건', 300, 202, 300)] });
+backLower({ name: 'leg-back.svg', p: 'n', aria: '뒷모습에서 허벅지 뒤쪽과 종아리 근육: 햄스트링과 비복근, 아킬레스건 위치', left: ['ham', 'gas', 'ach'], right: ['ham', 'gas', 'ach'], y0: 176, h: 290, fadeFrom: 0,
+  labels: [LEFT('햄스트링', 260, 112, 252), LEFT('비복근', 352, 100, 346), RIGHT('아킬레스건', 424, 197, 424)] });
 // 14 종아리>발, 발>종아리
 calfFoot({ name: 'calf-foot-side.svg', p: 'o', aria: '옆모습에서 종아리 근육과 발: 비복근, 아킬레스건, 족저근막(발바닥 근막) 위치',
   labels: [L('비복근', 196, 46, [192, 44], [140, 50]), L('아킬레스건', 196, 176, [192, 174], [124, 188]), L('족저근막', 196, 296, [192, 292], [176, 273])] });

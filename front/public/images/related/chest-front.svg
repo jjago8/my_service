@@ -6,7 +6,7 @@
 <clipPath id="hc0"><path d="M158 90 C144 85 128 85 114 90 C104 96 98 106 96 118 C110 124 134 138 158 152 Z"/></clipPath>
 <clipPath id="hc1"><path d="M138 112 L140 138 L108 96 L104 103 Z"/></clipPath>
 </defs>
-<rect width="320" height="272" fill="#fff"/>
+<rect y="0" width="320" height="272" fill="#fff"/>
 <g stroke-linejoin="round" stroke-linecap="round">
 <path d="M147 54 L145 80 C130 86 108 92 94 100 C84 106 86 128 90 144 C94 168 104 200 112 232 L116 272 L204 272 L208 232 C216 200 226 168 230 144 C234 128 236 106 226 100 C212 92 190 86 175 80 L173 54 Z" fill="url(#hskin)" stroke="#7a6d60" stroke-width="1.2"/>
 <path d="M92 100 C76 98 62 110 60 132 C58 148 58 164 60 180 L84 180 C86 166 88 152 90 140 C91 125 93 112 92 100 Z" fill="url(#harm)" stroke="#7a6d60" stroke-width="1.1"/><g transform="translate(320 0) scale(-1 1)"><path d="M92 100 C76 98 62 110 60 132 C58 148 58 164 60 180 L84 180 C86 166 88 152 90 140 C91 125 93 112 92 100 Z" fill="url(#harm)" stroke="#7a6d60" stroke-width="1.1"/></g>
