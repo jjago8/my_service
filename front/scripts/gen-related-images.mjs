@@ -147,40 +147,40 @@ ${mirror((dashed ? `<path d="${FU[dashed]}" fill="none" stroke="#b5624f" stroke-
   save(name, wrap({ p, h: 272, aria, defs: b.defs, body, labels, caption, fadeFrom: 214 }));
 }
 
-/* ================= 허리·골반·허벅지 뒷모습 / 앞모습 ================= */
-const OUTL = 'M112 0 C108 30 100 60 96 100 C94 130 98 160 100 200 C102 250 104 300 108 330 L156 330 C156 290 157 230 158 190 C158 176 160 172 160 172 C160 172 162 176 162 190 C163 230 164 290 164 330 L212 330 C216 300 218 250 220 200 C222 160 226 130 224 100 C220 60 212 30 208 0 Z';
+/* ================= 허리·골반·허벅지 (뒤/앞) 공통 윤곽 ================= */
+// 왼쪽 반 윤곽(열린 선)과 안쪽 허벅지 선. 오른쪽은 거울.
+const LO_OUT = 'M114 0 C108 24 96 56 92 92 C89 122 92 152 100 176 C102 215 104 275 111 330';
+const LO_IN = 'M156 330 C157 290 157 230 158 196 C158.5 184 160 176 160 176';
+const LO_FILL = `${LO_OUT} L156 330 C157 290 157 230 158 196 C158.5 184 160 176 160 176 L160 0 Z`;
+const lowerSkin = (p) => `<path d="${LO_FILL}" fill="url(#${p}skin)"/>${mirror(`<path d="${LO_FILL}" fill="url(#${p}skin)"/>`)}` +
+  `<g fill="none" stroke="${LINE}" stroke-width="1.2"><path d="${LO_OUT}"/><path d="${LO_IN}"/>${mirror(`<path d="${LO_OUT}"/><path d="${LO_IN}"/>`)}</g>`;
+
+/* ===== 뒷모습 ===== */
 const BL = {
-  glMed: 'M148 70 C130 60 108 68 100 90 C98 96 100 100 104 98 C120 84 136 84 150 88 Z',
-  glMax: 'M158 100 C146 84 124 78 106 92 C98 100 98 118 102 134 C108 156 124 172 158 170 Z',
-  pir: 'M154 100 L156 110 L106 134 L102 126 Z',
-  ham: 'M150 174 C132 176 112 178 104 192 C102 240 104 290 108 330 L154 330 C155 290 156 230 156 190 C156 180 154 176 150 174 Z',
-  hamL: 'M150 174 C132 176 112 178 104 192 C102 240 104 290 108 330 L132 330 L132 176 Z',
-  hamM: 'M132 176 L132 330 L154 330 C155 290 156 230 156 190 C156 180 154 176 150 174 Z',
-  erec: 'M154 4 C151 30 150 70 151 100 L142 100 C140 70 140 30 142 4 Z',
-  ql: 'M140 20 L122 28 L126 60 L140 56 Z',
-  latLow: 'M158 0 L112 0 C112 14 114 28 120 40 C134 44 148 44 158 40 Z',
+  glMed: 'M150 66 C128 56 104 66 96 90 C100 94 106 94 112 90 C126 82 142 82 152 88 Z',
+  glMax: 'M158 100 C148 82 124 76 106 88 C96 98 94 124 99 150 C107 170 128 182 158 180 Z',
+  pir: 'M152 98 L156 108 L108 156 L100 148 Z',
+  hamL: 'M148 180 C136 196 114 226 104 254 C102 280 108 306 116 328 L128 328 C130 290 136 240 148 180 Z',
+  hamM: 'M148 180 C150 220 154 260 154 292 C154 310 152 322 150 328 L130 328 C130 290 136 240 148 180 Z',
 };
 function backLowerBody(p, left, right, dashed) {
   const b = new B(p);
   const mk = (k) => {
-    if (k === 'ham') return b.m(BL.hamL, C.hamL, fan(104, 190, 132, 176, 5, 108, 328, 132, 328)) + b.m(BL.hamM, C.hamM, fan(132, 176, 150, 176, 4, 132, 328, 152, 328));
-    const col = { glMed: C.glMed, glMax: C.glMax, pir: C.pir, erec: C.erec, ql: C.ql, latLow: C.lat }[k];
-    const fib = {
-      glMed: fan(148, 72, 104, 96, 6, 150, 90, 100, 100),
-      glMax: fan(158, 102, 158, 168, 8, 104, 100, 112, 160),
-      pir: '', erec: fan(142, 6, 150, 6, 4, 142, 98, 151, 98), ql: fan(140, 22, 140, 56, 4, 124, 30, 126, 58), latLow: fan(158, 2, 114, 2, 6, 158, 38, 122, 38),
-    }[k];
+    if (k === 'ham') {
+      return b.m(BL.hamL, C.hamL, fan(148, 182, 148, 182, 6, 104, 322, 128, 322)) + b.m(BL.hamM, C.hamM, fan(148, 182, 148, 182, 6, 132, 322, 154, 322));
+    }
+    const col = { glMed: C.glMed, glMax: C.glMax, pir: C.pir }[k];
+    const fib = { glMed: fan(150, 74, 150, 88, 5, 98, 90, 108, 92), glMax: fan(158, 102, 158, 178, 9, 98, 112, 106, 160), pir: fan(152, 98, 156, 108, 3, 104, 150, 102, 154) }[k];
     return b.m(BL[k], col, fib);
   };
-  const order = ['latLow', 'ql', 'erec', 'glMed', 'glMax', 'pir', 'ham'];
+  const order = ['glMed', 'glMax', 'pir', 'ham'];
   const layer = (keys) => order.filter((k) => keys.includes(k)).map(mk).join('');
   let vert = '';
-  for (let y = 4; y <= 100; y += 11) vert += `<ellipse cx="160" cy="${y}" rx="3.4" ry="2.6"/>`;
-  const sk = `
-<path d="${OUTL}" fill="url(#${p}skin)" stroke="${LINE}" stroke-width="1.2"/>
-<path d="M100 168 C120 176 144 178 158 172 M220 168 C200 176 176 178 162 172 M160 110 L160 172" fill="none" stroke="#8b7d6e" stroke-width=".9" stroke-opacity=".7"/>
-<path d="M114 40 C126 36 142 40 156 56 M206 40 C194 36 178 40 164 56" fill="none" stroke="${LINE}" stroke-width="1.1"/>
-<path d="M148 64 L172 64 L160 112 Z" fill="#f4efe8" stroke="${LINE}"/><circle cx="146" cy="62" r="2" fill="#bba" /><circle cx="174" cy="62" r="2" fill="#bba"/>
+  for (let y = 4; y <= 104; y += 11) vert += `<ellipse cx="160" cy="${y}" rx="3.4" ry="2.6"/>`;
+  const sk = `${lowerSkin(p)}
+<path d="M101 168 C120 183 144 186 158 180 M219 168 C200 183 176 186 162 180 M160 106 L160 178" fill="none" stroke="#8b7d6e" stroke-width=".9" stroke-opacity=".7"/>
+<path d="M112 38 C124 33 142 38 156 54 M208 38 C196 33 178 38 164 54" fill="none" stroke="${LINE}" stroke-width="1.1"/>
+<path d="M148 64 L172 64 L160 112 Z" fill="#f4efe8" stroke="${LINE}"/><circle cx="146" cy="62" r="2" fill="#bba"/><circle cx="174" cy="62" r="2" fill="#bba"/>
 <g fill="#f4efe8" stroke="${LINE}" stroke-width=".8">${vert}</g>`;
   const body = sk + layer(left) + mirror((dashed ? `<path d="${BL[dashed]}" fill="none" stroke="#b5624f" stroke-width=".9" stroke-dasharray="3 2.5" stroke-opacity=".7"/>` : '') + layer(right));
   return { body, defs: b.defs };
@@ -189,21 +189,28 @@ function backLower({ name, p, aria, left = [], right = [], dashed = null, labels
   const { body, defs } = backLowerBody(p, left, right, dashed);
   save(name, wrap({ p, h, aria, defs, body, labels, caption, fadeFrom }));
 }
+
+/* ===== 앞모습 ===== */
 const FL = {
-  psoas: 'M140 4 C134 30 126 64 124 100 C122 124 118 146 112 160 L120 164 C128 150 136 120 142 96 C148 64 150 30 152 4 Z',
-  rect: 'M122 78 C112 110 108 150 108 200 C108 250 110 290 112 330 L130 330 C130 290 130 250 130 200 C130 150 130 110 130 78 Z',
-  quads: 'M122 78 C108 90 98 120 98 160 C100 220 102 280 108 330 L150 330 C152 280 154 220 156 180 C156 140 140 100 122 78 Z',
+  psoas: 'M138 6 C134 40 128 80 126 112 C125 132 122 150 118 170 L129 174 C135 152 141 122 145 92 C149 60 151 30 152 6 Z',
+  rect: 'M130 84 C122 122 120 180 120 240 C120 280 121 310 123 330 L141 330 C141 310 142 280 142 240 C142 180 140 122 136 84 Z',
+  vastusL: 'M121 100 C106 130 100 180 102 240 C104 290 108 318 112 330 L123 330 C122 300 120 262 120 222 C120 172 122 132 126 100 Z',
+  vastusM: 'M138 176 C150 194 156 244 155 292 L152 330 L141 330 C142 290 142 240 138 176 Z',
 };
 function frontLowerBody(p, left, right) {
   const b = new B(p);
   const col = { psoas: C.psoas, rect: C.rect, quads: C.hamL };
-  const fib = { psoas: fan(140, 4, 152, 4, 5, 112, 160, 120, 164), rect: fan(122, 78, 130, 78, 4, 112, 328, 130, 328), quads: fan(122, 80, 124, 80, 6, 104, 328, 150, 328) };
+  const mk = (k) => {
+    if (k === 'quads') return b.m(FL.vastusL, C.hamL, fan(121, 106, 121, 106, 5, 104, 326, 118, 326)) + b.m(FL.vastusM, C.hamL, fan(138, 178, 138, 178, 5, 142, 326, 154, 326));
+    if (k === 'rect') return b.m(FL.rect, C.rect, fan(130, 86, 136, 86, 5, 123, 326, 141, 326));
+    return b.m(FL.psoas, C.psoas, fan(138, 8, 152, 8, 6, 119, 170, 129, 174));
+  };
   const order = ['quads', 'rect', 'psoas'];
-  const layer = (keys) => order.filter((k) => keys.includes(k)).map((k) => b.m(FL[k], col[k], fib[k])).join('');
-  const sk = `
-<path d="${OUTL}" fill="url(#${p}skin)" stroke="${LINE}" stroke-width="1.2"/>
-<path d="M112 60 C124 76 142 94 160 100 M208 60 C196 76 178 94 160 100 M160 100 L160 172" fill="none" stroke="#8b7d6e" stroke-width=".9" stroke-opacity=".6"/>
-<path d="M114 40 C128 38 140 50 150 70 M206 40 C192 38 180 50 170 70" fill="none" stroke="${LINE}" stroke-width="1.1"/>`;
+  const layer = (keys) => order.filter((k) => keys.includes(k)).map(mk).join('');
+  const sk = `${lowerSkin(p)}
+<path d="M112 38 C124 36 134 50 142 72 M208 38 C196 36 186 50 178 72" fill="none" stroke="${LINE}" stroke-width="1.1"/>
+<path d="M114 62 C128 80 146 98 160 106 M206 62 C192 80 174 98 160 106 M160 106 L160 176" fill="none" stroke="#8b7d6e" stroke-width=".9" stroke-opacity=".7"/>
+<circle cx="112" cy="58" r="2.2" fill="#bba"/><circle cx="208" cy="58" r="2.2" fill="#bba"/>`;
   return { body: sk + layer(left) + mirror(layer(right)), defs: b.defs };
 }
 function frontLower({ name, p, aria, left = [], right = [], labels, caption }) {
@@ -214,31 +221,33 @@ function frontLower({ name, p, aria, left = [], right = [], labels, caption }) {
 /* ================= 다리 뒷모습 ================= */
 function legBack({ name, p, aria, labels, caption }) {
   const b = new B(p);
-  const leg = 'M96 20 C92 60 92 110 100 148 C98 170 90 190 92 215 C96 250 106 280 108 305 C106 318 106 330 110 338 C118 344 130 344 134 338 C136 326 134 314 132 304 C134 280 142 250 144 215 C144 190 140 168 136 148 C142 110 148 60 148 22 C136 14 108 14 96 20 Z';
-  const hamL = 'M104 24 C98 60 98 110 104 146 L124 146 L124 24 Z';
-  const hamM = 'M124 24 L124 146 L134 146 C142 110 144 60 142 24 Z';
-  const gasL = 'M104 152 C96 168 92 196 98 224 C102 240 112 252 118 256 L120 160 Z';
-  const gasM = 'M136 152 C146 168 148 196 142 224 C138 240 126 252 120 256 L120 160 Z';
-  const ach = 'M115 256 L125 256 L124 326 L116 326 Z';
-  const lg = `<path d="${leg}" fill="url(#${p}skin)" stroke="${LINE}" stroke-width="1.2"/><path d="M100 148 C112 156 126 156 136 148" fill="none" stroke="#8b7d6e" stroke-width=".9" stroke-opacity=".7"/>` +
-    b.m(hamL, C.hamL, fan(104, 28, 124, 28, 5, 106, 144, 124, 144)) + b.m(hamM, C.hamM, fan(124, 28, 142, 28, 5, 124, 144, 134, 144)) +
-    b.m(gasL, C.gas, fan(104, 154, 120, 160, 5, 100, 222, 118, 252)) + b.m(gasM, C.gas, fan(120, 160, 136, 154, 5, 120, 252, 140, 222)) + b.m(ach, C.ach);
-  const body = `${lg}${mirror(lg)}`;
-  save(name, wrap({ p, h: 360, aria, defs: b.defs, body, labels, caption: caption ?? '뒷모습 · 단순화한 도식' }));
+  const leg = 'M95 18 C92 50 94 100 102 140 C98 160 90 182 90 205 C92 235 102 262 105 292 C104 310 102 328 106 338 C112 346 128 346 134 338 C136 326 136 312 134 294 C138 262 148 236 148 206 C148 184 142 164 138 148 C142 110 150 60 149 18 C136 12 108 12 95 18 Z';
+  const hamL = 'M138 24 C124 40 108 62 101 90 C99 112 102 130 107 144 L120 146 C126 112 132 66 138 24 Z';
+  const hamM = 'M138 24 C146 50 150 86 146 112 C144 126 140 138 136 146 L120 146 C126 112 132 66 138 24 Z';
+  const gasL = 'M107 152 C97 170 91 194 93 218 C96 238 108 254 119 264 L120 164 Z';
+  const gasM = 'M134 152 C146 168 149 192 146 218 C143 238 130 254 120 264 L120 164 Z';
+  const ach = 'M116 262 L124 262 L125 300 C125 314 124 324 123 332 L117 332 C116 324 115 314 115 300 Z';
+  const lg = `<path d="${leg}" fill="url(#${p}skin)" stroke="${LINE}" stroke-width="1.2"/><path d="M103 148 C114 157 128 157 138 148" fill="none" stroke="#8b7d6e" stroke-width=".9" stroke-opacity=".7"/>` +
+    b.m(hamL, C.hamL, fan(138, 26, 138, 26, 6, 102, 142, 120, 144)) + b.m(hamM, C.hamM, fan(138, 26, 138, 26, 6, 148, 100, 122, 144)) +
+    b.m(gasL, C.gas, fan(107, 154, 120, 164, 5, 96, 218, 118, 260)) + b.m(gasM, C.gas, fan(120, 164, 134, 154, 5, 120, 260, 146, 218)) + b.m(ach, C.ach);
+  save(name, wrap({ p, h: 360, aria, defs: b.defs, body: `${lg}${mirror(lg)}`, labels, caption: caption ?? '뒷모습 · 단순화한 도식', fadeFrom: 0 && 0 }));
 }
 
 /* ================= 종아리·발 옆모습 ================= */
 function calfFoot({ name, p, aria, labels, caption }) {
   const b = new B(p);
-  const leg = 'M94 0 C84 30 82 70 92 105 C100 130 108 160 112 200 C108 214 102 236 104 262 C108 274 124 280 150 280 L232 278 C252 278 264 272 264 262 C264 252 250 246 234 241 L186 228 C166 222 152 214 148 200 C148 170 154 130 158 100 C164 60 164 30 160 0 Z';
-  const gas = 'M98 6 C86 34 86 70 96 104 C104 130 110 150 112 168 L124 170 L134 140 C146 104 154 56 152 6 Z';
-  const ach = 'M112 168 L124 170 L122 240 L108 244 Z';
-  const fas = 'M108 266 L234 262 L236 270 L112 277 Z';
+  const leg = 'M94 0 C92 8 90 20 88 40 C84 80 94 120 104 146 C108 170 110 196 108 214 C104 232 100 250 102 264 C104 276 114 282 128 282 C150 282 156 270 174 270 C196 270 214 282 238 282 C256 282 266 274 264 262 C262 250 248 242 224 236 C198 230 176 222 160 212 C152 206 150 198 150 188 C152 160 154 120 152 90 C150 50 152 20 150 0 Z';
+  const gas = 'M96 6 C84 36 84 76 94 110 C100 132 106 150 108 166 L118 166 C124 140 136 100 146 60 C150 40 150 20 148 6 Z';
+  const ach = 'M107 162 L118 164 L116 226 C114 238 110 244 106 248 L104 240 C106 222 108 190 107 162 Z';
+  const calc = 'M104 238 C100 252 104 270 118 274 L140 274 C130 264 126 250 128 238 Z';
+  const fas = 'M112 268 C130 272 150 258 168 258 C192 258 212 270 236 272 L236 278 C212 276 192 264 168 265 C150 266 130 280 112 276 Z';
   const body = `<path d="${leg}" fill="url(#${p}skin)" stroke="${LINE}" stroke-width="1.2"/>
-<ellipse cx="112" cy="254" rx="11" ry="13" fill="#f4efe8" stroke="${LINE}" stroke-opacity=".7"/>` +
-    b.m(gas, C.gas, fan(102, 6, 150, 6, 7, 110, 148, 130, 148)) + b.m(ach, C.ach) + b.m(fas, C.fascia, fan(110, 268, 232, 264, 8, 112, 276, 234, 270));
+<path d="${calc}" fill="#f4efe8" stroke="${LINE}" stroke-opacity=".7"/>
+<path d="M150 200 C142 208 138 222 142 236" fill="none" stroke="#8b7d6e" stroke-width=".8" stroke-opacity=".5"/>` +
+    b.m(gas, C.gas, fan(98, 8, 148, 8, 8, 108, 160, 118, 160)) + b.m(ach, C.ach) + b.m(fas, C.fascia, fan(112, 270, 236, 272, 9, 112, 276, 236, 278));
   save(name, wrap({ p, h: 300, aria, defs: b.defs, body, labels, caption: caption ?? '옆모습 · 단순화한 도식' }));
 }
+
 
 /* ================= 14장 ================= */
 const L = (t, x, y, from, to, anchor) => ({ t, x, y, from, to, anchor });
