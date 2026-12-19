@@ -201,25 +201,30 @@ function backLower({ name, p, aria, left = [], right = [], dashed = null, labels
 
 /* ===== 앞모습 ===== */
 const FL = {
-  psoas: 'M138 6 C134 40 128 80 126 112 C125 132 122 150 118 170 L129 174 C135 152 141 122 145 92 C149 60 151 30 152 6 Z',
-  rect: 'M130 84 C122 122 120 180 120 240 C120 280 121 310 123 330 L141 330 C141 310 142 280 142 240 C142 180 140 122 136 84 Z',
-  vastusL: 'M121 100 C106 130 100 180 102 240 C104 290 108 318 112 330 L123 330 C122 300 120 262 120 222 C120 172 122 132 126 100 Z',
-  vastusM: 'M138 176 C150 194 156 244 155 292 L152 330 L141 330 C142 290 142 240 138 176 Z',
+  vastusL: 'M108 112 C97 140 93 196 97 248 C99 274 103 289 112 298 L122 298 C119 262 117 200 124 128 C120 116 114 110 108 112 Z',
+  vastusM: 'M146 196 C156 216 159 256 153 290 C151 297 146 300 140 300 L132 298 C136 262 138 224 140 196 Z',
+  rect: 'M124 100 C115 134 111 190 113 240 C114 266 118 284 126 298 L134 298 C140 272 143 230 141 190 C140 150 137 120 131 100 Z',
+  sart: 'M107 63 C111 64 115 68 118 76 C130 118 142 186 150 246 C153 268 153 284 151 296 L147 296 C147 280 146 262 142 242 C134 192 122 128 105 76 Z',
+  psoas: 'M130 8 C132 46 142 84 154 116 L146 128 C132 100 120 62 114 8 Z',
 };
 function frontLowerBody(p, left, right) {
   const b = new B(p);
   const mk = (k) => {
-    if (k === 'quads') return b.m(FL.vastusL, C.hamL, fan(121, 106, 121, 106, 5, 104, 326, 118, 326)) + b.m(FL.vastusM, C.hamL, fan(138, 178, 138, 178, 5, 142, 326, 154, 326));
-    if (k === 'rect') return b.m(FL.rect, C.rect, fan(130, 86, 136, 86, 5, 123, 326, 141, 326));
-    return b.m(FL.psoas, C.psoas, fan(138, 8, 152, 8, 6, 119, 170, 129, 174));
+    if (k === 'quads') return b.m(FL.vastusL, C.hamL, fan(112, 122, 112, 122, 5, 100, 294, 116, 294)) + b.m(FL.vastusM, C.hamL, fan(142, 198, 142, 198, 5, 134, 296, 152, 292));
+    if (k === 'rect') return b.m(FL.rect, C.rect, fan(126, 100, 128, 100, 6, 116, 294, 134, 294));
+    if (k === 'sart') return b.m(FL.sart, C.hamM);
+    return b.m(FL.psoas, C.psoas, fan(122, 10, 130, 10, 6, 146, 124, 152, 118));
   };
-  const order = ['quads', 'rect', 'psoas'];
+  const order = ['quads', 'rect', 'sart', 'psoas'];
   const layer = (keys) => `<g clip-path="url(#${p}leg)">${order.filter((k) => keys.includes(k)).map(mk).join('')}</g>`;
+  const dash = `<path d="${FL.rect}" fill="none" stroke="#b5624f" stroke-width=".9" stroke-dasharray="3 2.5" stroke-opacity=".7"/><path d="${FL.vastusL}" fill="none" stroke="#b5624f" stroke-width=".9" stroke-dasharray="3 2.5" stroke-opacity=".7"/><path d="${FL.vastusM}" fill="none" stroke="#b5624f" stroke-width=".9" stroke-dasharray="3 2.5" stroke-opacity=".7"/>`;
+  const knee = `<ellipse cx="128" cy="306" rx="12" ry="14" fill="#f4efe8" fill-opacity=".9" stroke="${LINE}" stroke-width=".9"/>`;
   const sk = `${lowerSkin(p, b)}
-<path d="M112 38 C124 36 134 50 142 72 M208 38 C196 36 186 50 178 72" fill="none" stroke="${LINE}" stroke-width="1.1"/>
-<path d="M114 62 C128 80 146 98 160 106 M206 62 C192 80 174 98 160 106 M160 106 L160 176" fill="none" stroke="#8b7d6e" stroke-width=".9" stroke-opacity=".7"/>
-<circle cx="112" cy="58" r="2.2" fill="#bba"/><circle cx="208" cy="58" r="2.2" fill="#bba"/>`;
-  return { body: sk + layer(left) + mirror(layer(right)), defs: b.defs };
+<path d="M108 62 C124 76 146 106 160 124 M212 62 C196 76 174 106 160 124" fill="none" stroke="#8b7d6e" stroke-width=".9" stroke-opacity=".7"/>
+<path d="M152 118 C156 126 160 132 160 142 M168 118 C164 126 160 132 160 142" fill="none" stroke="#8b7d6e" stroke-width=".8" stroke-opacity=".6"/>
+<circle cx="108" cy="62" r="3" fill="#f4efe8" stroke="${LINE}" stroke-width=".8"/><circle cx="212" cy="62" r="3" fill="#f4efe8" stroke="${LINE}" stroke-width=".8"/>
+<path d="M160 170 L160 300" stroke="#8b7d6e" stroke-width=".7" stroke-opacity=".5"/>`;
+  return { body: sk + layer(left) + mirror(layer(right)) + knee + mirror(knee), defs: b.defs };
 }
 
 
@@ -281,21 +286,22 @@ backLower({ name: 'glute-hamstring-back.svg', p: 'l', aria: '뒷모습에서 엉
   labels: [LEFT('대둔근', 120, 118, 130), LEFT('햄스트링', 250, 112, 248), RIGHT('이상근', 100, 200, 128)], caption: '뒷모습 · 단순화한 도식 (점선: 걷어낸 대둔근 자리)' });
 // 12 허리>허벅지: 앞모습 + 뒷모습을 나란히
 {
-  const a = frontLowerBody('m1', ['quads', 'rect'], ['psoas']);
+  const a = frontLowerBody('m1', ['quads', 'rect', 'sart'], ['psoas']);
   const hamB = backLowerBody('m2', ['ham'], ['ham'], null);
   const defs = [...a.defs, ...hamB.defs];
   const lbl = (t, x, y, from, to, dx) => `<path d="M${from[0] + dx} ${from[1]} L${to[0] + dx} ${to[1]}" stroke="#1f2933" stroke-width="1" fill="none"/><text x="${x + dx}" y="${y}" font-size="17" font-weight="700" fill="#1f2933" ${FONT}>${t}</text>`;
   const grad = (id) => `<linearGradient id="${id}skin" gradientUnits="userSpaceOnUse" x1="84" y1="0" x2="236" y2="0"><stop offset="0" stop-color="#c9bba9"/><stop offset=".5" stop-color="#e9dfd3"/><stop offset="1" stop-color="#c9bba9"/></linearGradient>`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" role="img" aria-label="허벅지 앞쪽(앞모습: 장요근, 대퇴직근, 대퇴사두근)과 허벅지 뒤쪽(뒷모습: 햄스트링) 근육 위치">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" role="img" aria-label="허벅지 앞쪽(앞모습: 장요근, 대퇴직근, 대퇴사두근)과 허벅지 뒤쪽(뒷모습: 햄스트링) 근육 위치">
 <defs>${grad('m1')}${grad('m2')}
 <linearGradient id="m1fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
 ${defs.join('\n')}
 </defs>
-<rect width="560" height="320" fill="#fff"/>
+<rect width="560" height="330" fill="#fff"/>
 <g stroke-linejoin="round" stroke-linecap="round">${a.body}<g transform="translate(280 0)">${hamB.body}</g></g>
-<rect y="268" width="560" height="52" fill="url(#m1fade)"/>
-<g>${lbl('장요근', 4, 56, [50, 52], [132, 52], 0)}${lbl('대퇴직근', 4, 190, [66, 186], [118, 190], 0)}${lbl('대퇴사두근', 4, 280, [76, 276], [104, 250], 0)}${lbl('햄스트링', 4, 250, [66, 246], [112, 250], 280)}
-<text x="4" y="314" font-size="10" fill="#616e7c" ${FONT}>앞모습</text><text x="284" y="314" font-size="10" fill="#616e7c" ${FONT}>뒷모습 · 단순화한 도식</text></g>
+<rect y="286" width="560" height="44" fill="url(#m1fade)"/>
+<g>${lbl('봉공근', 4, 150, [66, 146], [118, 150], 0)}${lbl('대퇴직근', 4, 196, [66, 192], [124, 196], 0)}${lbl('대퇴사두근', 4, 262, [76, 258], [102, 250], 0)}${lbl('햄스트링', 4, 250, [66, 246], [112, 250], 280)}
+<path d="M236 38 L190 56" stroke="#1f2933" stroke-width="1" fill="none"/><text x="240" y="44" font-size="17" font-weight="700" fill="#1f2933" ${FONT}>장요근</text>
+<text x="4" y="324" font-size="10" fill="#616e7c" ${FONT}>앞모습</text><text x="284" y="324" font-size="10" fill="#616e7c" ${FONT}>뒷모습 · 단순화한 도식</text></g>
 </svg>
 `;
   fs.writeFileSync(new URL('hip-thigh.svg', OUT), svg);
