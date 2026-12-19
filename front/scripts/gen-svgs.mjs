@@ -103,15 +103,21 @@ function build(spec) {
   const face = spec.face ?? 1; // 옆모습에서 바라보는 방향(1 오른쪽, -1 왼쪽)
   const H = spec.hip;
   const t = spec.torso ?? 180;
-  const up = dir(t); // 엉덩이 → 목
-  const N = add(H, up, TORSO);
-  const hd = spec.head ?? t;
+  const up = dir(t); // 엉덩이 → 허리 중간(아래 몸통 방향)
+  const curl = view === 'side' ? (spec.curl ?? 0) : 0; // 등 굽힘(+: 등을 둥글게, -: 젖힘). 윗몸통만 앞쪽으로 꺾는다.
+  const rightL = [-up[1], up[0]], fwL = [rightL[0] * (spec.face ?? 1), rightL[1] * (spec.face ?? 1)];
+  const cr = (curl * Math.PI) / 180;
+  const upU = norm([up[0] * Math.cos(cr) + fwL[0] * Math.sin(cr), up[1] * Math.cos(cr) + fwL[1] * Math.sin(cr)]); // 윗몸통 방향
+  const MID = add(H, up, TORSO / 2);
+  const N = add(MID, upU, TORSO / 2);
+  const tU = (Math.atan2(upU[0], upU[1]) * 180) / Math.PI;
+  const hd = spec.head ?? (curl ? tU : t);
   const HC = add(N, dir(hd), NECK + HEAD_R);
-  const right = [-up[1], up[0]]; // 몸통 기준 화면 오른쪽
+  const right = [-upU[1], upU[0]]; // 윗몸통 기준 화면 오른쪽
   const fw = [right[0] * face, right[1] * face]; // 옆모습의 앞쪽
   const sw = view === 'side' ? 0 : (spec.sw ?? SW);
   const hw = view === 'side' ? 0 : 6.5;
-  const S0 = add(N, up, -3 + (spec.shr ?? 0));
+  const S0 = add(N, upU, -3 + (spec.shr ?? 0));
   const shoulder = (i) => add(S0, right, i * sw); // i=-1 화면 왼쪽, +1 화면 오른쪽
   const hipP = (i) => add(H, right, i * hw);
   const arms = spec.arms ?? [[-12, -8], [12, 8]];
@@ -153,8 +159,9 @@ function build(spec) {
   const legsOverTorso = view === 'front' && H[1] > 100;
   if (view === 'side') { drawLeg(0, legs[0]); drawArm(0, arms[0]); } else if (!legsOverTorso) { drawLeg(-1, legs[0]); drawLeg(1, legs[1]); }
   if (view === 'side') {
-    const P = (s, w) => add(add(H, up, TORSO * s), fw, w);
-    shapes.push(poly([P(0, -7), P(0.2, -6), P(0.55, -5.6), P(0.85, -7.5), P(1, -4), P(1, 4), P(0.85, 8.5), P(0.6, 6.5), P(0.3, 6.5), P(0, 7)]));
+    const fwLo = fwL;
+    const P = (s, w) => (s <= 0.5 ? add(add(H, up, TORSO * s), fwLo, w) : add(add(MID, upU, TORSO * (s - 0.5)), fw, w));
+    shapes.push(poly([P(0, -7), P(0.2, -6), P(0.5, -5.6), P(0.55, -5.6), P(0.85, -7.5), P(1, -4), P(1, 4), P(0.85, 8.5), P(0.6, 6.5), P(0.5, 6.5), P(0.3, 6.5), P(0, 7)]));
   } else {
     const sl = shoulder(-1), sr = shoulder(1);
     const wz = (s, w) => add(add(H, up, TORSO * s), right, w);
@@ -251,7 +258,7 @@ const P = {
   }),
   'waist-prone-press': () => ({
     props: [floor], arrows: [arrow('M70 84 L70 96')],
-    spec: { view: 'side', hip: [132, 136], torso: 236, face: -1, head: 214,
+    spec: { view: 'side', hip: [132, 136], torso: 236, curl: -18, face: -1, head: 214,
       arms: [{ to: [100, 141] }, { to: [102, 141] }],
       legs: [{ to: [186, 140], bend: -1 }, { to: [188, 140], bend: -1 }] },
   }),
@@ -298,7 +305,7 @@ const P = {
   }),
   'calf-seated-stretch': () => ({
     props: [floor], arrows: [arrow('M148 104 L158 94')],
-    spec: { view: 'side', hip: [58, 135], torso: 162, head: 150,
+    spec: { view: 'side', hip: [58, 135], torso: 162, curl: 12, head: 150,
       arms: [{ to: [116, 124] }, { to: [118, 126] }],
       legs: [{ to: [112, 140], bend: -1 }, { to: [114, 138], bend: -1 }] },
   }),
@@ -353,13 +360,13 @@ const FRAMES = {
   ],
   'leg-hamstring-seated': [
     { spec: { torso: 180, head: 180, arms: [{ to: [100, 104] }, { to: [102, 106] }] }, arrows: [] },
-    { spec: { torso: 164, head: 160, arms: [{ to: [112, 112] }, { to: [114, 114] }] }, arrows: [arrow('M104 62 Q112 66 114 74')] },
-    { spec: { torso: 148, head: 136, arms: [{ to: [126, 126] }, { to: [128, 128] }] }, arrows: [arrow('M142 112 L154 112')], extra: [ring(120, 112, 16)] },
+    { spec: { torso: 164, curl: 8, head: 160, arms: [{ to: [112, 112] }, { to: [114, 114] }] }, arrows: [arrow('M104 62 Q112 66 114 74')] },
+    { spec: { torso: 148, curl: 14, head: 136, arms: [{ to: [126, 126] }, { to: [128, 128] }] }, arrows: [arrow('M142 112 L154 112')], extra: [ring(120, 112, 16)] },
   ],
   'back-cat-cow': [
     { spec: { torso: 90, head: 92 }, arrows: [] },
-    { spec: { torso: 80, head: 140 }, arrows: [arrow('M70 96 Q92 112 116 100')] },
-    { spec: { torso: 106, head: 36 }, arrows: [arrow('M72 62 Q92 50 112 62')] },
+    { spec: { torso: 106, curl: 30, head: 36 }, arrows: [arrow('M72 62 Q92 50 112 62')] },
+    { spec: { torso: 80, curl: -30, head: 140 }, arrows: [arrow('M70 96 Q92 112 116 100')] },
   ],
   // ---- 나머지 스트레칭: 설명에 필요한 컷 수만큼 ----
   'neck-chin-tuck': [
@@ -408,7 +415,7 @@ const FRAMES = {
     { spec: { view: 'front', arms: [[-8, -6], [8, 6]] }, arrows: [] },
     { spec: { view: 'front', arms: [{ to: [97, 66] }, { to: [103, 66] }] }, arrows: [] },
     { spec: { view: 'side', torso: 178, head: 176, arms: [{ to: [138, 58] }, { to: [140, 60] }], legs: [[2, 0], [-2, 0]] }, arrows: [arrow('M156 58 L168 58')] },
-    { spec: { view: 'side', torso: 166, head: 150, arms: [{ to: [146, 66] }, { to: [148, 68] }], legs: [[2, 0], [-2, 0]] }, arrows: [arrow('M156 66 L168 66'), arrow('M84 56 Q78 72 86 88')] },
+    { spec: { view: 'side', torso: 166, curl: 22, head: 150, arms: [{ to: [146, 66] }, { to: [148, 68] }], legs: [[2, 0], [-2, 0]] }, arrows: [arrow('M156 66 L168 66'), arrow('M84 56 Q78 72 86 88')] },
   ],
   'back-seated-twist': [
     { spec: { sw: 15, head: 180, arms: [{ to: [92, 112], bend: 1 }, { to: [108, 112], bend: -1 }] }, arrows: [] },
@@ -427,7 +434,7 @@ const FRAMES = {
   ],
   'waist-prone-press': [
     { spec: { torso: 268, head: 268, arms: [{ to: [84, 140] }, { to: [86, 140] }] }, arrows: [] },
-    { spec: { torso: 250, head: 238, arms: [{ to: [98, 141] }, { to: [100, 141] }] }, arrows: [arrow('M72 96 L72 86')] },
+    { spec: { torso: 250, curl: -10, head: 238, arms: [{ to: [98, 141] }, { to: [100, 141] }] }, arrows: [arrow('M72 96 L72 86')] },
     { spec: {}, arrows: [arrow('M70 84 L70 74')] },
   ],
   'hip-figure-four': [
@@ -439,12 +446,12 @@ const FRAMES = {
     { spec: { legs: sitFrontLegs, arms: [{ to: [90, 112] }, { to: [110, 112] }] }, arrows: [] },
     { spec: { legs: [{ a: [-75, 0], s: [0.35, 1] }, { to: [92, 108] }], arms: [{ to: [94, 106] }, { to: [108, 106] }] }, arrows: [] },
     { spec: {}, arrows: [arrow('M60 98 L72 104')] },
-    { spec: { view: 'side', hip: SIT_SIDE, torso: 150, head: 138, legs: [{ to: [108, 140] }, { a: [118, 25], s: [1, 0.8] }], arms: [{ to: [112, 108] }, { to: [114, 110] }] }, arrows: [arrow('M92 66 Q108 70 112 84')], props: [chairSide(64)] },
+    { spec: { view: 'side', hip: SIT_SIDE, torso: 150, curl: 12, head: 138, legs: [{ to: [108, 140] }, { a: [118, 25], s: [1, 0.8] }], arms: [{ to: [112, 108] }, { to: [114, 110] }] }, arrows: [arrow('M92 66 Q108 70 112 84')], props: [chairSide(64)] },
   ],
   'hip-pigeon': [
     { spec: { hip: [62, 106], torso: 92, head: 92, arms: [{ to: [96, 141] }, { to: [100, 141] }], legs: [{ a: [-4, 264] }, { a: [4, 264] }] }, arrows: [] },
     { spec: {}, arrows: [] },
-    { spec: { torso: 128, head: 114, arms: [{ to: [122, 141] }, { to: [124, 141] }] }, arrows: [arrow('M122 72 Q134 86 130 100')] },
+    { spec: { torso: 128, curl: 14, head: 114, arms: [{ to: [122, 141] }, { to: [124, 141] }] }, arrows: [arrow('M122 72 Q134 86 130 100')] },
   ],
   'leg-quad-standing': [
     { spec: { arms: [[-6, -4], { to: [144, 54], bend: 1 }], legs: [[2, 0], [-2, 0]] }, arrows: [] },
