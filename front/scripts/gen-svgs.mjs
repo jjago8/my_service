@@ -142,7 +142,9 @@ function build(spec) {
   };
 
   // 그리는 순서: 먼 쪽 팔다리 → 몸통 → 가까운 쪽 팔다리 → 목·머리
-  if (view === 'side') { drawLeg(0, legs[0]); drawArm(0, arms[0]); } else { drawLeg(-1, legs[0]); drawLeg(1, legs[1]); }
+  // 앉은 정면 자세는 허벅지가 카메라 쪽으로 나오므로 몸통보다 앞에 그린다(안 그러면 올린 다리가 몸통 뒤로 숨는다).
+  const legsOverTorso = view === 'front' && H[1] > 100;
+  if (view === 'side') { drawLeg(0, legs[0]); } else if (!legsOverTorso) { drawLeg(-1, legs[0]); drawLeg(1, legs[1]); }
   if (view === 'side') {
     const P = (s, w) => add(add(H, up, TORSO * s), fw, w);
     shapes.push(poly([P(0, -7), P(0.2, -6), P(0.55, -5.6), P(0.85, -7.5), P(1, -4), P(1, 4), P(0.85, 8.5), P(0.6, 6.5), P(0.3, 6.5), P(0, 7)]));
@@ -151,7 +153,8 @@ function build(spec) {
     const wz = (s, w) => add(add(H, up, TORSO * s), right, w);
     shapes.push(poly([add(sl, right, -2), add(S0, up, 2.5), add(sr, right, 2), wz(0.62, 8.5), wz(0, 10.5), wz(0, -10.5), wz(0.62, -8.5)]));
   }
-  if (view !== 'side') { drawArm(-1, arms[0]); drawArm(1, arms[1]); } else { drawArm(1, arms[1]); drawLeg(1, legs[1]); }
+  if (legsOverTorso) { drawLeg(-1, legs[0]); drawLeg(1, legs[1]); }
+  if (view !== 'side') { drawArm(-1, arms[0]); drawArm(1, arms[1]); } else { drawArm(0, arms[0]); drawArm(1, arms[1]); drawLeg(1, legs[1]); } // 옆모습: 두 팔 모두 몸통 앞에 그려 손이 가려지지 않게 한다
   shapes.push(capsule(N, add(N, dir(hd), NECK + 3), 3.4, 3));
   return { warns, shapes, head: { d: ellipse(HC, 6.4, 7.8), cx: r1(HC[0]), cy: r1(HC[1]), rot: r1(180 - hd) } };
 }
@@ -492,7 +495,7 @@ const DEFS = `<defs>
 <radialGradient id="bg" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#0e3a5c"/><stop offset="1" stop-color="#071a2e"/></radialGradient>
 <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<style>.hl-out path{fill:#6ff0ff;stroke:#6ff0ff;stroke-width:2.2;stroke-linejoin:round}.hl-in path{fill:url(#body);stroke:#7ff3ff;stroke-width:.5;stroke-opacity:.55;stroke-linejoin:round}.prop{fill:none;stroke:#3f86b0;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.wall{stroke-width:5}.arrow{fill:none;stroke:#ff5a5a;stroke-width:2.5;stroke-linecap:round}</style>
+<style>.hl-out path{fill:#6ff0ff;stroke:#6ff0ff;stroke-width:2.2;stroke-linejoin:round}.hl-in path{fill:url(#body);stroke:#9ff7ff;stroke-width:1;stroke-opacity:.9;stroke-linejoin:round}.prop{fill:none;stroke:#3f86b0;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.wall{stroke-width:5}.arrow{fill:none;stroke:#ff5a5a;stroke-width:2.5;stroke-linecap:round}</style>
 `;
 const esc = (alt) => alt.replace(/"/g, '&quot;');
 const panel = (body) => `<rect width="200" height="160" fill="url(#bg)"/><rect width="200" height="160" fill="url(#grid)"/>\n${body.join('\n')}`;
