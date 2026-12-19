@@ -302,7 +302,7 @@ const P = {
     props: [floor], arrows: [arrow('M122 72 Q134 86 130 100')],
     spec: { view: 'side', hip: [96, 137], torso: 174, head: 168,
       arms: [{ to: [118, 141] }, { to: [120, 141] }],
-      legs: [{ a: [88, 262], noShin: true }, { a: [272, 271] }] },
+      legs: [{ a: [272, 271] }, { a: [88, 262], noShin: true }] }, // 먼 쪽(왼) 다리는 뒤로 곧게, 가까운 쪽(오른) 다리는 앞으로 접어 정강이·발은 몸 안쪽이라 가려진다
   }),
   'leg-quad-standing': () => ({
     props: [floor, wall(148)], arrows: [arrow('M72 104 L78 96')],
