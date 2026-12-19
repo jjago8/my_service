@@ -56,3 +56,9 @@ input { display:block; width:100%; margin-top:.25rem; padding:.6rem; font-size:1
 .disclaimer { margin-top:2rem; padding:.7rem 1rem; background:#f0f4f8; border-radius:8px; color:var(--muted); font-size:.9rem; }
 .credit { color:var(--muted); font-size:.8rem; margin:.3rem 0 0; }
 @media (max-width:480px) { body { font-size:16px; } .container { padding:.75rem; } .stretch-img.thumb, .img-placeholder.thumb { width:60px; height:60px; } }
+
+/* 연관 부위 카드 (F9) */
+.related { margin-top:1.2rem; }
+.related h2 { margin:0 0 .6rem; font-size:1.05rem; }
+.related-list { list-style:none; margin:0; padding:0; display:grid; gap:.7rem; }
+.related-list a { font-weight:600; margin-right:.5rem; }

@@ -45,7 +45,7 @@ after(async () => {
 describe('AUTH_MODE=dev', () => {
   let base;
   before(async () => { base = await listen(createDevAuth()); });
-  const paths = ['/api/body-parts', '/api/body-parts/1/stretches', '/api/stretches/1', '/api/unknown'];
+  const paths = ['/api/body-parts', '/api/body-parts/1/stretches', '/api/body-parts/1/related', '/api/stretches/1', '/api/unknown'];
 
   test('토큰 없음 → 401 {error}', async () => {
     for (const p of paths) {

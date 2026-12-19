@@ -58,3 +58,12 @@ test('모든 스트레칭 상세가 같다 (steps는 배열, 없는 id는 null)'
   assert.ok(n > 0);
   assert.equal(await sb.getStretch(99999), null);
 });
+
+test('연관 부위가 같다 (없는 부위는 null)', { skip }, async () => {
+  const parts = await sqlite.listBodyParts();
+  for (const p of parts) {
+    assert.deepEqual(await sb.listRelatedBodyParts(p.id), await sqlite.listRelatedBodyParts(p.id), `part ${p.id}`);
+  }
+  assert.equal(await sb.listRelatedBodyParts(9999), null);
+  assert.equal(await sqlite.listRelatedBodyParts(9999), null);
+});

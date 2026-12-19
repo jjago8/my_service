@@ -3,6 +3,8 @@
  *
  * @typedef {{ id: number, name: string }} BodyPart
  *
+ * @typedef {{ id: number, name: string, reason: string }} RelatedBodyPart
+ *
  * @typedef {{ id: number, name: string, image_url: string|null,
  *             image_alt: string|null, duration_label: string }} StretchSummary
  *
@@ -16,6 +18,8 @@
  * @property {(bodyPartId: number) => Promise<StretchSummary[]|null>} listStretchesByBodyPart
  *           부위가 없으면 null, 있으면 sort_order 순 배열(비어 있을 수 있음)
  * @property {(id: number) => Promise<Stretch|null>} getStretch  없으면 null
+ * @property {(bodyPartId: number) => Promise<RelatedBodyPart[]|null>} listRelatedBodyParts
+ *           부위가 없으면 null, 있으면 sort_order 순 배열(비어 있을 수 있음)
  * @property {() => Promise<void>} close
  */
 export {};

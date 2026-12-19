@@ -9,6 +9,8 @@ export default function BodyPart() {
   const list = useFetch(() => api.listStretches(id), [id]);
   // 부위 이름은 부위 목록 API에서 찾는다 (스트레칭 목록 응답에는 부위 이름이 없다). 실패해도 목록 표시에는 영향 없음.
   const parts = useFetch(() => api.listBodyParts().catch(() => []), []);
+  // 연관 부위는 부가 정보다. 실패하면 카드만 숨기고 목록 표시에는 영향 없음.
+  const related = useFetch(() => api.listRelated(id).catch(() => []), [id]);
   const name = parts.data?.find((b) => String(b.id) === id)?.name;
   return (
     <>
@@ -32,6 +34,19 @@ export default function BodyPart() {
             </li>
           ))}
         </ul>
+      )}
+      {related.data && related.data.length > 0 && (
+        <section className="card related" aria-labelledby="related-title">
+          <h2 id="related-title">함께 풀어주면 좋은 부위</h2>
+          <ul className="related-list">
+            {related.data.map((r) => (
+              <li key={r.id}>
+                <Link to={`/body-parts/${r.id}`} aria-label={`${r.name} 스트레칭 보기`}>{r.name}</Link>
+                <span className="sub">{r.reason}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
     </>
   );

@@ -30,12 +30,14 @@ export async function seedSupabase({
   if (!url || !key) throw new Error('SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY 환경변수가 필요합니다.');
   const base = url.replace(/\/+$/, '');
   const seed = JSON.parse(readFileSync(seedPath, 'utf8'));
-  let parts = 0, stretches = 0;
+  let parts = 0, stretches = 0, relations = 0;
+  const idByName = new Map();
   // 부위를 순서대로 하나씩 넣어 처음 적재 시 id가 sqlite와 같은 순서가 되게 한다.
   for (const part of seed.body_parts) {
     const [row] = await rest(base, key, 'body_parts', 'on_conflict=name',
       [{ name: part.name, sort_order: part.sort_order }]);
     parts++;
+    idByName.set(part.name, row.id);
     const rows = part.stretches.map((s, i) => ({
       body_part_id: row.id, name: s.name, description: s.description, steps: s.steps,
       duration_label: s.duration_label, cautions: s.cautions, image_url: s.image_url,
@@ -46,10 +48,20 @@ export async function seedSupabase({
       stretches++;
     }
   }
-  return { parts, stretches };
+  // 연관 부위: 모든 부위 id가 정해진 뒤에 upsert (멱등)
+  for (const part of seed.body_parts) {
+    for (const [i, r] of (part.related ?? []).entries()) {
+      const rid = idByName.get(r.name);
+      if (!rid) throw new Error(`연관 부위를 찾을 수 없음: ${part.name} -> ${r.name}`);
+      await rest(base, key, 'body_part_relations', 'on_conflict=body_part_id,related_body_part_id',
+        [{ body_part_id: idByName.get(part.name), related_body_part_id: rid, reason: r.reason, sort_order: i + 1 }]);
+      relations++;
+    }
+  }
+  return { parts, stretches, relations };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const r = await seedSupabase();
-  console.log(`시드 적재 완료: 부위 ${r.parts}, 스트레칭 ${r.stretches}`);
+  console.log(`시드 적재 완료: 부위 ${r.parts}, 스트레칭 ${r.stretches}, 연관 ${r.relations}`);
 }

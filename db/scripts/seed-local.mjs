@@ -19,7 +19,7 @@ export function seedLocal({
     db.exec('BEGIN');
     try {
       // 시드가 유일한 원본이므로 비우고 다시 채운다(id도 1부터 재시작).
-      db.exec('DELETE FROM stretches; DELETE FROM body_parts;');
+      db.exec('DELETE FROM body_part_relations; DELETE FROM stretches; DELETE FROM body_parts;');
       db.exec("DELETE FROM sqlite_sequence WHERE name IN ('stretches','body_parts');");
       const insPart = db.prepare('INSERT INTO body_parts (name, sort_order) VALUES (?, ?)');
       const insStretch = db.prepare(
@@ -27,13 +27,25 @@ export function seedLocal({
            cautions, image_url, image_alt, image_credit, sort_order)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       );
+      const idByName = new Map();
       for (const part of seed.body_parts) {
         const { lastInsertRowid } = insPart.run(part.name, part.sort_order);
+        idByName.set(part.name, Number(lastInsertRowid));
         part.stretches.forEach((s, i) => {
           insStretch.run(
             Number(lastInsertRowid), s.name, s.description, JSON.stringify(s.steps),
             s.duration_label, s.cautions, s.image_url, s.image_alt, s.image_credit, i + 1
           );
+        });
+      }
+      const insRel = db.prepare(
+        'INSERT INTO body_part_relations (body_part_id, related_body_part_id, reason, sort_order) VALUES (?, ?, ?, ?)'
+      );
+      for (const part of seed.body_parts) {
+        (part.related ?? []).forEach((r, i) => {
+          const rid = idByName.get(r.name);
+          if (!rid) throw new Error(`연관 부위를 찾을 수 없음: ${part.name} -> ${r.name}`);
+          insRel.run(idByName.get(part.name), rid, r.reason, i + 1);
         });
       }
       db.exec('COMMIT');

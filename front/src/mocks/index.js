@@ -1,6 +1,6 @@
 // 목업 API (VITE_API_MOCK=true). 백엔드와 같은 응답 형태/오류 규칙을 흉내 낸다. (2_TECH_SPEC 7장)
 // 시나리오 강제: URL에 ?mock=empty | error | 401 | slow 를 붙이면 세션 동안 유지, ?mock=off 로 해제.
-import { bodyParts, stretches } from './data.js';
+import { bodyParts, stretches, relations } from './data.js';
 import { DEV_TOKEN } from '../config.js';
 
 const SKEY = 'mockScenario';
@@ -52,6 +52,18 @@ export async function mockRequest(path, token, scenario = getScenario()) {
         .filter((s) => s.body_part_id === id)
         .sort((a, b) => a.sort_order - b.sort_order)
         .map(({ id, name, image_url, image_alt, duration_label }) => ({ id, name, image_url, image_alt, duration_label }))
+    );
+  }
+  m = path.match(/^\/api\/body-parts\/([^/]+)\/related$/);
+  if (m) {
+    const id = parseId(m[1]);
+    if (!bodyParts.some((b) => b.id === id)) throw new MockHttpError(404, '찾을 수 없습니다.');
+    if (scenario === 'empty') return [];
+    return clone(
+      relations
+        .filter((r) => r.body_part_id === id)
+        .sort((a, b) => a.sort_order - b.sort_order)
+        .map((r) => ({ id: r.related_body_part_id, name: bodyParts.find((b) => b.id === r.related_body_part_id).name, reason: r.reason }))
     );
   }
   m = path.match(/^\/api\/stretches\/([^/]+)$/);

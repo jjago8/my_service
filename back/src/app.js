@@ -44,6 +44,14 @@ export function createApp({ data, corsOrigins, auth }) {
     res.json(list);
   });
 
+  api.get('/body-parts/:id/related', async (req, res) => {
+    const id = parseId(req, res);
+    if (id === null) return;
+    const list = await data.listRelatedBodyParts(id);
+    if (!list) return res.status(404).json({ error: '찾을 수 없습니다.' });
+    res.json(list);
+  });
+
   api.get('/stretches/:id', async (req, res) => {
     const id = parseId(req, res);
     if (id === null) return;

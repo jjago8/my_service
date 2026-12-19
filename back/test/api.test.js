@@ -60,6 +60,36 @@ test('GET /api/body-parts/:id/stretches: 요약 필드만', async () => {
     ['duration_label', 'id', 'image_alt', 'image_url', 'name']);
 });
 
+test('GET /api/body-parts/:id/related: {id,name,reason}, 시드와 일치, 자기 자신 없음', async () => {
+  const names = seed.body_parts.map((b) => b.name);
+  for (const [i, bp] of seed.body_parts.entries()) {
+    const r = await get(`/api/body-parts/${i + 1}/related`);
+    assert.equal(r.status, 200);
+    const list = await r.json();
+    assert.deepEqual(list.map((x) => x.name), (bp.related ?? []).map((x) => x.name), bp.name);
+    for (const x of list) {
+      assert.deepEqual(Object.keys(x).sort(), ['id', 'name', 'reason']);
+      assert.ok(x.reason.length > 0);
+      assert.equal(names[x.id - 1], x.name);
+      assert.notEqual(x.id, i + 1);
+    }
+  }
+});
+
+test('시드의 연관 부위: 이름이 실제 부위이고 중복·자기참조 없음', () => {
+  const names = new Set(seed.body_parts.map((b) => b.name));
+  for (const bp of seed.body_parts) {
+    const seen = new Set();
+    for (const r of bp.related ?? []) {
+      assert.ok(names.has(r.name), `${bp.name} -> ${r.name}`);
+      assert.notEqual(r.name, bp.name);
+      assert.ok(!seen.has(r.name), `중복 ${bp.name} -> ${r.name}`);
+      assert.ok(typeof r.reason === 'string' && r.reason.trim().length > 0);
+      seen.add(r.name);
+    }
+  }
+});
+
 test('GET /api/stretches/:id: 전체 필드, steps는 배열', async () => {
   const r = await get('/api/stretches/1');
   assert.equal(r.status, 200);
@@ -75,11 +105,12 @@ test('잘못된 id → 400', async () => {
   for (const p of ['abc', '1.5', '-1', '0', '1e3', '%20']) {
     assert.equal((await get(`/api/stretches/${p}`)).status, 400, p);
     assert.equal((await get(`/api/body-parts/${p}/stretches`)).status, 400, p);
+    assert.equal((await get(`/api/body-parts/${p}/related`)).status, 400, p);
   }
 });
 
 test('없는 id → 404, 오류 형식 {error}', async () => {
-  for (const p of ['/api/stretches/9999', '/api/body-parts/9999/stretches', '/nope']) {
+  for (const p of ['/api/stretches/9999', '/api/body-parts/9999/stretches', '/api/body-parts/9999/related', '/nope']) {
     const r = await get(p);
     assert.equal(r.status, 404, p);
     const b = await r.json();

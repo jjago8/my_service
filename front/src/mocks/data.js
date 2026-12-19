@@ -617,3 +617,149 @@ export const stretches = [
     "sort_order": 3
   }
 ];
+export const relations = [
+  {
+    "body_part_id": 1,
+    "related_body_part_id": 2,
+    "reason": "어깨 위쪽 근육이 굳으면 목을 아래로 잡아당겨 목이 뻐근해질 수 있어요.",
+    "sort_order": 1
+  },
+  {
+    "body_part_id": 1,
+    "related_body_part_id": 3,
+    "reason": "가슴 앞쪽이 짧아지면 어깨가 말리고 고개가 앞으로 나와 목에 부담이 커져요.",
+    "sort_order": 2
+  },
+  {
+    "body_part_id": 1,
+    "related_body_part_id": 4,
+    "reason": "날개뼈 주변 등 근육이 굳으면 목 뒤까지 당김이 이어질 수 있어요.",
+    "sort_order": 3
+  },
+  {
+    "body_part_id": 2,
+    "related_body_part_id": 3,
+    "reason": "가슴 앞쪽이 굳으면 어깨가 안쪽으로 말려 어깨가 뻐근해질 수 있어요.",
+    "sort_order": 1
+  },
+  {
+    "body_part_id": 2,
+    "related_body_part_id": 4,
+    "reason": "날개뼈 주변 등 근육이 늘어난 채 굳으면 어깨 움직임이 불편해져요.",
+    "sort_order": 2
+  },
+  {
+    "body_part_id": 2,
+    "related_body_part_id": 10,
+    "reason": "팔의 근육은 어깨에서 시작해 이어져 있어 함께 풀어 주면 좋아요.",
+    "sort_order": 3
+  },
+  {
+    "body_part_id": 3,
+    "related_body_part_id": 2,
+    "reason": "가슴이 굳어 어깨가 앞으로 말리면 어깨 앞쪽이 함께 뻐근해져요.",
+    "sort_order": 1
+  },
+  {
+    "body_part_id": 3,
+    "related_body_part_id": 1,
+    "reason": "굽은 자세에서는 고개가 앞으로 나와 목 뒤가 함께 뻐근해질 수 있어요.",
+    "sort_order": 2
+  },
+  {
+    "body_part_id": 4,
+    "related_body_part_id": 1,
+    "reason": "등 윗부분(날개뼈 주변)이 굳으면 목 뒤까지 당김이 이어질 수 있어요.",
+    "sort_order": 1
+  },
+  {
+    "body_part_id": 4,
+    "related_body_part_id": 2,
+    "reason": "어깨가 말리면 등 근육이 계속 늘어난 채 버텨 피로해져요.",
+    "sort_order": 2
+  },
+  {
+    "body_part_id": 4,
+    "related_body_part_id": 5,
+    "reason": "등과 허리는 척추로 이어져 있어 함께 풀어 주면 움직임이 편해져요.",
+    "sort_order": 3
+  },
+  {
+    "body_part_id": 5,
+    "related_body_part_id": 6,
+    "reason": "엉덩이 근육이 굳으면 골반이 당겨져 허리에 부담이 갈 수 있어요.",
+    "sort_order": 1
+  },
+  {
+    "body_part_id": 5,
+    "related_body_part_id": 7,
+    "reason": "오래 앉으면 허벅지 앞뒤 근육이 굳어 골반을 당기고 허리가 뻐근해질 수 있어요.",
+    "sort_order": 2
+  },
+  {
+    "body_part_id": 5,
+    "related_body_part_id": 4,
+    "reason": "등과 허리는 척추로 이어져 있어 등이 굳으면 허리가 대신 움직이며 부담을 받아요.",
+    "sort_order": 3
+  },
+  {
+    "body_part_id": 6,
+    "related_body_part_id": 5,
+    "reason": "엉덩이 근육이 굳으면 허리가 대신 움직이며 뻐근해질 수 있어요.",
+    "sort_order": 1
+  },
+  {
+    "body_part_id": 6,
+    "related_body_part_id": 7,
+    "reason": "엉덩이와 허벅지 뒤쪽 근육은 골반에서 함께 이어져 있어요.",
+    "sort_order": 2
+  },
+  {
+    "body_part_id": 7,
+    "related_body_part_id": 6,
+    "reason": "허벅지 뒤쪽 근육은 엉덩이(골반)에서 시작해 함께 당겨져요.",
+    "sort_order": 1
+  },
+  {
+    "body_part_id": 7,
+    "related_body_part_id": 5,
+    "reason": "허벅지가 굳으면 골반이 당겨져 허리가 뻐근해질 수 있어요.",
+    "sort_order": 2
+  },
+  {
+    "body_part_id": 7,
+    "related_body_part_id": 8,
+    "reason": "허벅지 뒤쪽과 종아리 근육은 무릎 뒤에서 이어져 있어요.",
+    "sort_order": 3
+  },
+  {
+    "body_part_id": 8,
+    "related_body_part_id": 9,
+    "reason": "종아리가 굳으면 아킬레스건을 통해 발뒤꿈치와 발바닥이 당겨질 수 있어요.",
+    "sort_order": 1
+  },
+  {
+    "body_part_id": 8,
+    "related_body_part_id": 7,
+    "reason": "허벅지 뒤쪽과 종아리 근육은 무릎 뒤에서 이어져 있어요.",
+    "sort_order": 2
+  },
+  {
+    "body_part_id": 9,
+    "related_body_part_id": 8,
+    "reason": "종아리가 굳으면 발뒤꿈치와 발바닥이 함께 당겨질 수 있어요.",
+    "sort_order": 1
+  },
+  {
+    "body_part_id": 10,
+    "related_body_part_id": 2,
+    "reason": "팔 근육은 어깨 주변에서 이어져 있어 어깨가 굳으면 팔도 뻐근해질 수 있어요.",
+    "sort_order": 1
+  },
+  {
+    "body_part_id": 10,
+    "related_body_part_id": 3,
+    "reason": "가슴 앞쪽이 굳으면 팔과 손으로 당김이 이어질 수 있어요.",
+    "sort_order": 2
+  }
+];

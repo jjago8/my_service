@@ -25,6 +25,11 @@ export function createSqliteData(dbPath) {
             image_url, image_alt, image_credit, sort_order
        FROM stretches WHERE id = ?`,
   );
+  const qRelated = db.prepare(
+    `SELECT b.id AS id, b.name AS name, r.reason AS reason
+       FROM body_part_relations r JOIN body_parts b ON b.id = r.related_body_part_id
+      WHERE r.body_part_id = ? ORDER BY r.sort_order, b.id`,
+  );
   const plain = (row) => ({ ...row }); // node:sqlite의 null-prototype 객체를 일반 객체로
 
   return {
@@ -39,6 +44,10 @@ export function createSqliteData(dbPath) {
       const row = qOne.get(id);
       if (!row) return null;
       return { ...row, steps: JSON.parse(row.steps) };
+    },
+    async listRelatedBodyParts(bodyPartId) {
+      if (!qPartExists.get(bodyPartId)) return null;
+      return qRelated.all(bodyPartId).map(plain);
     },
     async close() {
       db.close();

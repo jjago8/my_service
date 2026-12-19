@@ -54,5 +54,6 @@ async function request(path) {
 export const api = {
   listBodyParts: () => request('/api/body-parts'),
   listStretches: (bodyPartId) => request(`/api/body-parts/${encodeURIComponent(bodyPartId)}/stretches`),
+  listRelated: (bodyPartId) => request(`/api/body-parts/${encodeURIComponent(bodyPartId)}/related`),
   getStretch: (id) => request(`/api/stretches/${encodeURIComponent(id)}`),
 };
