@@ -163,7 +163,7 @@ function build(spec) {
     if (view === 'front') { shapes.push(ellipse([an[0] + i * 2.5, an[1] + 3], 4.4, 3)); return; }
     const sd = sub(an, k);
     // 위에서 본 하체 전용(발등이 바닥에 닿은 자세): 발끝이 정강이 방향으로 이어진다.
-    const fd = spec.legsOnly ? norm(sd) : dir((Math.atan2(sd[0], sd[1]) * 180) / Math.PI + 90 * face);
+    const fd = spec.legsOnly || spec.footAlong ? norm(sd) : dir((Math.atan2(sd[0], sd[1]) * 180) / Math.PI + 90 * face);
     shapes.push(capsule(an, add(an, fd, 8), 3, 2.4));
   };
   const drawArm = (i, sp) => {
@@ -273,7 +273,7 @@ const P = {
     props: [floor], arrows: [arrow('M96 100 Q86 94 82 104')],
     spec: { view: 'side', hip: [100, 134], torso: 270, face: 1, head: 270,
       arms: [{ to: [86, 114] }, { to: [88, 116] }],
-      legs: [{ to: [150, 139] }, { a: [220, 70] }] },
+      legs: [{ to: [155, 138] }, { a: [220, 70] }] },
   }),
   'waist-lying-twist': () => ({
     props: [mat], arrows: [arrow('M122 88 Q134 108 154 112')],
@@ -283,9 +283,9 @@ const P = {
   }),
   'waist-prone-press': () => ({
     props: [floor], arrows: [arrow('M70 84 L70 96')],
-    spec: { view: 'side', hip: [132, 136], torso: 236, curl: -18, face: -1, head: 214,
+    spec: { view: 'side', footAlong: true, hip: [132, 133], torso: 236, curl: -18, face: -1, head: 214,
       arms: [{ to: [100, 141] }, { to: [102, 141] }],
-      legs: [{ to: [186, 140], bend: -1 }, { to: [188, 140], bend: -1 }] },
+      legs: [{ to: [186, 137], bend: -1 }, { to: [188, 137], bend: -1 }] },
   }),
   'hip-figure-four': () => ({
     props: [floor], arrows: [arrow('M122 92 L122 82')],
@@ -300,7 +300,7 @@ const P = {
   }),
   'hip-pigeon': () => ({
     props: [floor], arrows: [arrow('M122 72 Q134 86 130 100')],
-    spec: { view: 'side', hip: [96, 137], torso: 174, head: 168,
+    spec: { view: 'side', footAlong: true, hip: [96, 137], torso: 174, head: 168,
       arms: [{ to: [118, 141] }, { to: [120, 141] }],
       legs: [{ a: [272, 271] }, { a: [88, 262], noShin: true }] }, // 먼 쪽(왼) 다리는 뒤로 곧게, 가까운 쪽(오른) 다리는 앞으로 접어 정강이·발은 몸 안쪽이라 가려진다
   }),
@@ -319,7 +319,7 @@ const P = {
   'thigh-inner-seated': () => ({
     props: [chairFront], arrows: [arrow('M62 112 L52 118'), arrow('M138 112 L148 118')],
     spec: { view: 'front', hip: SIT_FRONT,
-      legs: [{ a: [-62, 5], s: [0.8, 1] }, { a: [62, -5], s: [0.8, 1] }],
+      legs: [{ a: [-62, 5], s: [0.8, 0.72] }, { a: [62, -5], s: [0.8, 0.72] }],
       arms: [{ to: [80, 112], bend: 1 }, { to: [120, 112], bend: -1 }] },
   }),
   'leg-calf-wall': () => ({
@@ -448,8 +448,8 @@ const FRAMES = {
     { spec: {}, arrows: [arrow('M122 40 Q138 56 132 74')] },
   ],
   'waist-knee-to-chest': [
-    { spec: { arms: [{ to: [96, 140] }, { to: [98, 140] }], legs: [{ to: [150, 139] }, { to: [152, 139] }] }, arrows: [] },
-    { spec: { arms: [{ to: [108, 112] }, { to: [110, 114] }], legs: [{ to: [150, 139] }, { a: [160, 100] }] }, arrows: [] },
+    { spec: { arms: [{ to: [102, 138] }, { to: [104, 138] }], legs: [{ to: [155, 138] }, { to: [156, 138] }] }, arrows: [] },
+    { spec: { arms: [{ to: [108, 112] }, { to: [110, 114] }], legs: [{ to: [155, 138] }, { a: [160, 100] }] }, arrows: [] },
     { spec: {}, arrows: [arrow('M96 100 Q86 94 82 104')] },
   ],
   'waist-lying-twist': [
@@ -458,7 +458,7 @@ const FRAMES = {
     { spec: {}, arrows: [arrow('M122 88 Q134 108 154 112')] },
   ],
   'waist-prone-press': [
-    { spec: { torso: 268, head: 268, arms: [{ to: [84, 140] }, { to: [86, 140] }] }, arrows: [] },
+    { spec: { torso: 268, head: 268, arms: [{ to: [64, 138] }, { to: [66, 138] }] }, arrows: [] },
     { spec: { torso: 250, curl: -10, head: 238, arms: [{ to: [98, 141] }, { to: [100, 141] }] }, arrows: [arrow('M72 96 L72 86')] },
     { spec: {}, arrows: [arrow('M70 84 L70 74')] },
   ],
@@ -529,7 +529,7 @@ const FRAMES = {
   ],
   'thigh-inner-seated': [
     { spec: { legs: [{ a: [-75, 0], s: [0.35, 1] }, { a: [75, 0], s: [0.35, 1] }], arms: [{ to: [88, 112], bend: 1 }, { to: [112, 112], bend: -1 }] }, arrows: [] },
-    { spec: { legs: [{ a: [-50, 3], s: [0.6, 1] }, { a: [50, -3], s: [0.6, 1] }], arms: [{ to: [86, 112], bend: 1 }, { to: [114, 112], bend: -1 }] }, arrows: [] },
+    { spec: { legs: [{ a: [-50, 3], s: [0.6, 0.72] }, { a: [50, -3], s: [0.6, 0.72] }], arms: [{ to: [86, 112], bend: 1 }, { to: [114, 112], bend: -1 }] }, arrows: [] },
     { spec: {}, arrows: [arrow('M62 112 L52 118'), arrow('M138 112 L148 118')] },
   ],
   'arm-wrist-finger-release': [
