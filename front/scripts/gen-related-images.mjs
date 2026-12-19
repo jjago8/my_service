@@ -149,7 +149,7 @@ ${mirror((dashed ? `<path d="${FU[dashed]}" fill="none" stroke="#b5624f" stroke-
 
 /* ================= 허리·골반·허벅지 (뒤/앞) 공통 윤곽 ================= */
 // 왼쪽 반 윤곽(열린 선)과 안쪽 허벅지 선. 오른쪽은 거울.
-const LO_OUT = 'M114 0 C108 24 96 56 92 92 C89 122 92 152 100 176 C102 215 104 275 111 330';
+const LO_OUT = 'M118 0 C113 20 106 42 99 64 C92 86 87 108 87 130 C87 152 92 172 100 188 C102 218 104 276 111 330';
 const LO_IN = 'M156 330 C157 290 157 230 158 196 C158.5 184 160 176 160 176';
 const LO_FILL = `${LO_OUT} L156 330 C157 290 157 230 158 196 C158.5 184 160 176 160 176 L160 0 Z`;
 const lowerSkin = (p) => `<path d="${LO_FILL}" fill="url(#${p}skin)"/>${mirror(`<path d="${LO_FILL}" fill="url(#${p}skin)"/>`)}` +
@@ -157,9 +157,9 @@ const lowerSkin = (p) => `<path d="${LO_FILL}" fill="url(#${p}skin)"/>${mirror(`
 
 /* ===== 뒷모습 ===== */
 const BL = {
-  glMed: 'M150 66 C128 56 104 66 96 90 C100 94 106 94 112 90 C126 82 142 82 152 88 Z',
-  glMax: 'M158 100 C148 82 124 76 106 88 C96 98 94 124 99 150 C107 170 128 182 158 180 Z',
-  pir: 'M152 98 L156 108 L108 156 L100 148 Z',
+  glMed: 'M154 58 C132 50 108 58 97 80 C92 92 90 102 90 110 C104 96 130 88 154 88 Z',
+  glMax: 'M158 94 C150 78 130 70 112 76 C98 82 90 104 88 128 C88 154 98 176 116 186 C132 192 148 190 158 186 Z',
+  pir: 'M154 98 L158 109 L106 164 L94 152 Z',
   hamL: 'M148 180 C136 196 114 226 104 254 C102 280 108 306 116 328 L128 328 C130 290 136 240 148 180 Z',
   hamM: 'M148 180 C150 220 154 260 154 292 C154 310 152 322 150 328 L130 328 C130 290 136 240 148 180 Z',
 };
@@ -170,17 +170,19 @@ function backLowerBody(p, left, right, dashed) {
       return b.m(BL.hamL, C.hamL, fan(148, 182, 148, 182, 6, 104, 322, 128, 322)) + b.m(BL.hamM, C.hamM, fan(148, 182, 148, 182, 6, 132, 322, 154, 322));
     }
     const col = { glMed: C.glMed, glMax: C.glMax, pir: C.pir }[k];
+    if (k === 'glMax' && !b.shade) { b.shade = true; b.defs.push(`<radialGradient id="${p}sh" cx=".42" cy=".32" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#5a2a20" stop-opacity=".22"/></radialGradient>`); }
     const fib = { glMed: fan(150, 74, 150, 88, 5, 98, 90, 108, 92), glMax: fan(158, 102, 158, 178, 9, 98, 112, 106, 160), pir: fan(152, 98, 156, 108, 3, 104, 150, 102, 154) }[k];
-    return b.m(BL[k], col, fib);
+    return b.m(BL[k], col, fib) + (k === 'glMax' ? `<path d="${BL.glMax}" fill="url(#${p}sh)"/>` : '');
   };
   const order = ['glMed', 'glMax', 'pir', 'ham'];
   const layer = (keys) => order.filter((k) => keys.includes(k)).map(mk).join('');
   let vert = '';
   for (let y = 4; y <= 104; y += 11) vert += `<ellipse cx="160" cy="${y}" rx="3.4" ry="2.6"/>`;
   const sk = `${lowerSkin(p)}
-<path d="M101 168 C120 183 144 186 158 180 M219 168 C200 183 176 186 162 180 M160 106 L160 178" fill="none" stroke="#8b7d6e" stroke-width=".9" stroke-opacity=".7"/>
-<path d="M112 38 C124 33 142 38 156 54 M208 38 C196 33 178 38 164 54" fill="none" stroke="${LINE}" stroke-width="1.1"/>
-<path d="M148 64 L172 64 L160 112 Z" fill="#f4efe8" stroke="${LINE}"/><circle cx="146" cy="62" r="2" fill="#bba"/><circle cx="174" cy="62" r="2" fill="#bba"/>
+<path d="M100 186 C118 197 142 198 158 190 M220 186 C202 197 178 198 162 190 M160 106 L160 190" fill="none" stroke="#8b7d6e" stroke-width=".9" stroke-opacity=".7"/>
+<path d="M110 32 C124 27 142 34 156 52 M210 32 C196 27 178 34 164 52" fill="none" stroke="${LINE}" stroke-width="1.1"/>
+<ellipse cx="95" cy="148" rx="7" ry="9" fill="#f4efe8" fill-opacity=".8" stroke="${LINE}" stroke-width=".8"/><ellipse cx="225" cy="148" rx="7" ry="9" fill="#f4efe8" fill-opacity=".8" stroke="${LINE}" stroke-width=".8"/>
+<path d="M146 62 L174 62 L160 118 Z" fill="#f4efe8" stroke="${LINE}"/><path d="M155 118 L165 118 L160 132 Z" fill="#ece6dd" stroke="${LINE}" stroke-width=".8"/><circle cx="146" cy="62" r="2" fill="#bba"/><circle cx="174" cy="62" r="2" fill="#bba"/>
 <g fill="#f4efe8" stroke="${LINE}" stroke-width=".8">${vert}</g>`;
   const body = sk + layer(left) + mirror((dashed ? `<path d="${BL[dashed]}" fill="none" stroke="#b5624f" stroke-width=".9" stroke-dasharray="3 2.5" stroke-opacity=".7"/>` : '') + layer(right));
   return { body, defs: b.defs };
@@ -284,11 +286,11 @@ frontUpper({ name: 'shoulder-front.svg', p: 'i', aria: '앞모습에서 어깨 �
 backUpper({ name: 'lumbar-back.svg', p: 'j', aria: '뒷모습에서 등 아래와 허리를 잇는 근육: 광배근, 척추기립근, 요방형근 위치', left: ['lat', 'erec'], right: ['ql', 'erec'],
   labels: [LEFT('광배근', 210, 108, 204), LEFT('척추기립근', 170, 146, 170), RIGHT('요방형근', 215, 187, 218)] });
 // 10 허리>엉덩이
-backLower({ name: 'glute-back.svg', p: 'k', aria: '뒷모습에서 허리와 엉덩이: 대둔근, 중둔근, 이상근 위치', left: ['glMax'], right: ['glMed', 'pir'], h: 236, fadeFrom: 190,
-  labels: [LEFT('대둔근', 150, 118, 130), RIGHT('중둔근', 70, 200, 82), RIGHT('이상근', 130, 206, 120)] });
+backLower({ name: 'glute-back.svg', p: 'k', aria: '뒷모습에서 허리와 엉덩이: 대둔근, 중둔근, 이상근 위치', left: ['glMax'], right: ['glMed', 'pir'], dashed: 'glMax', h: 250, fadeFrom: 206,
+  labels: [LEFT('대둔근', 150, 118, 130), RIGHT('중둔근', 70, 200, 82), RIGHT('이상근', 130, 200, 128)], caption: '뒷모습 · 단순화한 도식 (점선: 걷어낸 대둔근 자리)' });
 // 11 엉덩이>허벅지, 허벅지>엉덩이
-backLower({ name: 'glute-hamstring-back.svg', p: 'l', aria: '뒷모습에서 엉덩이와 허벅지 뒤쪽: 대둔근과 햄스트링 위치', left: ['glMax', 'ham'], right: ['pir', 'ham'],
-  labels: [LEFT('대둔근', 120, 118, 130), LEFT('햄스트링', 250, 112, 248), RIGHT('이상근', 100, 206, 120)] });
+backLower({ name: 'glute-hamstring-back.svg', p: 'l', aria: '뒷모습에서 엉덩이와 허벅지 뒤쪽: 대둔근과 햄스트링 위치', left: ['glMax', 'ham'], right: ['pir', 'ham'], dashed: 'glMax',
+  labels: [LEFT('대둔근', 120, 118, 130), LEFT('햄스트링', 250, 112, 248), RIGHT('이상근', 100, 200, 128)], caption: '뒷모습 · 단순화한 도식 (점선: 걷어낸 대둔근 자리)' });
 // 12 허리>허벅지: 앞모습 + 뒷모습을 나란히
 {
   const a = frontLowerBody('m1', ['quads', 'rect'], ['psoas']);
