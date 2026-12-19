@@ -154,9 +154,8 @@ function build(spec) {
     shapes.push(capsule(s0, e, 4.3, 3.3), capsule(e, w, 3.3, 2.4), ellipse(w, 3, 3));
   };
 
-  // 위에서 본 하체 전용(상체·얼굴 생략): 골반과 두 다리, 바닥을 짚은 손만 그린다.
+  // 위에서 본 하체 전용(상체·얼굴·골반 생략): 두 다리와 바닥을 짚은 손만 그린다.
   if (spec.legsOnly) {
-    shapes.push(ellipse(H, 17, 10));
     for (const hnd of spec.hands ?? []) shapes.push(ellipse(hnd, 3.4, 3.4));
     drawLeg(-1, legs[0]); drawLeg(1, legs[1]);
     return { warns, shapes };
