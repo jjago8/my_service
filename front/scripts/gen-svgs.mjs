@@ -212,7 +212,7 @@ const P = {
     spec: { view: 'front', hip: STAND, shr: 4, arms: [[-8, -6], [8, 6]] },
   }),
   'shoulder-overhead-triceps': () => ({
-    props: [floor], arrows: [arrow('M122 30 L126 40')],
+    props: [floor], arrows: [arrow('M138 28 L126 31')],
     spec: { view: 'front', hip: STAND, arms: [{ to: [117, 35], bend: -1 }, { a: [165, 300] }] },
   }),
   'chest-doorway': () => ({
@@ -391,8 +391,8 @@ const FRAMES = {
   'shoulder-overhead-triceps': [
     { spec: { view: 'front', arms: [[-8, -6], [8, 6]] }, arrows: [] },
     { spec: { view: 'front', arms: [[-8, -6], { a: [165, 300] }] }, arrows: [] },
-    { spec: { view: 'front' }, arrows: [arrow('M122 30 L126 40')] },
-    { spec: { view: 'side', head: 178, legs: [[2, 0], [-2, 0]], arms: [{ to: [100, 34] }, { a: [178, 290] }] }, arrows: [arrow('M98 24 L98 32')] },
+    { spec: { view: 'front' }, arrows: [arrow('M138 28 L126 31')] },
+    { spec: { view: 'side', head: 178, legs: [[2, 0], [-2, 0]], arms: [{ to: [100, 34] }, { a: [178, 290] }] }, arrows: [arrow('M108 24 L97 29')] },
   ],
   'chest-doorway': [
     { spec: { arms: [[-8, -6], [8, 6]] }, arrows: [] },
