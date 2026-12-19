@@ -437,6 +437,7 @@ const FRAMES = {
     { spec: { legs: sitFrontLegs, arms: [{ to: [90, 112] }, { to: [110, 112] }] }, arrows: [] },
     { spec: { legs: [{ a: [-75, 0], s: [0.35, 1] }, { to: [92, 108] }], arms: [{ to: [94, 106] }, { to: [108, 106] }] }, arrows: [] },
     { spec: {}, arrows: [arrow('M60 98 L72 104')] },
+    { spec: { view: 'side', hip: SIT_SIDE, torso: 150, head: 138, legs: [{ to: [108, 140] }, { a: [118, 25], s: [1, 0.8] }], arms: [{ to: [112, 108] }, { to: [114, 110] }] }, arrows: [arrow('M92 66 Q108 70 112 84')], props: [chairSide(64)] },
   ],
   'hip-pigeon': [
     { spec: { hip: [62, 106], torso: 92, head: 92, arms: [{ to: [96, 141] }, { to: [100, 141] }], legs: [{ a: [-4, 264] }, { a: [4, 264] }] }, arrows: [] },
