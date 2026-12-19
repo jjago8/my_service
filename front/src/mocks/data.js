@@ -655,18 +655,6 @@ export const relations = [
     "sort_order": 3
   },
   {
-    "body_part_id": 3,
-    "related_body_part_id": 2,
-    "reason": "가슴이 굳어 어깨가 앞으로 말리면 어깨 앞쪽이 함께 뻐근해져요.",
-    "sort_order": 1
-  },
-  {
-    "body_part_id": 3,
-    "related_body_part_id": 1,
-    "reason": "굽은 자세에서는 고개가 앞으로 나와 목 뒤가 함께 뻐근해질 수 있어요.",
-    "sort_order": 2
-  },
-  {
     "body_part_id": 4,
     "related_body_part_id": 2,
     "reason": "어깨가 앞으로 말리면 날개뼈가 벌어진 채 등 근육이 계속 늘어나 피로해져요. 어깨 앞쪽과 위쪽을 풀어 주면 등 근육의 부담이 줄어들 수 있어요.",
@@ -698,15 +686,9 @@ export const relations = [
   },
   {
     "body_part_id": 6,
-    "related_body_part_id": 5,
-    "reason": "엉덩이 근육이 굳으면 허리가 대신 움직이며 뻐근해질 수 있어요.",
-    "sort_order": 1
-  },
-  {
-    "body_part_id": 6,
     "related_body_part_id": 7,
     "reason": "엉덩이 근육과 허벅지 뒤쪽 근육은 모두 골반 아래쪽 뼈에 붙어 있어, 허벅지 뒤쪽이 굳으면 엉덩이 쪽까지 당겨져요. 허벅지 뒤쪽을 풀어 주면 엉덩이가 편해질 수 있어요.",
-    "sort_order": 2
+    "sort_order": 1
   },
   {
     "body_part_id": 7,
@@ -716,15 +698,9 @@ export const relations = [
   },
   {
     "body_part_id": 7,
-    "related_body_part_id": 5,
-    "reason": "허벅지가 굳으면 골반이 당겨져 허리가 뻐근해질 수 있어요.",
-    "sort_order": 2
-  },
-  {
-    "body_part_id": 7,
     "related_body_part_id": 8,
     "reason": "종아리(장딴지) 근육은 무릎 뒤에서 허벅지 뒤쪽 근육과 맞닿아 이어져요. 종아리가 굳으면 무릎을 펴고 허벅지 뒤쪽을 늘릴 때 같이 당겨져 잘 안 늘어날 수 있어요.",
-    "sort_order": 3
+    "sort_order": 2
   },
   {
     "body_part_id": 8,
