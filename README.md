@@ -6,10 +6,7 @@
 
 ## 1. 배포 URL
 
-| 구분 | 주소 |
-|---|---|
-| 웹 앱 (프론트) | https://stretch-front.onrender.com |
-| API (백엔드) | https://stretch-back.onrender.com (상태 확인: `/health`) |
+웹 앱: https://stretch-front.onrender.com
 
 > - Render 무료 플랜을 사용하므로 한동안 접속이 없으면 **첫 요청이 수십 초 느릴 수 있습니다**(콜드 스타트).
 > - 현재는 MVP 단계입니다. 이메일 인증·CAPTCHA·요청 제한은 적용되어 있지 않아 불특정 다수에게 공개하기 전에 보완이 필요합니다.
