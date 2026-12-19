@@ -41,8 +41,7 @@ input { display:block; width:100%; margin-top:.25rem; padding:.6rem; font-size:1
 .holo-out * { fill:#6ff0ff; stroke:#6ff0ff; stroke-width:2.4; }
 .holo-in * { fill:url(#bm-body); stroke:none; }
 .holo-in { opacity:1; }
-.holo-dots * { fill:url(#bm-dots); stroke:none; opacity:.8; }
-.holo-out, .holo-in, .holo-dots { pointer-events:none; }
+.holo-out, .holo-in { pointer-events:none; }
 .region { cursor:pointer; outline:none; }
 .region rect, .region path { fill:rgba(111,240,255,0); stroke:rgba(111,240,255,.0); stroke-width:1.2; transition:fill .15s, stroke .15s; }
 .region-label { font-size:8px; fill:#bff8ff; pointer-events:none; font-weight:600; opacity:.85; paint-order:stroke; stroke:#071a2e; stroke-width:2.5px; stroke-linejoin:round; }
