@@ -451,6 +451,7 @@ const FRAMES = {
   'hip-pigeon': [
     { spec: { hip: [62, 106], torso: 92, head: 92, arms: [{ to: [96, 141] }, { to: [100, 141] }], legs: [{ a: [-4, 264] }, { a: [4, 264] }] }, arrows: [] },
     { spec: {}, arrows: [] },
+    { spec: { view: 'front', hip: [100, 128], torso: 180, head: 180, arms: [{ to: [82, 140] }, { to: [118, 140] }], legs: [{ a: [280, 80] }, { a: [100, 100], s: [0.18, 0.18] }] }, props: [floor], arrows: [arrow('M66 116 L86 122')] },
     { spec: { torso: 128, curl: 14, head: 114, arms: [{ to: [122, 141] }, { to: [124, 141] }] }, arrows: [arrow('M122 72 Q134 86 130 100')] },
   ],
   'leg-quad-standing': [
