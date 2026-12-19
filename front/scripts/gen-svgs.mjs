@@ -392,7 +392,7 @@ const FRAMES = {
     { spec: { view: 'front', arms: [[-8, -6], [8, 6]] }, arrows: [] },
     { spec: { view: 'front', arms: [[-8, -6], { a: [165, 300] }] }, arrows: [] },
     { spec: { view: 'front' }, arrows: [arrow('M138 28 L126 31')] },
-    { spec: { view: 'side', head: 178, legs: [[2, 0], [-2, 0]], arms: [{ to: [100, 34] }, { a: [178, 290] }] }, arrows: [arrow('M108 24 L97 29')] },
+    { spec: { view: 'side', head: 178, legs: [[2, 0], [-2, 0]], arms: [{ to: [100, 34] }, { a: [178, 290] }] }, arrows: [arrow('M80 76 L90 76')], extra: [ring(106, 78, 9)] },
   ],
   'chest-doorway': [
     { spec: { arms: [[-8, -6], [8, 6]] }, arrows: [] },

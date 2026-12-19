@@ -15,5 +15,5 @@
 
 
 <g opacity="0"><animate attributeName="opacity" dur="8.8s" repeatCount="indefinite" keyTimes="0;0.48;0.51;0.64;0.67;1" values="0;0;1;1;0;0"/><path d="M138 28 L126 31" class="arrow" marker-end="url(#ah)"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="8.8s" repeatCount="indefinite" keyTimes="0;0.73;0.76;0.89;0.92;1" values="0;0;1;1;0;0"/><path d="M108 24 L97 29" class="arrow" marker-end="url(#ah)"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="8.8s" repeatCount="indefinite" keyTimes="0;0.73;0.76;0.89;0.92;1" values="0;0;1;1;0;0"/><circle cx="106" cy="78" r="9" class="arrow" fill="none" stroke-dasharray="3 3"/><path d="M80 76 L90 76" class="arrow" marker-end="url(#ah)"/></g>
 </svg>
