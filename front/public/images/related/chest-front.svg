@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 272" role="img" aria-label="앞모습에서 가슴 앞쪽 근육: 대흉근과 소흉근 위치">
+<defs>
+<linearGradient id="hskin" gradientUnits="userSpaceOnUse" x1="84" y1="0" x2="236" y2="0"><stop offset="0" stop-color="#c9bba9"/><stop offset=".5" stop-color="#e9dfd3"/><stop offset="1" stop-color="#c9bba9"/></linearGradient>
+<linearGradient id="harm" gradientUnits="userSpaceOnUse" x1="58" y1="0" x2="92" y2="0"><stop offset="0" stop-color="#c2b3a0"/><stop offset=".6" stop-color="#e2d7ca"/><stop offset="1" stop-color="#d3c6b6"/></linearGradient>
+<linearGradient id="hfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<clipPath id="hc0"><path d="M158 90 C144 85 128 85 114 90 C104 96 98 106 96 118 C110 124 134 138 158 152 Z"/></clipPath>
+<clipPath id="hc1"><path d="M138 112 L140 138 L108 96 L104 103 Z"/></clipPath>
+</defs>
+<rect width="320" height="272" fill="#fff"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+<path d="M147 54 L145 80 C130 86 108 92 94 100 C84 106 86 128 90 144 C94 168 104 200 112 232 L116 272 L204 272 L208 232 C216 200 226 168 230 144 C234 128 236 106 226 100 C212 92 190 86 175 80 L173 54 Z" fill="url(#hskin)" stroke="#7a6d60" stroke-width="1.2"/>
+<path d="M92 100 C76 98 62 110 60 132 C58 148 58 164 60 180 L84 180 C86 166 88 152 90 140 C91 125 93 112 92 100 Z" fill="url(#harm)" stroke="#7a6d60" stroke-width="1.1"/><g transform="translate(320 0) scale(-1 1)"><path d="M92 100 C76 98 62 110 60 132 C58 148 58 164 60 180 L84 180 C86 166 88 152 90 140 C91 125 93 112 92 100 Z" fill="url(#harm)" stroke="#7a6d60" stroke-width="1.1"/></g>
+<path d="M134 38 C132 14 146 2 160 2 C174 2 188 14 186 38 C186 52 178 62 160 64 C142 62 134 52 134 38 Z" fill="#e2d6c9" stroke="#7a6d60" stroke-width="1.2"/>
+<ellipse cx="132.5" cy="40" rx="4" ry="8" fill="#d9cbbc" stroke="#7a6d60"/><ellipse cx="187.5" cy="40" rx="4" ry="8" fill="#d9cbbc" stroke="#7a6d60"/>
+<path d="M141 40 Q146 37 151 40 M169 40 Q174 37 179 40 M152 52 Q160 56 168 52" fill="none" stroke="#8b7d6e" stroke-width=".9" stroke-opacity=".7"/>
+<path d="M142 60 L158 84 M178 60 L162 84" fill="none" stroke="#8b7d6e" stroke-width=".9" stroke-opacity=".6"/>
+<path d="M158 85 C142 79 124 81 106 90 M162 85 C178 79 196 81 214 90" fill="none" stroke="#7a6d60" stroke-width="1.2"/>
+<path d="M160 86 L160 160 M160 120 C140 122 122 130 106 146 M160 120 C180 122 198 130 214 146 M160 138 C142 142 126 152 112 168 M160 138 C178 142 194 152 208 168" fill="none" stroke="#8b7d6e" stroke-width=".8" stroke-opacity=".45"/>
+<path d="M158 90 C144 85 128 85 114 90 C104 96 98 106 96 118 C110 124 134 138 158 152 Z" fill="#e8998a" fill-opacity="0.9" stroke="#b5624f" stroke-width="1.1"/><g clip-path="url(#hc0)" stroke="#b5624f" stroke-opacity=".42" stroke-width=".8" fill="none"><path d="M158 92 L98 118"/><path d="M158 99.3 L98 118.3"/><path d="M158 106.5 L98 118.5"/><path d="M158 113.8 L98 118.8"/><path d="M158 121 L98 119"/><path d="M158 128.3 L98 119.3"/><path d="M158 135.5 L98 119.5"/><path d="M158 142.8 L98 119.8"/><path d="M158 150 L98 120"/></g>
+<g transform="translate(320 0) scale(-1 1)"><path d="M158 90 C144 85 128 85 114 90 C104 96 98 106 96 118 C110 124 134 138 158 152 Z" fill="none" stroke="#b5624f" stroke-width=".9" stroke-dasharray="3 2.5" stroke-opacity=".7"/><path d="M138 112 L140 138 L108 96 L104 103 Z" fill="#6bbbea" fill-opacity="0.9" stroke="#2b7fb5" stroke-width="1.1"/><g clip-path="url(#hc1)" stroke="#2b7fb5" stroke-opacity=".42" stroke-width=".8" fill="none"><path d="M138 112 L108 98"/><path d="M138.5 118.5 L107.5 99"/><path d="M139 125 L107 100"/><path d="M139.5 131.5 L106.5 101"/><path d="M140 138 L106 102"/></g></g></g>
+<rect y="214" width="320" height="58" fill="url(#hfade)"/>
+<g><path d="M52 114 L118 118" stroke="#1f2933" stroke-width="1" fill="none"/><text x="4" y="116" text-anchor="start" font-size="12" font-weight="700" fill="#1f2933" font-family="system-ui,'Malgun Gothic',sans-serif">대흉근</text><path d="M270.5 94 L192 110" stroke="#1f2933" stroke-width="1" fill="none"/><text x="316" y="96" text-anchor="end" font-size="12" font-weight="700" fill="#1f2933" font-family="system-ui,'Malgun Gothic',sans-serif">소흉근</text><text x="4" y="266" font-size="8.5" fill="#616e7c" font-family="system-ui,'Malgun Gothic',sans-serif">앞모습 · 단순화한 도식 (점선: 걷어낸 대흉근 자리)</text></g>
+</svg>

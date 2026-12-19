@@ -129,6 +129,8 @@ create table public.body_part_relations (
   body_part_id         smallint not null references public.body_parts(id) on delete cascade,
   related_body_part_id smallint not null references public.body_parts(id) on delete cascade,
   reason               text not null,      -- 연관 이유(쉬운 말)
+  image_url            text,               -- 근육 그림 예: /images/related/chest-front.svg
+  image_alt            text,
   sort_order           smallint not null default 0,
   primary key (body_part_id, related_body_part_id),
   check (body_part_id <> related_body_part_id)
@@ -136,7 +138,7 @@ create table public.body_part_relations (
 alter table public.body_part_relations enable row level security;
 revoke all on public.body_part_relations from anon, authenticated;
 ```
-- 시드(`db/seed.json`)는 부위마다 `related: [{ "name": "<부위 이름>", "reason": "..." }]`를 둔다(없으면 빈 목록). 로컬 SQLite도 같은 컬럼.
+- 시드(`db/seed.json`)는 부위마다 `related: [{ "name": "<부위 이름>", "reason": "...", "image_url": "/images/related/x.svg", "image_alt": "..." }]`를 둔다(없으면 빈 목록). 로컬 SQLite도 같은 컬럼.
 - 시드: `db/seed.json` 하나가 원본이며 `seed-local.mjs`·`seed-supabase.mjs`가 읽어 적재한다 (부위 6~10개, 스트레칭 약 18~30개). 이미지 경로는 시드에 포함한다.
 
 ## 7. API 명세 (back)
@@ -148,7 +150,7 @@ revoke all on public.body_part_relations from anon, authenticated;
 | `GET /api/body-parts` | 필요 | 부위 목록 | `[{ id, name }]` (sort_order 순) |
 | `GET /api/body-parts/:id/stretches` | 필요 | 부위별 스트레칭 목록 | `[{ id, name, image_url, image_alt, duration_label }]` |
 | `GET /api/stretches/:id` | 필요 | 스트레칭 상세 | 스트레칭 전체 필드 |
-| `GET /api/body-parts/:id/related` | 필요 | 연관 부위 목록 (F9) | `[{ id, name, reason }]` (sort_order 순, 없으면 `[]`, 부위가 없으면 404) |
+| `GET /api/body-parts/:id/related` | 필요 | 연관 부위 목록 (F9) | `[{ id, name, reason, image_url, image_alt }]` (sort_order 순, 없으면 `[]`, 부위가 없으면 404) |
 
 오류 응답 형식: `{ "error": "메시지" }` — 내부 정보 미노출.
 | 상태 | 상황 |
@@ -205,7 +207,7 @@ revoke all on public.body_part_relations from anon, authenticated;
 | `/signup` | 회원가입 | 공개 |
 | `/login` | 로그인 | 공개 |
 | `/` | 부위 선택(몸 그림) | 로그인 필요 |
-| `/body-parts/:id` | 부위별 스트레칭 목록 + "함께 풀어주면 좋은 부위" 카드(F9, 연관이 없으면 숨김) | 로그인 필요 |
+| `/body-parts/:id` | 부위별 스트레칭 목록 + "함께 풀어주면 좋은 부위" 카드(F9, 연관이 없으면 숨김, 항목마다 근육 그림 표시) | 로그인 필요 |
 | `/stretches/:id` | 스트레칭 상세 (이미지, 단계, 시간/횟수, 주의사항, 의학적 조언 아님 고지) | 로그인 필요 |
 - 로딩·오류·빈 상태 표시 포함. 이미지 없으면 플레이스홀더.
 

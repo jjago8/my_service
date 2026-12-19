@@ -11,7 +11,7 @@ seed.body_parts.forEach((bp, i) => {
   (bp.related ?? []).forEach((r, k) => {
     const rid = seed.body_parts.findIndex((x) => x.name === r.name) + 1;
     if (!rid) throw new Error(`연관 부위 없음: ${bp.name} -> ${r.name}`);
-    relations.push({ body_part_id: id, related_body_part_id: rid, reason: r.reason, sort_order: k + 1 });
+    relations.push({ body_part_id: id, related_body_part_id: rid, reason: r.reason, image_url: r.image_url ?? null, image_alt: r.image_alt ?? null, sort_order: k + 1 });
   });
   bp.stretches.forEach((s, j) => {
     stretches.push({ id: ++sid, body_part_id: id, ...s, sort_order: j + 1 });

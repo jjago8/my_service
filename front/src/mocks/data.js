@@ -622,120 +622,160 @@ export const relations = [
     "body_part_id": 1,
     "related_body_part_id": 2,
     "reason": "목 옆에서 어깨 위로 이어지는 근육(승모근 윗부분, 견갑거근)이 굳으면 목을 아래로 잡아당겨 뻐근해져요. 어깨 위쪽을 함께 풀어 주면 목의 당김이 줄어들 수 있어요.",
+    "image_url": "/images/related/neck-shoulder-back.svg",
+    "image_alt": "뒷모습에서 목과 어깨를 잇는 근육: 승모근 윗부분과 견갑거근 위치",
     "sort_order": 1
   },
   {
     "body_part_id": 1,
     "related_body_part_id": 3,
     "reason": "가슴 앞쪽 근육이 짧아지면 어깨가 말리고 고개가 앞으로 나와, 목 뒤 근육이 계속 늘어난 채 버텨야 해요. 가슴을 열어 주면 목의 부담이 줄어들 수 있어요.",
+    "image_url": "/images/related/chest-front.svg",
+    "image_alt": "앞모습에서 가슴 앞쪽 근육: 대흉근과 소흉근 위치",
     "sort_order": 2
   },
   {
     "body_part_id": 1,
     "related_body_part_id": 4,
     "reason": "목에서 날개뼈로 이어지는 근육(견갑거근, 능형근)이 굳으면 목 뒤와 어깨 안쪽까지 당겨져요. 날개뼈 주변을 풀어 주면 목 뒤 뻐근함이 덜할 수 있어요.",
+    "image_url": "/images/related/neck-back-muscles.svg",
+    "image_alt": "뒷모습에서 목과 날개뼈를 잇는 근육: 승모근, 견갑거근, 소능형근, 대능형근, 광배근 위치",
     "sort_order": 3
   },
   {
     "body_part_id": 2,
     "related_body_part_id": 3,
     "reason": "가슴 앞쪽 근육(대흉근)이 짧아지면 어깨가 안쪽으로 말려 어깨 앞쪽이 눌리고 뻐근해져요. 가슴을 열어 주면 어깨가 제자리로 돌아오기 쉬워져요.",
+    "image_url": "/images/related/chest-front.svg",
+    "image_alt": "앞모습에서 가슴 앞쪽 근육: 대흉근과 소흉근 위치",
     "sort_order": 1
   },
   {
     "body_part_id": 2,
     "related_body_part_id": 4,
     "reason": "날개뼈를 잡아 주는 등 근육이 굳거나 늘어난 채로 있으면 어깨 움직임이 불편해져요. 날개뼈 주변을 풀어 주면 팔을 들 때 편해질 수 있어요.",
+    "image_url": "/images/related/scapula-back.svg",
+    "image_alt": "뒷모습에서 날개뼈를 잡아 주는 근육: 승모근 중·하부와 능형근 위치",
     "sort_order": 2
   },
   {
     "body_part_id": 2,
     "related_body_part_id": 10,
     "reason": "팔을 움직이는 여러 근육이 어깨에서 시작해 팔로 이어져요. 팔 근육이 굳으면 어깨 쪽 당김으로 느껴질 수 있어 함께 풀어 주면 좋아요.",
+    "image_url": "/images/related/arm-shoulder-back.svg",
+    "image_alt": "뒷모습에서 어깨에서 팔로 이어지는 근육: 삼각근과 상완삼두근 위치",
     "sort_order": 3
   },
   {
     "body_part_id": 3,
     "related_body_part_id": 4,
     "reason": "윗등이 굽어 있으면 어깨가 말리면서 가슴 앞쪽이 짧아진 채로 굳어요. 윗등과 날개뼈 주변을 풀어 펴 주면 가슴이 열리기 쉬워져요.",
+    "image_url": "/images/related/scapula-back.svg",
+    "image_alt": "뒷모습에서 날개뼈를 잡아 주는 근육: 승모근 중·하부와 능형근 위치",
     "sort_order": 1
   },
   {
     "body_part_id": 4,
     "related_body_part_id": 2,
     "reason": "어깨가 앞으로 말리면 날개뼈가 벌어진 채 등 근육이 계속 늘어나 피로해져요. 어깨 앞쪽과 위쪽을 풀어 주면 등 근육의 부담이 줄어들 수 있어요.",
+    "image_url": "/images/related/shoulder-front.svg",
+    "image_alt": "앞모습에서 어깨 앞쪽과 위쪽 근육: 삼각근과 승모근 윗부분 위치",
     "sort_order": 1
   },
   {
     "body_part_id": 4,
     "related_body_part_id": 5,
     "reason": "등 아랫부분과 허리는 같은 근육(척추를 따라 세로로 이어진 근육)으로 이어져 있어, 허리가 굳으면 등 아래쪽까지 당겨져요. 허리를 함께 풀어 주면 등이 편해질 수 있어요.",
+    "image_url": "/images/related/lumbar-back.svg",
+    "image_alt": "뒷모습에서 등 아래와 허리를 잇는 근육: 광배근, 척추기립근, 요방형근 위치",
     "sort_order": 2
   },
   {
     "body_part_id": 5,
     "related_body_part_id": 6,
     "reason": "엉덩이 근육과 골반 주변이 굳으면 골반이 한쪽으로 당겨져 허리가 대신 움직이며 부담을 받아요. 엉덩이를 풀어 주면 허리의 부담이 줄어들 수 있어요.",
+    "image_url": "/images/related/glute-back.svg",
+    "image_alt": "뒷모습에서 허리와 엉덩이: 대둔근, 중둔근, 이상근 위치",
     "sort_order": 1
   },
   {
     "body_part_id": 5,
     "related_body_part_id": 7,
     "reason": "오래 앉으면 허벅지 앞쪽이 짧아져 골반을 앞으로 당기고, 허벅지 뒤쪽이 굳으면 골반을 뒤로 당겨 허리가 뻐근해질 수 있어요. 허벅지 앞뒤를 풀어 주면 골반이 편해져요.",
+    "image_url": "/images/related/hip-thigh.svg",
+    "image_alt": "허벅지 앞쪽(앞모습: 장요근, 대퇴직근, 대퇴사두근)과 허벅지 뒤쪽(뒷모습: 햄스트링) 근육 위치",
     "sort_order": 2
   },
   {
     "body_part_id": 5,
     "related_body_part_id": 4,
     "reason": "등과 허리는 척추로 이어져 있어, 등이 굳으면 허리가 그만큼 더 움직이며 부담을 받아요. 등을 함께 풀어 주면 허리가 덜 힘들 수 있어요.",
+    "image_url": "/images/related/midback-back.svg",
+    "image_alt": "뒷모습에서 등과 허리를 잇는 근육: 광배근과 척추기립근 위치",
     "sort_order": 3
   },
   {
     "body_part_id": 6,
     "related_body_part_id": 7,
     "reason": "엉덩이 근육과 허벅지 뒤쪽 근육은 모두 골반 아래쪽 뼈에 붙어 있어, 허벅지 뒤쪽이 굳으면 엉덩이 쪽까지 당겨져요. 허벅지 뒤쪽을 풀어 주면 엉덩이가 편해질 수 있어요.",
+    "image_url": "/images/related/glute-hamstring-back.svg",
+    "image_alt": "뒷모습에서 엉덩이와 허벅지 뒤쪽: 대둔근, 이상근, 햄스트링 위치",
     "sort_order": 1
   },
   {
     "body_part_id": 7,
     "related_body_part_id": 6,
     "reason": "허벅지 뒤쪽 근육(햄스트링)은 엉덩이 아래 골반 뼈에서 시작해, 엉덩이가 굳으면 함께 당겨져요. 엉덩이를 풀어 주면 허벅지 뒤쪽 당김이 줄어들 수 있어요.",
+    "image_url": "/images/related/glute-hamstring-back.svg",
+    "image_alt": "뒷모습에서 엉덩이와 허벅지 뒤쪽: 대둔근, 이상근, 햄스트링 위치",
     "sort_order": 1
   },
   {
     "body_part_id": 7,
     "related_body_part_id": 8,
     "reason": "종아리(장딴지) 근육은 무릎 뒤에서 허벅지 뒤쪽 근육과 맞닿아 이어져요. 종아리가 굳으면 무릎을 펴고 허벅지 뒤쪽을 늘릴 때 같이 당겨져 잘 안 늘어날 수 있어요.",
+    "image_url": "/images/related/leg-back.svg",
+    "image_alt": "뒷모습에서 허벅지 뒤쪽과 종아리 근육: 햄스트링, 비복근, 아킬레스건 위치",
     "sort_order": 2
   },
   {
     "body_part_id": 8,
     "related_body_part_id": 9,
     "reason": "종아리 근육은 아킬레스건을 지나 발바닥 근막과 이어져요. 발바닥과 발가락을 함께 늘려 주면 종아리 뒤쪽 당김이 덜할 수 있어요.",
+    "image_url": "/images/related/calf-foot-side.svg",
+    "image_alt": "옆모습에서 종아리 근육과 발: 비복근, 아킬레스건, 족저근막(발바닥 근막) 위치",
     "sort_order": 1
   },
   {
     "body_part_id": 8,
     "related_body_part_id": 7,
     "reason": "허벅지 뒤쪽 근육(햄스트링)은 무릎 뒤에서 종아리 근육과 이어져요. 허벅지 뒤쪽이 굳으면 종아리까지 당겨질 수 있어 함께 풀어 주면 좋아요.",
+    "image_url": "/images/related/leg-back.svg",
+    "image_alt": "뒷모습에서 허벅지 뒤쪽과 종아리 근육: 햄스트링, 비복근, 아킬레스건 위치",
     "sort_order": 2
   },
   {
     "body_part_id": 9,
     "related_body_part_id": 8,
     "reason": "종아리 근육이 아킬레스건으로 발뒤꿈치에 붙고 발바닥 근막과도 이어져요. 종아리가 굳으면 발뒤꿈치와 발바닥이 당겨질 수 있어 종아리를 풀어 주면 발이 편해질 수 있어요.",
+    "image_url": "/images/related/calf-foot-side.svg",
+    "image_alt": "옆모습에서 종아리 근육과 발: 비복근, 아킬레스건, 족저근막(발바닥 근막) 위치",
     "sort_order": 1
   },
   {
     "body_part_id": 10,
     "related_body_part_id": 2,
     "reason": "팔을 움직이는 근육이 어깨와 날개뼈 주변에서 시작해 이어져요. 어깨와 날개뼈 주변이 굳으면 팔이 뻐근하거나 무거운 느낌이 들 수 있어요.",
+    "image_url": "/images/related/shoulder-arm-back.svg",
+    "image_alt": "뒷모습에서 어깨와 날개뼈 주변 근육: 삼각근과 극하근 위치",
     "sort_order": 1
   },
   {
     "body_part_id": 10,
     "related_body_part_id": 3,
     "reason": "가슴 앞쪽 근육(대흉근, 소흉근)이 짧아지면 어깨 앞쪽과 팔 안쪽으로 당김이 이어질 수 있어요. 가슴을 열어 주면 팔 쪽 당김이 줄어들 수 있어요.",
+    "image_url": "/images/related/chest-front.svg",
+    "image_alt": "앞모습에서 가슴 앞쪽 근육: 대흉근과 소흉근 위치",
     "sort_order": 2
   }
 ];

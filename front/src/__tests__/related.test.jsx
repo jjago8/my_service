@@ -23,6 +23,14 @@ describe('연관 부위 카드 (F9)', () => {
       expect(within(card).getByText(r.reason)).toBeInTheDocument();
     }
   });
+  it('연관 항목마다 근육 그림(image_alt)이 표시된다', async () => {
+    renderAt('/body-parts/1');
+    const card = (await screen.findByRole('heading', { name: '함께 풀어주면 좋은 부위' })).closest('section');
+    for (const r of seed.body_parts[0].related) {
+      const img = within(card).getByAltText(r.image_alt);
+      expect(img).toHaveAttribute('src', r.image_url);
+    }
+  });
   it('카드를 누르면 그 부위의 스트레칭 목록으로 이동한다', async () => {
     renderAt('/body-parts/1');
     await userEvent.click(await screen.findByRole('link', { name: '가슴 스트레칭 보기' }));

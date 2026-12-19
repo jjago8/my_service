@@ -54,7 +54,7 @@ export async function seedSupabase({
       const rid = idByName.get(r.name);
       if (!rid) throw new Error(`연관 부위를 찾을 수 없음: ${part.name} -> ${r.name}`);
       await rest(base, key, 'body_part_relations', 'on_conflict=body_part_id,related_body_part_id',
-        [{ body_part_id: idByName.get(part.name), related_body_part_id: rid, reason: r.reason, sort_order: i + 1 }]);
+        [{ body_part_id: idByName.get(part.name), related_body_part_id: rid, reason: r.reason, image_url: r.image_url ?? null, image_alt: r.image_alt ?? null, sort_order: i + 1 }]);
       relations++;
     }
   }

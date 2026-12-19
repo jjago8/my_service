@@ -3,6 +3,8 @@ create table public.body_part_relations (
   body_part_id         smallint not null references public.body_parts(id) on delete cascade,
   related_body_part_id smallint not null references public.body_parts(id) on delete cascade,
   reason               text not null,
+  image_url            text,                -- 근육 그림 (예: /images/related/chest-front.svg)
+  image_alt            text,
   sort_order           smallint not null default 0,
   primary key (body_part_id, related_body_part_id),
   check (body_part_id <> related_body_part_id)

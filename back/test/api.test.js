@@ -68,7 +68,10 @@ test('GET /api/body-parts/:id/related: {id,name,reason}, 시드와 일치, 자�
     const list = await r.json();
     assert.deepEqual(list.map((x) => x.name), (bp.related ?? []).map((x) => x.name), bp.name);
     for (const x of list) {
-      assert.deepEqual(Object.keys(x).sort(), ['id', 'name', 'reason']);
+      assert.deepEqual(Object.keys(x).sort(), ['id', 'image_alt', 'image_url', 'name', 'reason']);
+      assert.match(x.image_url, /^\/images\/related\/[\w-]+\.svg$/);
+      assert.ok(fs.existsSync(path.join(root, 'front/public', x.image_url)), x.image_url);
+      assert.ok(x.image_alt.length > 0);
       assert.ok(x.reason.length > 0);
       assert.equal(names[x.id - 1], x.name);
       assert.notEqual(x.id, i + 1);
@@ -85,6 +88,8 @@ test('시드의 연관 부위: 이름이 실제 부위이고 중복·자기참�
       assert.notEqual(r.name, bp.name);
       assert.ok(!seen.has(r.name), `중복 ${bp.name} -> ${r.name}`);
       assert.ok(typeof r.reason === 'string' && r.reason.trim().length > 0);
+      assert.ok(typeof r.image_alt === 'string' && r.image_alt.trim().length > 0, `${bp.name} -> ${r.name}: image_alt`);
+      assert.ok(fs.existsSync(path.join(root, 'front/public', r.image_url)), `${bp.name} -> ${r.name}: ${r.image_url}`);
       seen.add(r.name);
     }
   }

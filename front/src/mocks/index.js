@@ -63,7 +63,7 @@ export async function mockRequest(path, token, scenario = getScenario()) {
       relations
         .filter((r) => r.body_part_id === id)
         .sort((a, b) => a.sort_order - b.sort_order)
-        .map((r) => ({ id: r.related_body_part_id, name: bodyParts.find((b) => b.id === r.related_body_part_id).name, reason: r.reason }))
+        .map((r) => ({ id: r.related_body_part_id, name: bodyParts.find((b) => b.id === r.related_body_part_id).name, reason: r.reason, image_url: r.image_url, image_alt: r.image_alt }))
     );
   }
   m = path.match(/^\/api\/stretches\/([^/]+)$/);

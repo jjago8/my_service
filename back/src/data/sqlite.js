@@ -26,7 +26,7 @@ export function createSqliteData(dbPath) {
        FROM stretches WHERE id = ?`,
   );
   const qRelated = db.prepare(
-    `SELECT b.id AS id, b.name AS name, r.reason AS reason
+    `SELECT b.id AS id, b.name AS name, r.reason AS reason, r.image_url AS image_url, r.image_alt AS image_alt
        FROM body_part_relations r JOIN body_parts b ON b.id = r.related_body_part_id
       WHERE r.body_part_id = ? ORDER BY r.sort_order, b.id`,
   );

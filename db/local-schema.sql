@@ -29,6 +29,8 @@ CREATE TABLE IF NOT EXISTS body_part_relations (
   body_part_id         INTEGER NOT NULL REFERENCES body_parts(id) ON DELETE CASCADE,
   related_body_part_id INTEGER NOT NULL REFERENCES body_parts(id) ON DELETE CASCADE,
   reason               TEXT NOT NULL,
+  image_url            TEXT,
+  image_alt            TEXT,
   sort_order           INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (body_part_id, related_body_part_id),
   CHECK (body_part_id <> related_body_part_id)

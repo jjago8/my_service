@@ -43,6 +43,7 @@ export default function BodyPart() {
               <li key={r.id}>
                 <Link to={`/body-parts/${r.id}`} aria-label={`${r.name} 스트레칭 보기`}>{r.name}</Link>
                 <span className="sub">{r.reason}</span>
+                {r.image_url && <StretchImage className="related-img" src={r.image_url} alt={r.image_alt} />}
               </li>
             ))}
           </ul>

@@ -3,7 +3,8 @@
  *
  * @typedef {{ id: number, name: string }} BodyPart
  *
- * @typedef {{ id: number, name: string, reason: string }} RelatedBodyPart
+ * @typedef {{ id: number, name: string, reason: string,
+ *             image_url: string|null, image_alt: string|null }} RelatedBodyPart
  *
  * @typedef {{ id: number, name: string, image_url: string|null,
  *             image_alt: string|null, duration_label: string }} StretchSummary

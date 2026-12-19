@@ -42,7 +42,7 @@ export function createSupabaseData(config) {
       if (!part) return null;
       const rels = check(
         await sb.from('body_part_relations')
-          .select('related_body_part_id, reason, sort_order')
+          .select('related_body_part_id, reason, image_url, image_alt, sort_order')
           .eq('body_part_id', bodyPartId).order('sort_order').order('related_body_part_id'),
       );
       if (rels.length === 0) return [];
@@ -50,7 +50,7 @@ export function createSupabaseData(config) {
         await sb.from('body_parts').select('id, name').in('id', rels.map((r) => r.related_body_part_id)),
       );
       const nameById = new Map(parts.map((p) => [p.id, p.name]));
-      return rels.map((r) => ({ id: r.related_body_part_id, name: nameById.get(r.related_body_part_id), reason: r.reason }));
+      return rels.map((r) => ({ id: r.related_body_part_id, name: nameById.get(r.related_body_part_id), reason: r.reason, image_url: r.image_url, image_alt: r.image_alt }));
     },
     async close() {},
   };

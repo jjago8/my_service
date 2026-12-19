@@ -15,6 +15,7 @@ export function seedLocal({
   const seed = JSON.parse(readFileSync(seedPath, 'utf8'));
   const db = new DatabaseSync(dbPath);
   try {
+    db.exec('DROP TABLE IF EXISTS body_part_relations;'); // 컬럼이 바뀐 옛 로컬 파일 대응(시드로 다시 채운다)
     db.exec(readFileSync(schemaPath, 'utf8'));
     db.exec('BEGIN');
     try {
@@ -39,13 +40,13 @@ export function seedLocal({
         });
       }
       const insRel = db.prepare(
-        'INSERT INTO body_part_relations (body_part_id, related_body_part_id, reason, sort_order) VALUES (?, ?, ?, ?)'
+        'INSERT INTO body_part_relations (body_part_id, related_body_part_id, reason, image_url, image_alt, sort_order) VALUES (?, ?, ?, ?, ?, ?)'
       );
       for (const part of seed.body_parts) {
         (part.related ?? []).forEach((r, i) => {
           const rid = idByName.get(r.name);
           if (!rid) throw new Error(`연관 부위를 찾을 수 없음: ${part.name} -> ${r.name}`);
-          insRel.run(idByName.get(part.name), rid, r.reason, i + 1);
+          insRel.run(idByName.get(part.name), rid, r.reason, r.image_url ?? null, r.image_alt ?? null, i + 1);
         });
       }
       db.exec('COMMIT');

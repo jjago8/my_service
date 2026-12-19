@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 272" role="img" aria-label="앞모습에서 어깨 앞쪽과 위쪽 근육: 삼각근과 승모근 윗부분 위치">
+<defs>
+<linearGradient id="iskin" gradientUnits="userSpaceOnUse" x1="84" y1="0" x2="236" y2="0"><stop offset="0" stop-color="#c9bba9"/><stop offset=".5" stop-color="#e9dfd3"/><stop offset="1" stop-color="#c9bba9"/></linearGradient>
+<linearGradient id="iarm" gradientUnits="userSpaceOnUse" x1="58" y1="0" x2="92" y2="0"><stop offset="0" stop-color="#c2b3a0"/><stop offset=".6" stop-color="#e2d7ca"/><stop offset="1" stop-color="#d3c6b6"/></linearGradient>
+<linearGradient id="ifade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<clipPath id="ic0"><path d="M150 62 C147 76 130 84 108 90 L104 86 C124 78 138 70 148 56 Z"/></clipPath>
+<clipPath id="ic1"><path d="M116 86 C102 84 90 92 86 108 C84 122 86 136 90 148 C98 140 100 124 100 112 C102 102 108 94 116 86 Z"/></clipPath>
+<clipPath id="ic2"><path d="M116 86 C102 84 90 92 86 108 C84 122 86 136 90 148 C98 140 100 124 100 112 C102 102 108 94 116 86 Z"/></clipPath>
+</defs>
+<rect width="320" height="272" fill="#fff"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+<path d="M147 54 L145 80 C130 86 108 92 94 100 C84 106 86 128 90 144 C94 168 104 200 112 232 L116 272 L204 272 L208 232 C216 200 226 168 230 144 C234 128 236 106 226 100 C212 92 190 86 175 80 L173 54 Z" fill="url(#iskin)" stroke="#7a6d60" stroke-width="1.2"/>
+<path d="M92 100 C76 98 62 110 60 132 C58 148 58 164 60 180 L84 180 C86 166 88 152 90 140 C91 125 93 112 92 100 Z" fill="url(#iarm)" stroke="#7a6d60" stroke-width="1.1"/><g transform="translate(320 0) scale(-1 1)"><path d="M92 100 C76 98 62 110 60 132 C58 148 58 164 60 180 L84 180 C86 166 88 152 90 140 C91 125 93 112 92 100 Z" fill="url(#iarm)" stroke="#7a6d60" stroke-width="1.1"/></g>
+<path d="M134 38 C132 14 146 2 160 2 C174 2 188 14 186 38 C186 52 178 62 160 64 C142 62 134 52 134 38 Z" fill="#e2d6c9" stroke="#7a6d60" stroke-width="1.2"/>
+<ellipse cx="132.5" cy="40" rx="4" ry="8" fill="#d9cbbc" stroke="#7a6d60"/><ellipse cx="187.5" cy="40" rx="4" ry="8" fill="#d9cbbc" stroke="#7a6d60"/>
+<path d="M141 40 Q146 37 151 40 M169 40 Q174 37 179 40 M152 52 Q160 56 168 52" fill="none" stroke="#8b7d6e" stroke-width=".9" stroke-opacity=".7"/>
+<path d="M142 60 L158 84 M178 60 L162 84" fill="none" stroke="#8b7d6e" stroke-width=".9" stroke-opacity=".6"/>
+<path d="M158 85 C142 79 124 81 106 90 M162 85 C178 79 196 81 214 90" fill="none" stroke="#7a6d60" stroke-width="1.2"/>
+<path d="M160 86 L160 160 M160 120 C140 122 122 130 106 146 M160 120 C180 122 198 130 214 146 M160 138 C142 142 126 152 112 168 M160 138 C178 142 194 152 208 168" fill="none" stroke="#8b7d6e" stroke-width=".8" stroke-opacity=".45"/>
+<path d="M150 62 C147 76 130 84 108 90 L104 86 C124 78 138 70 148 56 Z" fill="#e8998a" fill-opacity="0.9" stroke="#b5624f" stroke-width="1.1"/><g clip-path="url(#ic0)" stroke="#b5624f" stroke-opacity=".42" stroke-width=".8" fill="none"><path d="M149 58 L108 88"/><path d="M148.8 61.5 L107.5 88.5"/><path d="M148.5 65 L107 89"/><path d="M148.3 68.5 L106.5 89.5"/><path d="M148 72 L106 90"/></g><path d="M116 86 C102 84 90 92 86 108 C84 122 86 136 90 148 C98 140 100 124 100 112 C102 102 108 94 116 86 Z" fill="#f0a35e" fill-opacity="0.9" stroke="#b86a1c" stroke-width="1.1"/><g clip-path="url(#ic1)" stroke="#b86a1c" stroke-opacity=".42" stroke-width=".8" fill="none"><path d="M112 88 L92 108"/><path d="M108 99.6 L92.8 111.2"/><path d="M104 111.2 L93.6 114.4"/><path d="M100 122.8 L94.4 117.6"/><path d="M96 134.4 L95.2 120.8"/><path d="M92 146 L96 124"/></g>
+<g transform="translate(320 0) scale(-1 1)"><path d="M116 86 C102 84 90 92 86 108 C84 122 86 136 90 148 C98 140 100 124 100 112 C102 102 108 94 116 86 Z" fill="#f0a35e" fill-opacity="0.9" stroke="#b86a1c" stroke-width="1.1"/><g clip-path="url(#ic2)" stroke="#b86a1c" stroke-opacity=".42" stroke-width=".8" fill="none"><path d="M112 88 L92 108"/><path d="M108 99.6 L92.8 111.2"/><path d="M104 111.2 L93.6 114.4"/><path d="M100 122.8 L94.4 117.6"/><path d="M96 134.4 L95.2 120.8"/><path d="M92 146 L96 124"/></g></g></g>
+<rect y="214" width="320" height="58" fill="url(#ifade)"/>
+<g><path d="M52 44 L124 74" stroke="#1f2933" stroke-width="1" fill="none"/><text x="4" y="46" text-anchor="start" font-size="12" font-weight="700" fill="#1f2933" font-family="system-ui,'Malgun Gothic',sans-serif">승모근 윗부분</text><path d="M52 134 L94 120" stroke="#1f2933" stroke-width="1" fill="none"/><text x="4" y="136" text-anchor="start" font-size="12" font-weight="700" fill="#1f2933" font-family="system-ui,'Malgun Gothic',sans-serif">삼각근</text><text x="4" y="266" font-size="8.5" fill="#616e7c" font-family="system-ui,'Malgun Gothic',sans-serif">앞모습 · 단순화한 도식</text></g>
+</svg>
