@@ -97,6 +97,21 @@ function capsule(a, b, ra, rb) {
 }
 const poly = (pts) => `M${pts.map(f).join('L')}Z`;
 
+// 손바닥 윤곽(참고 그림 기준, 손가락 끝이 위쪽·엄지가 오른쪽인 손). 점들을 부드러운 닫힌 곡선으로 잇는다.
+const HAND_PTS = [[125,170],[150,215],[190,272],[170,190],[163,115],[185,86],[212,125],[238,215],[252,262],[248,170],[250,95],[270,52],[293,110],[298,200],[308,255],[330,170],[338,115],[362,93],[380,130],[378,230],[372,325],[410,290],[440,268],[468,268],[478,285],[460,310],[420,370],[385,430],[330,478],[260,490],[200,470],[165,410],[140,330],[115,230],[105,190],[115,172]];
+function handPath(cx, cy, mirror = 1, k = 0.045) {
+  const pts = HAND_PTS.map(([x, y]) => [cx + (x - 290) * k * mirror, cy + (y - 330) * k]);
+  const n = pts.length, P = (i) => pts[(i + n) % n];
+  let d = `M${f(pts[0])}`;
+  for (let i = 0; i < n; i++) {
+    const [p0, p1, p2, p3] = [P(i - 1), P(i), P(i + 1), P(i + 2)];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += `C${f(c1)} ${f(c2)} ${f(p2)}`;
+  }
+  return d + 'Z';
+}
+
 // ---------- 자세 → 도형 ----------
 function build(spec) {
   const view = spec.view ?? 'front'; // front 정면 / side 옆모습 / top 위에서 본 모습
@@ -156,12 +171,7 @@ function build(spec) {
 
   // 위에서 본 하체 전용(상체·얼굴·골반 생략): 두 다리와 바닥을 짚은 손만 그린다.
   if (spec.legsOnly) {
-    for (const [hx, hy] of spec.hands ?? []) { // 손바닥 모양: 손바닥과 앞으로 향한 손가락 4개, 엄지
-      const mir = hx < 100 ? 1 : -1; // 몸 중심 쪽에 엄지가 오게
-      shapes.push(ellipse([hx, hy], 4.6, 5));
-      for (const [dx, len] of [[-3.1, 8.5], [-1, 10], [1.1, 9.5], [3.1, 7.5]]) shapes.push(capsule([hx + dx, hy - 3], [hx + dx, hy - 3 - len], 1.15, 1));
-      shapes.push(capsule([hx + 4 * mir, hy + 1], [hx + 8.5 * mir, hy - 4], 1.4, 1.1));
-    }
+    for (const [hx, hy] of spec.hands ?? []) shapes.push(handPath(hx, hy, hx < 100 ? 1 : -1)); // 몸 중심 쪽에 엄지가 오는 손바닥
     drawLeg(-1, legs[0]); drawLeg(1, legs[1]);
     return { warns, shapes };
   }
@@ -463,7 +473,7 @@ const FRAMES = {
   'hip-pigeon': [
     { spec: { hip: [62, 106], torso: 92, head: 92, arms: [{ to: [96, 141] }, { to: [100, 141] }], legs: [{ a: [-4, 264] }, { a: [4, 264] }] }, arrows: [] },
     { spec: {}, arrows: [] },
-    { spec: { view: 'top', legsOnly: true, hip: [100, 84], torso: 180, hands: [[70, 65], [133, 66]], legs: [{ a: [0, 0] }, { a: [165, 305], s: [1, 1.2] }] },
+    { spec: { view: 'top', legsOnly: true, hip: [100, 84], torso: 180, hands: [[68, 66], [132, 66]], legs: [{ a: [0, 0] }, { a: [165, 305], s: [1, 1.2] }] },
       props: [mat, `<text x="100" y="30" text-anchor="middle" font-size="8" fill="#8fdcff" font-family="sans-serif">▲ 앞쪽</text>`],
       arrows: [],
       extra: [`<path class="arrow" d="M109.8 71.4A15 15 0 0 1 101.4 65.5" fill="none" stroke-width="1.6"/>`,
