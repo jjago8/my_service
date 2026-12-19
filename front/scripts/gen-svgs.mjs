@@ -463,7 +463,14 @@ const FRAMES = {
   'hip-pigeon': [
     { spec: { hip: [62, 106], torso: 92, head: 92, arms: [{ to: [96, 141] }, { to: [100, 141] }], legs: [{ a: [-4, 264] }, { a: [4, 264] }] }, arrows: [] },
     { spec: {}, arrows: [] },
-    { spec: { view: 'top', legsOnly: true, hip: [100, 84], torso: 180, hands: [[78, 46], [118, 46]], legs: [{ a: [0, 0] }, { a: [150, 280], s: [1, 1.15] }] }, props: [mat, `<text x="100" y="30" text-anchor="middle" font-size="8" fill="#8fdcff" font-family="sans-serif">▲ 앞쪽</text>`], arrows: [arrow('M126 52 L100 62')] },
+    { spec: { view: 'top', legsOnly: true, hip: [100, 84], torso: 180, hands: [[92, 46], [136, 46]], legs: [{ a: [0, 0] }, { a: [165, 305], s: [1, 1.2] }] },
+      props: [mat, `<text x="100" y="30" text-anchor="middle" font-size="8" fill="#8fdcff" font-family="sans-serif">▲ 앞쪽</text>`],
+      arrows: [],
+      extra: [`<path class="arrow" d="M109.8 71.4A15 15 0 0 1 101.4 65.5" fill="none" stroke-width="1.6"/>`,
+        `<text x="120" y="80" font-size="9" font-weight="700" fill="#ff8a8a" font-family="sans-serif">약 40°</text>`,
+        `<text x="132" y="104" font-size="7.5" font-weight="700" fill="#ffd0d0" font-family="sans-serif">접힌 각도 조절</text>`,
+        `<text x="132" y="116" font-size="7.5" fill="#ffd0d0" font-family="sans-serif">작게 → 쉬움</text>`,
+        `<text x="132" y="128" font-size="7.5" fill="#ffd0d0" font-family="sans-serif">크게 → 어려움</text>`] },
     { spec: { torso: 128, curl: 14, head: 114, arms: [{ to: [122, 141] }, { to: [124, 141] }] }, arrows: [arrow('M122 72 Q134 86 130 100')] },
   ],
   'leg-quad-standing': [
