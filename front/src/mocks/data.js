@@ -668,21 +668,15 @@ export const relations = [
   },
   {
     "body_part_id": 4,
-    "related_body_part_id": 1,
-    "reason": "등 윗부분(날개뼈 주변)이 굳으면 목 뒤까지 당김이 이어질 수 있어요.",
-    "sort_order": 1
-  },
-  {
-    "body_part_id": 4,
     "related_body_part_id": 2,
     "reason": "어깨가 말리면 등 근육이 계속 늘어난 채 버텨 피로해져요.",
-    "sort_order": 2
+    "sort_order": 1
   },
   {
     "body_part_id": 4,
     "related_body_part_id": 5,
     "reason": "등과 허리는 척추로 이어져 있어 함께 풀어 주면 움직임이 편해져요.",
-    "sort_order": 3
+    "sort_order": 2
   },
   {
     "body_part_id": 5,
