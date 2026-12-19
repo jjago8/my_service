@@ -655,6 +655,12 @@ export const relations = [
     "sort_order": 3
   },
   {
+    "body_part_id": 3,
+    "related_body_part_id": 4,
+    "reason": "윗등이 굽어 있으면 어깨가 말리면서 가슴 앞쪽이 짧아진 채로 굳어요. 윗등과 날개뼈 주변을 풀어 펴 주면 가슴이 열리기 쉬워져요.",
+    "sort_order": 1
+  },
+  {
     "body_part_id": 4,
     "related_body_part_id": 2,
     "reason": "어깨가 앞으로 말리면 날개뼈가 벌어진 채 등 근육이 계속 늘어나 피로해져요. 어깨 앞쪽과 위쪽을 풀어 주면 등 근육의 부담이 줄어들 수 있어요.",
