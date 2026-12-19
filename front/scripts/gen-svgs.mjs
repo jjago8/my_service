@@ -156,6 +156,9 @@ function build(spec) {
   const drawLeg = (i, sp) => {
     const [h0, k, an] = limb(hipP(i), sp, THIGH, SHIN, { kind: 'leg', view, face, i, right });
     check('leg', [h0, k, an]);
+    // noShin: 옆모습에서 무릎을 바깥으로 접은 다리는 정강이·발이 몸 반대쪽을 향해 보이지 않는다. 도형 수는 같게(보간용) 점만 남긴다.
+    const mid = [(h0[0] + k[0]) / 2, (h0[1] + k[1]) / 2], tiny = capsule(mid, add(mid, [0.05, 0]), 0.05, 0.05); // 허벅지 안쪽에 숨겨 점이 보이지 않게 한다
+    if (sp && sp.noShin) { shapes.push(capsule(h0, k, 6.4, 4.6), tiny, tiny); return; }
     shapes.push(capsule(h0, k, 6.4, 4.6), capsule(k, an, 4.6, 3));
     if (view === 'front') { shapes.push(ellipse([an[0] + i * 2.5, an[1] + 3], 4.4, 3)); return; }
     const sd = sub(an, k);
@@ -299,7 +302,7 @@ const P = {
     props: [floor], arrows: [arrow('M122 72 Q134 86 130 100')],
     spec: { view: 'side', hip: [96, 137], torso: 174, head: 168,
       arms: [{ to: [118, 141] }, { to: [120, 141] }],
-      legs: [{ a: [272, 271] }, { a: [88, 262], s: [1, 0.45] }] },
+      legs: [{ a: [88, 262], noShin: true }, { a: [272, 271] }] },
   }),
   'leg-quad-standing': () => ({
     props: [floor, wall(148)], arrows: [arrow('M72 104 L78 96')],
