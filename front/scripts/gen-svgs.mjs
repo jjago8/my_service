@@ -428,7 +428,7 @@ const FRAMES = {
     { spec: {}, arrows: [arrow('M96 100 Q86 94 82 104')] },
   ],
   'waist-lying-twist': [
-    { spec: { legs: [{ a: [90, 90] }, { a: [90, 90] }] }, arrows: [] },
+    { spec: { view: 'side', hip: [86, 134], torso: 270, face: 1, head: 270, arms: [{ to: [108, 140] }, { to: [110, 141] }], legs: [{ to: [124, 138], bend: -1 }, { to: [128, 139], bend: -1 }] }, props: [floor], arrows: [] },
     { spec: { legs: [{ a: [40, 92] }, { a: [48, 96] }] }, arrows: [arrow('M122 88 Q130 98 138 106')] },
     { spec: {}, arrows: [arrow('M122 88 Q134 108 154 112')] },
   ],
