@@ -153,6 +153,13 @@ function build(spec) {
     shapes.push(capsule(s0, e, 4.3, 3.3), capsule(e, w, 3.3, 2.4), ellipse(w, 3, 3));
   };
 
+  // 위에서 본 하체 전용(상체·얼굴 생략): 골반과 두 다리, 바닥을 짚은 손만 그린다.
+  if (spec.legsOnly) {
+    shapes.push(ellipse(H, 17, 10));
+    for (const hnd of spec.hands ?? []) shapes.push(ellipse(hnd, 3.4, 3.4));
+    drawLeg(-1, legs[0]); drawLeg(1, legs[1]);
+    return { warns, shapes };
+  }
   // 그리는 순서(뒤 → 앞): 먼 쪽 팔다리(옆모습) → 몸통 → 목·머리 → 가까운 쪽 팔다리.
   // 머리보다 팔을 나중에 그려서 머리 뒤에 손을 댄 자세에서도 손이 머리에 가려지지 않는다. 먼 쪽 팔은 몸통 뒤라 가려지는 게 맞다.
   // 앉은 정면 자세는 허벅지가 카메라 쪽으로 나오므로 몸통보다 앞에 그린다(안 그러면 올린 다리가 몸통 뒤로 숨는다).
@@ -451,7 +458,7 @@ const FRAMES = {
   'hip-pigeon': [
     { spec: { hip: [62, 106], torso: 92, head: 92, arms: [{ to: [96, 141] }, { to: [100, 141] }], legs: [{ a: [-4, 264] }, { a: [4, 264] }] }, arrows: [] },
     { spec: {}, arrows: [] },
-    { spec: { view: 'front', hip: [100, 135], torso: 184, head: 184, arms: [{ to: [78, 141] }, { to: [116, 141] }], legs: [{ a: [292, 100] }, { a: [86, 84] }] }, props: [floor], arrows: [arrow('M64 108 L80 120')] },
+    { spec: { view: 'top', legsOnly: true, hip: [100, 84], torso: 180, hands: [[78, 46], [118, 46]], legs: [{ a: [0, 0] }, { a: [150, 280], s: [1, 1.15] }] }, props: [mat, `<text x="100" y="30" text-anchor="middle" font-size="8" fill="#8fdcff" font-family="sans-serif">▲ 앞쪽</text>`], arrows: [arrow('M126 52 L100 62')] },
     { spec: { torso: 128, curl: 14, head: 114, arms: [{ to: [122, 141] }, { to: [124, 141] }] }, arrows: [arrow('M122 72 Q134 86 130 100')] },
   ],
   'leg-quad-standing': [
