@@ -389,7 +389,9 @@ const FRAMES = {
   ],
   'chest-doorway': [
     { spec: { arms: [[-8, -6], [8, 6]] }, arrows: [] },
-    { spec: {}, arrows: [arrow('M100 100 L100 112')] },
+    { spec: {}, arrows: [] },
+    { spec: { view: 'side', torso: 168, head: 168, legs: [{ to: [116, 139] }, { to: [80, 139] }], arms: [{ to: [126, 34] }, { to: [126, 36] }] },
+      props: [`<line x1="132" y1="16" x2="132" y2="${FLOOR}" class="prop wall"/>`, floor], arrows: [arrow('M106 84 L116 84')] },
   ],
   'chest-clasp-back': [
     { spec: { view: 'front', arms: [[-10, -8], [10, 8]] }, arrows: [] },
