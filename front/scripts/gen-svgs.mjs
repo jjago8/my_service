@@ -156,7 +156,12 @@ function build(spec) {
 
   // 위에서 본 하체 전용(상체·얼굴·골반 생략): 두 다리와 바닥을 짚은 손만 그린다.
   if (spec.legsOnly) {
-    for (const hnd of spec.hands ?? []) shapes.push(ellipse(hnd, 3.4, 3.4));
+    for (const [hx, hy] of spec.hands ?? []) { // 손바닥 모양: 손바닥과 앞으로 향한 손가락 4개, 엄지
+      const mir = hx < 100 ? 1 : -1; // 몸 중심 쪽에 엄지가 오게
+      shapes.push(ellipse([hx, hy], 4.6, 5));
+      for (const [dx, len] of [[-3.1, 8.5], [-1, 10], [1.1, 9.5], [3.1, 7.5]]) shapes.push(capsule([hx + dx, hy - 3], [hx + dx, hy - 3 - len], 1.15, 1));
+      shapes.push(capsule([hx + 4 * mir, hy + 1], [hx + 8.5 * mir, hy - 4], 1.4, 1.1));
+    }
     drawLeg(-1, legs[0]); drawLeg(1, legs[1]);
     return { warns, shapes };
   }
