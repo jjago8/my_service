@@ -275,9 +275,9 @@ const P = {
   }),
   'hip-pigeon': () => ({
     props: [floor], arrows: [arrow('M122 72 Q134 86 130 100')],
-    spec: { view: 'side', hip: [96, 132], torso: 152, head: 146,
-      arms: [{ to: [122, 141] }, { to: [124, 141] }],
-      legs: [{ a: [272, 271] }, { a: [66, 276] }] },
+    spec: { view: 'side', hip: [96, 137], torso: 174, head: 168,
+      arms: [{ to: [118, 141] }, { to: [120, 141] }],
+      legs: [{ a: [272, 271] }, { a: [88, 262], s: [1, 0.45] }] },
   }),
   'leg-quad-standing': () => ({
     props: [floor, wall(148)], arrows: [arrow('M72 104 L78 96')],
