@@ -144,7 +144,8 @@ function build(spec) {
     shapes.push(capsule(h0, k, 6.4, 4.6), capsule(k, an, 4.6, 3));
     if (view === 'front') { shapes.push(ellipse([an[0] + i * 2.5, an[1] + 3], 4.4, 3)); return; }
     const sd = sub(an, k);
-    const fd = dir((Math.atan2(sd[0], sd[1]) * 180) / Math.PI + 90 * face);
+    // 위에서 본 하체 전용(발등이 바닥에 닿은 자세): 발끝이 정강이 방향으로 이어진다.
+    const fd = spec.legsOnly ? norm(sd) : dir((Math.atan2(sd[0], sd[1]) * 180) / Math.PI + 90 * face);
     shapes.push(capsule(an, add(an, fd, 8), 3, 2.4));
   };
   const drawArm = (i, sp) => {
